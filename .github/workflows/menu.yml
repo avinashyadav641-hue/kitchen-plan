@@ -1,0 +1,25 @@
+# When a recipe file changes, rebuild the online menu (app/menu.json) and the app page.
+# Phones running Kitchen Plan pick up the new menu the next time the app opens. No app reinstall needed.
+name: Rebuild menu
+on:
+  push:
+    branches: [main]
+    paths: ["generator/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  menu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build menu.json and the app page
+        run: python3 -I generator/app_build.py app "$(date -u +%Y%m%d%H%M)" "$(cat app/APP_CODE)"
+      - name: Commit the new menu
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/menu.json app/index.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Rebuild menu after recipe change"
+          git push

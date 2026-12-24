@@ -1,0 +1,1171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F4F3">
+<title>Kitchen Plan</title>
+<style>
+:root{--pri:#0F766E;--tint:#E2F1EE;--ink:#14212B;--mut:#5E6C77;--line:#E5EAED;--bg:#F2F4F3;--ok:#15803D;--acc:#C2410C;--accbg:#FFF4EA;
+  --day:#0F766E;--dayt:#0F766E1F;--shadow:0 1px 2px rgba(20,33,43,.05),0 4px 14px rgba(20,33,43,.06)}
+html{font-size:17px;-webkit-text-size-adjust:100%}
+html.s1{font-size:19px} html.s2{font-size:21.5px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Roboto","Noto Sans","Noto Sans Devanagari","Kohinoor Devanagari",sans-serif;
+  line-height:1.42;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;overscroll-behavior-y:none}
+html[lang=hi] body{line-height:1.52}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;text-align:inherit}
+svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+b{font-weight:700}
+.pressable:active,.dcard:active,.mrow:active,.cta:active,.hbtn:active,.tab:active,.lopt:active,.sopt:active{transform:scale(.97)}
+button,.dcard,.mrow{transition:transform .12s ease}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:.65rem;padding:.75rem 1rem .6rem;background:rgba(242,244,243,.94);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.tt{flex:1;min-width:0}
+.ttl{font-weight:800;font-size:1.2rem;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:.8rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:var(--shadow);flex:none}
+.langbtn{display:flex;align-items:center;gap:.35rem;height:2.5rem;padding:0 .9rem 0 .75rem;border-radius:99px;background:#fff;box-shadow:var(--shadow);
+  font-weight:800;font-size:.85rem;color:var(--pri);flex:none}
+.logo{width:2.7rem;height:2.7rem;border-radius:.85rem;background:var(--pri);display:grid;place-items:center;color:#fff;flex:none}
+.logo svg{width:1.6rem;height:1.6rem}
+main.pad{padding:.3rem 1rem calc(6.2rem + env(safe-area-inset-bottom))}
+main.pad.nofoot{padding-bottom:2rem}
+.h2{display:flex;align-items:baseline;justify-content:space-between;margin:1.5rem .15rem .65rem;font-size:1.05rem;font-weight:800}
+.h2 span{font-size:.8rem;color:var(--mut);font-weight:700}
+
+/* week */
+.hero{position:relative;overflow:hidden;border-radius:1.5rem;padding:1.15rem 1.15rem 1.1rem;color:#fff;background:var(--day);
+  box-shadow:0 14px 28px -16px var(--day);cursor:pointer}
+.hero::before,.dayhero::before{content:"";position:absolute;right:-2.5rem;top:-3.5rem;width:10rem;height:10rem;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero::after,.dayhero::after{content:"";position:absolute;right:2.5rem;top:3.2rem;width:4rem;height:4rem;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero-k{position:relative;font-size:.85rem;font-weight:800;opacity:.92;letter-spacing:.05em;text-transform:uppercase}
+html[lang=hi] .hero-k{letter-spacing:0}
+.hero-t{position:relative;font-size:1.6rem;font-weight:800;line-height:1.2;margin:.3rem 0 .9rem}
+.hero-p{position:relative;display:flex;align-items:center;gap:.65rem;font-size:.85rem;font-weight:800}
+.bar{flex:1;height:.5rem;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .3s}
+.bar.t{background:#E3E8EC}.bar.t i{background:var(--pri)}
+.hbtn{position:relative;display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;height:3.2rem;margin-top:1rem;border-radius:1rem;
+  background:#fff;color:var(--day);font-weight:800;font-size:1.02rem}
+.hbtn svg{width:1.1rem;height:1.1rem}
+.days{display:flex;flex-direction:column;gap:.7rem}
+.dcard{position:relative;display:flex;align-items:center;gap:.85rem;background:#fff;border-radius:1.15rem;padding:.85rem .9rem;box-shadow:var(--shadow);cursor:pointer}
+.dcard.is-today{box-shadow:0 0 0 2.5px var(--day),var(--shadow)}
+.dnum{width:3.2rem;height:3.2rem;border-radius:.95rem;display:grid;place-items:center;background:var(--dayt);color:var(--day);font-weight:800;font-size:.92rem;flex:none}
+.dmain{flex:1;min-width:0}
+.dname{font-weight:800;font-size:1.03rem}.dname span{font-weight:600;color:var(--mut);font-size:.85rem}
+.dchk{font-weight:700;color:var(--day);font-size:.93rem;line-height:1.3;margin-top:.1rem}
+.dsub{font-size:.8rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:.15rem}
+.todaytag{position:absolute;top:-.55rem;right:.9rem;background:var(--day);color:#fff;font-size:.7rem;font-weight:800;padding:.12rem .6rem;border-radius:99px}
+.chev{color:#A3AEB7;display:grid;place-items:center}
+
+/* day */
+.dayhero{position:relative;overflow:hidden;background:var(--day);color:#fff;border-radius:1.5rem;padding:1.15rem;box-shadow:0 14px 28px -16px var(--day)}
+.dayhero .k{position:relative;font-size:.82rem;font-weight:800;opacity:.92}
+.dayhero .t{position:relative;font-size:1.5rem;font-weight:800;line-height:1.2;margin:.25rem 0 .35rem}
+.dayhero .s{position:relative;font-size:.85rem;opacity:.9;margin-bottom:.95rem}
+.cta{position:relative;display:flex;align-items:center;gap:.8rem;width:100%;background:#fff;color:var(--ink);border-radius:1.05rem;padding:.75rem .9rem}
+.cta .pl{width:2.7rem;height:2.7rem;border-radius:50%;background:var(--day);color:#fff;display:grid;place-items:center;flex:none}
+.cta .pl svg{width:1.1rem;height:1.1rem}
+.cta b{display:block;font-size:1.06rem}.cta small{display:block;color:var(--mut);font-size:.8rem}
+.make{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem}
+.make li{display:flex;align-items:stretch;background:#fff;border-radius:1.05rem;box-shadow:var(--shadow);overflow:hidden}
+.tick{width:3.5rem;display:grid;place-items:center;flex:none;border-right:1px solid var(--line)}
+.tick span{width:1.75rem;height:1.75rem;border-radius:50%;border:2.5px solid #C5CED5;display:grid;place-items:center;color:transparent;transition:all .15s}
+.tick svg{width:1rem;height:1rem;stroke-width:3}
+.done .tick span{background:var(--ok);border-color:var(--ok);color:#fff}
+.mrow{flex:1;display:flex;align-items:center;gap:.7rem;padding:.8rem .75rem .8rem .8rem;min-width:0}
+.mnum{width:1.95rem;height:1.95rem;border-radius:50%;display:grid;place-items:center;background:#EEF1F3;color:var(--mut);font-weight:800;font-size:.85rem;flex:none}
+.mnum.rec{background:var(--day);color:#fff}
+.mname{flex:1;min-width:0;font-weight:700;font-size:1.06rem;line-height:1.3}
+.mname small{display:block;font-weight:500;color:var(--mut);font-size:.8rem;margin-top:.1rem}
+.done .mname{color:#9AA6AF;text-decoration:line-through}
+.tag{display:flex;align-items:center;gap:.25rem;font-size:.72rem;font-weight:800;color:var(--day);background:var(--dayt);padding:.22rem .6rem;border-radius:99px;flex:none}
+.tag svg{width:.9rem;height:.9rem}
+.tag.hint{color:#9A3412;background:#FFEDD5}
+.tonight{display:flex;gap:.8rem;margin-top:1.1rem;background:var(--accbg);border:2px solid #F8D2B4;border-radius:1.15rem;padding:.95rem 1rem;color:#4A230B}
+.tonight svg{color:var(--acc);width:1.6rem;height:1.6rem;margin-top:.1rem}
+.tonight b.h{display:block;color:var(--acc);font-size:.9rem;margin-bottom:.15rem}
+.tonight p{margin:0;font-size:1.02rem}
+
+/* cook (one by one) */
+.cook{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg)}
+.prog{display:flex;gap:.3rem;padding:.1rem 1rem .7rem}
+.prog i{flex:1;height:.38rem;border-radius:99px;background:#DCE2E6;transition:background .2s}
+.prog i.d{background:var(--ok)}.prog i.c{background:var(--day)}
+.viewport{flex:1;overflow:hidden;position:relative}
+.track{display:flex;height:100%;transition:transform .34s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.panel{flex:0 0 100%;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 1rem 1.2rem;overscroll-behavior:contain}
+.pin{background:#fff;border-radius:1.5rem;box-shadow:var(--shadow);padding:1.15rem 1.15rem 1.3rem;min-height:100%}
+.phead{display:flex;align-items:center;gap:.55rem}
+.pnum{width:2.35rem;height:2.35rem;border-radius:50%;background:#EEF1F3;color:var(--mut);display:grid;place-items:center;font-weight:800}
+.pnum.rec{background:var(--day);color:#fff}
+.kind{font-size:.78rem;font-weight:800;color:var(--day);background:var(--dayt);padding:.25rem .75rem;border-radius:99px;text-transform:capitalize}
+.dn{margin-left:auto;display:flex;align-items:center;gap:.3rem;font-size:.78rem;font-weight:800;color:var(--ok);opacity:0;transition:opacity .2s}
+.dn svg{width:1rem;height:1rem;stroke-width:3}
+.pin.isdone .dn{opacity:1}
+.pname{font-size:1.8rem;line-height:1.18;margin:.75rem 0 .2rem;font-weight:800;letter-spacing:-.01em}
+.pdesc{color:var(--mut);font-size:.98rem}
+.air{display:flex;align-items:center;gap:.6rem;margin:1rem 0 .2rem;background:var(--ink);color:#fff;border-radius:1rem;padding:.75rem .95rem;font-weight:800;font-size:1.08rem}
+.air svg{color:#FDBA74;width:1.5rem;height:1.5rem}
+.lbl{display:flex;align-items:center;gap:.5rem;margin:1.35rem 0 .45rem;font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--day)}
+html[lang=hi] .lbl{letter-spacing:0;font-size:.92rem}
+.lbl span{background:var(--dayt);border-radius:99px;padding:.05rem .55rem;letter-spacing:0}
+.ings{list-style:none;margin:0;padding:0}
+.ings li{display:flex;align-items:center;gap:.75rem;padding:.66rem .15rem;border-bottom:1px solid var(--line);font-size:1.1rem;cursor:pointer}
+.ings li:last-child{border-bottom:0}
+.box{width:1.55rem;height:1.55rem;border-radius:.45rem;border:2.3px solid #BFC9D0;display:grid;place-items:center;color:transparent;flex:none;transition:all .15s}
+.box svg{width:1rem;height:1rem;stroke-width:3}
+.got .box{background:var(--ok);border-color:var(--ok);color:#fff}
+.in{flex:1;min-width:0}
+.iq{font-weight:800;text-align:right}
+.got .in,.got .iq{color:#A0ABB4;text-decoration:line-through}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:.05rem 0 .95rem 2.7rem;font-size:1.12rem;line-height:1.5}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--ink);color:#fff;
+  font-weight:800;font-size:.9rem;display:grid;place-items:center}
+.plain{text-align:center;padding:2.2rem .4rem .6rem}
+.pico{width:4.6rem;height:4.6rem;border-radius:50%;margin:0 auto .95rem;background:var(--dayt);color:var(--day);display:grid;place-items:center}
+.pico svg{width:2.2rem;height:2.2rem;stroke-width:2.6}
+.pt{font-weight:800;font-size:1.2rem}
+.plain p{color:var(--mut);margin:.35rem 0 0;font-size:1.02rem}
+.plain .air{justify-content:center;margin-top:1.5rem}
+.fin{text-align:center;padding:2.4rem .3rem .4rem}
+.fin .big{width:5.6rem;height:5.6rem;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin:0 auto 1.1rem;box-shadow:0 12px 26px -12px var(--ok)}
+.fin .big svg{width:2.8rem;height:2.8rem;stroke-width:3}
+.fin h2{font-size:1.6rem;margin:0 0 .35rem;line-height:1.2}
+.fin p{color:var(--mut);margin:0}
+.fin .tonight{text-align:left}
+.cooknav{display:flex;gap:.6rem;padding:.7rem 1rem calc(.75rem + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--line)}
+.nbtn{display:flex;align-items:center;justify-content:center;gap:.35rem;height:3.4rem;min-width:3.4rem;padding:0 1rem;border-radius:1.05rem;background:#EEF1F3;font-weight:800;font-size:1.02rem}
+.nbtn.pri{background:var(--day);color:#fff;flex:1}
+.nbtn[disabled]{opacity:.35}
+.donebtn{flex:1;height:3.4rem;border-radius:1.05rem;border:2.5px solid var(--ok);color:var(--ok);font-weight:800;font-size:1.02rem;display:flex;align-items:center;justify-content:center;gap:.4rem}
+.donebtn svg{stroke-width:3}
+.donebtn.on{background:var(--ok);color:#fff}
+
+/* tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:#fff;box-shadow:0 -1px 0 var(--line),0 -8px 22px rgba(20,33,43,.05);
+  padding:.4rem .6rem calc(.45rem + env(safe-area-inset-bottom))}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:.18rem;padding:.3rem 0;font-size:.76rem;font-weight:800;color:#7B8892;text-align:center}
+.tab .ic{width:3.7rem;height:2rem;border-radius:99px;display:grid;place-items:center;transition:background .2s}
+.tab.on{color:var(--pri)}.tab.on .ic{background:var(--tint)}
+
+/* shopping + guide */
+.sumbar{display:flex;align-items:center;gap:.75rem;background:#fff;border-radius:1.1rem;padding:.85rem 1rem;box-shadow:var(--shadow);margin-bottom:.9rem}
+.sumbar b{font-size:.95rem;min-width:3.2rem;text-align:right}
+.clear{color:var(--acc);font-weight:800;font-size:.82rem;padding:.45rem .8rem;border-radius:99px;background:var(--accbg);white-space:nowrap}
+.clear.arm{background:var(--acc);color:#fff}
+.card{background:#fff;border-radius:1.15rem;box-shadow:var(--shadow);padding:.95rem 1rem;margin-bottom:.85rem}
+.card h3{margin:0 0 .5rem;font-size:1rem;display:flex;align-items:center;gap:.5rem;color:var(--pri)}
+.card h3 span{margin-left:auto;color:var(--mut);font-size:.8rem}
+.rules{list-style:none;padding:0;margin:0;counter-reset:r}
+.rules li{counter-increment:r;position:relative;padding-left:2.4rem;margin:.65rem 0;font-size:1.02rem}
+.rules li::before{content:counter(r);position:absolute;left:0;top:.05rem;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--pri);color:#fff;font-weight:800;font-size:.85rem;display:grid;place-items:center}
+.measure{margin-top:.8rem;padding-top:.75rem;border-top:1px solid var(--line);color:var(--mut);font-size:.92rem}
+.airgrid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.airt{background:var(--ink);color:#fff;border-radius:1rem;padding:.8rem .85rem}
+.airt .n{font-size:.85rem;opacity:.85;font-weight:700;line-height:1.3;min-height:2.2em}
+.airt .t{font-size:1.3rem;font-weight:800;color:#FDBA74;margin-top:.2rem}
+.airt .m{font-weight:700;font-size:.92rem}
+.card.diet{background:var(--tint);box-shadow:none;border:2px solid #BFE0DA}
+.dl{list-style:none;padding:0;margin:0}
+.dl li{margin:.45rem 0;font-size:1rem}
+.prep{list-style:none;padding:0;margin:0}
+.prep li{display:flex;gap:.75rem;align-items:flex-start;padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.98rem}
+.prep li:last-child{border-bottom:0}
+.pd{flex:none;min-width:3.1rem;text-align:center;font-weight:800;font-size:.78rem;color:var(--day);background:var(--dayt);border-radius:.6rem;padding:.25rem .4rem}
+details.soup summary{list-style:none;display:flex;align-items:center;gap:.6rem;cursor:pointer}
+details.soup summary::-webkit-details-marker{display:none}
+details.soup summary span{flex:1}
+details.soup summary b{display:block;font-size:1.08rem}
+details.soup summary small{color:var(--mut);font-size:.82rem}
+details.soup summary svg{color:var(--mut);transition:transform .2s}
+details.soup[open] summary svg{transform:rotate(180deg)}
+details.soup .ings li{cursor:default}
+
+/* sheet */
+#sheetwrap{pointer-events:none}
+#sheetwrap.open{pointer-events:auto}
+.scrim{position:fixed;inset:0;background:rgba(10,20,28,.45);z-index:20;opacity:0;transition:opacity .22s}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:#fff;border-radius:1.6rem 1.6rem 0 0;padding:.6rem 1.15rem calc(1.15rem + env(safe-area-inset-bottom));
+  transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);max-height:90vh;overflow:auto}
+#sheetwrap.open .scrim{opacity:1}#sheetwrap.open .sheet{transform:none}
+.grab{width:2.7rem;height:.32rem;border-radius:99px;background:#D5DCE1;margin:.2rem auto .7rem}
+.sheet h3{font-size:.95rem;margin:.7rem 0 .6rem;display:flex;align-items:center;gap:.45rem;color:var(--mut)}
+.langs{display:flex;flex-direction:column;gap:.6rem}
+.lopt{display:flex;align-items:center;gap:.85rem;border:2px solid var(--line);border-radius:1.1rem;padding:.85rem .95rem;width:100%;background:#fff}
+.lopt .rad{width:1.45rem;height:1.45rem;border-radius:50%;border:2.5px solid #C5CED5;flex:none;transition:all .15s}
+.lopt.on{border-color:var(--pri);background:var(--tint)}.lopt.on .rad{border:.45rem solid var(--pri)}
+.lopt b{display:block;font-size:1.18rem}.lopt small{color:var(--mut);font-size:.88rem}
+.sizes{display:flex;gap:.6rem}
+.sopt{flex:1;height:4.2rem;border:2px solid var(--line);border-radius:1.05rem;display:grid;place-items:center;font-weight:800;background:#fff}
+.sopt.on{border-color:var(--pri);background:var(--tint);color:var(--pri)}
+.sheetdone{width:100%;height:3.4rem;margin-top:1.2rem;border-radius:1.05rem;background:var(--pri);color:#fff;font-weight:800;font-size:1.05rem;text-align:center}
+
+/* welcome */
+.welcome{min-height:100vh;display:flex;flex-direction:column;padding:2.4rem 1.2rem calc(1.5rem + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,#0F766E 0,#0F766E 40%,var(--bg) 40%)}
+.wtop{color:#fff;text-align:center;padding:1.2rem 0 2rem}
+.wlogo{width:4.6rem;height:4.6rem;border-radius:1.4rem;background:rgba(255,255,255,.16);display:grid;place-items:center;margin:0 auto 1rem}
+.wlogo svg{width:2.6rem;height:2.6rem}
+.wtop h1{margin:0;font-size:1.9rem;letter-spacing:-.01em}
+.wtop p{margin:.35rem 0 0;opacity:.9}
+.wcard{background:#fff;border-radius:1.5rem;padding:1.15rem;box-shadow:0 10px 30px -12px rgba(20,33,43,.25)}
+.wq{font-weight:800;margin:0 0 .8rem;text-align:center}
+/* tracker */
+.datebar{display:flex;align-items:center;gap:.6rem;margin:.2rem 0 .8rem}
+.datebar .dl{flex:1;text-align:center;font-weight:800;font-size:1.02rem}
+.iconbtn[disabled]{opacity:.3}
+.sum{display:flex;align-items:center;gap:1rem;background:#fff;border-radius:1.3rem;box-shadow:var(--shadow);padding:1rem}
+.ring{position:relative;width:8.4rem;height:8.4rem;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11;stroke-linecap:round}
+.rbg{stroke:#E6EBEE}.rfg{stroke:var(--pri);transition:stroke-dashoffset .5s}.rfg.over{stroke:var(--acc)}
+.rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.rc b{font-size:1.6rem;line-height:1.1}.rc span{font-size:.72rem;color:var(--mut);font-weight:700}
+.macros{flex:1;min-width:0;display:flex;flex-direction:column;gap:.6rem}
+.left{font-weight:800;color:var(--pri);font-size:.95rem}.left.over{color:var(--acc)}
+.mac .ml{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;color:var(--mut)}
+.mac .ml b{color:var(--ink)}
+.mac .mb{height:.45rem;border-radius:99px;background:#E6EBEE;overflow:hidden;margin-top:.2rem}
+.mac .mb i{display:block;height:100%;border-radius:99px}
+.mac.p i{background:#2563EB}.mac.c i{background:#D97706}.mac.f i{background:#DB2777}
+.meal{background:#fff;border-radius:1.15rem;box-shadow:var(--shadow);margin-top:.75rem;overflow:hidden}
+.mhd{display:flex;align-items:center;gap:.6rem;padding:.7rem .9rem}
+.mhd .mt{flex:1;min-width:0}.mhd .mt b{display:block;font-size:1.02rem}.mhd .mt span{font-size:.8rem;color:var(--mut);font-weight:700}
+.addbtn{display:flex;align-items:center;gap:.25rem;height:2.4rem;padding:0 .85rem;border-radius:99px;background:var(--tint);color:var(--pri);font-weight:800;font-size:.88rem;flex:none}
+.addbtn svg{width:1rem;height:1rem;stroke-width:2.6}
+.ents{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ents li{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem;border-bottom:1px solid var(--line);cursor:pointer}
+.ents li:last-child{border-bottom:0}
+.en{flex:1;min-width:0}.en b{display:block;font-size:.98rem;font-weight:700}.en small,.ek small{color:var(--mut);font-size:.78rem}
+.ek{text-align:right;flex:none}.ek b{display:block;font-size:1rem}
+.chart{background:#fff;border-radius:1.15rem;box-shadow:var(--shadow);padding:.9rem 1rem;margin-top:.75rem}
+.chart h3{margin:0 0 .8rem;font-size:.95rem;display:flex;justify-content:space-between;gap:.5rem;color:var(--pri)}.chart h3 span{color:var(--mut);font-size:.78rem;text-align:right}
+.bars{position:relative;display:flex;align-items:flex-end;gap:.45rem;height:7rem}
+.bars .tl{position:absolute;left:0;right:0;border-top:2px dashed #F0A47A;pointer-events:none}
+.bar7{flex:1;height:100%;display:flex;align-items:flex-end}
+.bar7 i{display:block;width:100%;border-radius:.45rem .45rem .2rem .2rem;background:#CFE5E1;min-height:3px}
+.bar7.sel i{background:var(--pri)}.bar7.over i{background:#F3B28F}.bar7.sel.over i{background:var(--acc)}
+.blab{display:flex;gap:.45rem;margin-top:.3rem}.blab span{flex:1;text-align:center;font-size:.72rem;color:var(--mut);font-weight:800}
+.blab span.sel{color:var(--pri)}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;justify-content:space-between;gap:.5rem;padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.92rem;cursor:pointer}
+.hist li:last-child{border-bottom:0}.hist b{font-weight:800}
+.linkbtn{display:block;margin:1rem auto 0;color:var(--pri);font-weight:800;font-size:.9rem;padding:.5rem 1rem;text-align:center}
+.pnut{display:inline-block;margin-top:.55rem;font-size:.8rem;font-weight:700;color:var(--mut);background:#F1F4F6;border-radius:99px;padding:.22rem .75rem}
+/* add-food sheet */
+.sheet.tall{height:88vh;display:flex;flex-direction:column;padding-bottom:0}
+.shd{display:flex;align-items:center;gap:.6rem;margin-bottom:.7rem}.shd b{flex:1;font-size:1.1rem}
+.iconbtn.sm{width:2.35rem;height:2.35rem;box-shadow:none;background:#EEF1F3}
+input{-webkit-user-select:text;user-select:text}
+.search{width:100%;height:3rem;border-radius:.9rem;border:2px solid var(--line);padding:0 1rem;font:inherit;font-size:1rem;background:#F7F9F8;outline:none;flex:none}
+.search:focus,.cin:focus{border-color:var(--pri)}
+.flist{flex:1;overflow-y:auto;margin:.4rem -1.15rem 0;padding:0 1.15rem calc(1rem + env(safe-area-inset-bottom))}
+.fsec{font-size:.76rem;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:1rem 0 .2rem}
+html[lang=hi] .fsec{letter-spacing:0;text-transform:none;font-size:.85rem}
+.frow{display:flex;align-items:center;gap:.6rem;width:100%;padding:.7rem .15rem;border-bottom:1px solid var(--line)}
+.frow .fn{flex:1;min-width:0}.frow b{display:block;font-size:1rem}.frow small{color:var(--mut);font-size:.8rem}
+.frow svg{color:#A3AEB7}
+.frow.custom{color:var(--pri);border-bottom:0;margin-top:.5rem}.frow.custom svg{color:var(--pri)}
+.amt{padding:.1rem 0 .2rem}
+.aname{font-size:1.4rem;font-weight:800;line-height:1.2}.asub{color:var(--mut);font-size:.85rem;margin-top:.2rem}
+.qrow{display:flex;align-items:center;gap:.6rem;margin:1.1rem 0 .75rem}
+.qb{width:3.5rem;height:3.5rem;border-radius:1rem;background:#EEF1F3;font-size:1.7rem;font-weight:700;text-align:center;flex:none;line-height:1}
+.qin{flex:1;display:flex;align-items:center;gap:.4rem;border:2px solid var(--line);border-radius:1rem;padding:0 .9rem;height:3.5rem;min-width:0}
+.qin:focus-within{border-color:var(--pri)}
+.qin input{flex:1;min-width:0;width:100%;border:0;outline:none;font:inherit;font-size:1.65rem;font-weight:800;text-align:center;background:none}
+.qin span{font-weight:800;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{padding:.45rem .9rem;border-radius:99px;border:2px solid var(--line);font-weight:800;font-size:.9rem;background:#fff}
+.chip.on{border-color:var(--pri);background:var(--tint);color:var(--pri)}
+.prevw{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin-top:1rem}
+.pv{background:#F4F7F6;border-radius:.9rem;padding:.6rem .3rem;text-align:center}
+.pv b{display:block;font-size:1.15rem}.pv small{color:var(--mut);font-size:.72rem;font-weight:700}
+.pv.k{background:var(--tint)}.pv.k b{color:var(--pri)}
+.abtns{display:flex;gap:.6rem;margin-top:1.2rem}.abtns .sheetdone{margin-top:0;flex:1}
+.delbtn{display:flex;align-items:center;gap:.35rem;height:3.4rem;padding:0 1rem;border-radius:1.05rem;background:var(--accbg);color:var(--acc);font-weight:800;flex:none}
+.cform label{display:block;font-size:.82rem;font-weight:800;color:var(--mut);margin:.8rem 0 .3rem}
+.cin{width:100%;height:3.1rem;border-radius:.9rem;border:2px solid var(--line);padding:0 .9rem;font:inherit;font-size:1.05rem;outline:none;background:#fff}
+.cin.err{border-color:var(--acc);background:var(--accbg)}
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:0 .6rem}
+.toast{position:fixed;left:50%;bottom:calc(5.8rem + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:var(--ink);color:#fff;padding:.65rem 1.1rem;border-radius:99px;font-weight:700;font-size:.9rem;box-shadow:0 8px 20px rgba(0,0,0,.2);white-space:nowrap}
+.upd{display:flex;align-items:center;gap:.6rem;background:#1D4ED8;color:#fff;border-radius:1rem;padding:.85rem 1rem;margin-bottom:.8rem;font-weight:800;text-decoration:none}
+.snote{color:var(--mut);font-size:.88rem;margin:.1rem 0 .7rem;line-height:1.45}
+.lastb{font-size:.85rem;color:var(--mut);background:#F4F7F6;border-radius:.8rem;padding:.55rem .75rem;margin-bottom:.8rem;word-break:break-word}
+.lastb b{color:var(--ink)}
+.dbtns{display:flex;gap:.5rem;flex-wrap:wrap}
+.addbtn.ghost{background:#EEF1F3;color:var(--ink)}
+.exps{display:flex;flex-direction:column;gap:.55rem;padding-bottom:.3rem}
+.expb{display:flex;align-items:center;gap:.8rem;width:100%;border:2px solid var(--line);border-radius:1rem;padding:.9rem 1rem;font-weight:700;background:#fff}
+.expb svg{color:var(--pri);width:1.4rem;height:1.4rem}
+/* planned meals + body weight */
+.plannote{margin:.6rem .2rem 0;font-size:.82rem;font-weight:700;color:var(--mut);text-align:center}
+.ents li.plan{background:#FAFBFB}
+.ents li.plan .en b{color:#55636E;font-weight:600}
+.ents li.plan .ek b{color:#8A96A0}
+.ptick{width:2.15rem;height:2.15rem;border-radius:50%;border:2.5px solid #C5CED5;display:grid;place-items:center;color:transparent;flex:none;background:#fff}
+.ptick svg{width:1rem;height:1rem;stroke-width:3}
+.ptick.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.xdot{width:2.15rem;flex:none;display:grid;place-items:center}.xdot::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#C5CED5}
+.addbtn.icon{width:2.4rem;padding:0;justify-content:center}
+.wtc{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.35rem .8rem;background:#fff;border-radius:1.15rem;box-shadow:var(--shadow);padding:.8rem 1rem;margin-top:.75rem}
+.wtl b{display:block}.wtl small{color:var(--mut);font-size:.78rem}
+.si{display:flex;align-items:center;gap:.25rem;border:2px solid var(--line);border-radius:.8rem;padding:0 .55rem;height:2.8rem;background:#fff}
+.si:focus-within{border-color:var(--pri)}
+.si input{width:3.6rem;border:0;outline:none;font:inherit;font-size:1.1rem;font-weight:800;text-align:center;background:none;padding:0;color:var(--ink)}
+.si input::placeholder{color:#B4BEC6;font-weight:700}
+.si span{font-size:.75rem;font-weight:700;color:var(--mut)}
+.si.wt input{width:4.4rem}
+.wta{grid-column:1/-1;font-size:.82rem;color:var(--mut)}.wta b{color:var(--ink)}.wta .dn{color:var(--ok);font-weight:800}.wta .up{color:var(--acc);font-weight:800}
+/* workout */
+.wstrip{display:flex;gap:.3rem;margin-bottom:.75rem}
+.wsd{flex:1;display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.4rem 0;border-radius:.9rem;min-width:0}
+.wsd small{font-size:.68rem;font-weight:800;color:var(--mut);white-space:nowrap}
+.wsd span{width:2.25rem;height:2.25rem;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:800;color:var(--mc);background:#fff;border:2px solid var(--mc)}
+.wsd span svg{width:1rem;height:1rem;stroke-width:3}
+.wsd.ok span{background:var(--mc);color:#fff}
+.wsd.sel{background:#fff;box-shadow:var(--shadow)}
+.wsd[disabled]{opacity:.45}
+.wsum{background:#fff;border-radius:1.3rem;box-shadow:var(--shadow);padding:1rem;border-top:5px solid var(--mc)}
+.wfocus{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.8rem}
+.mchip{font-size:.85rem;font-weight:800;padding:.28rem .8rem;border-radius:99px;background:#EEF1F3;color:var(--ink)}
+.mchip.p{background:var(--mc);color:#fff}
+.wst{display:flex;gap:1.6rem;margin-bottom:.6rem}.wst b{display:block;font-size:1.45rem;line-height:1.15}.wst small{color:var(--mut);font-size:.78rem;font-weight:700}
+.excard{background:#fff;border-radius:1.15rem;box-shadow:var(--shadow);margin-top:.75rem;padding:.85rem .85rem .8rem;border-left:5px solid var(--mc)}
+.exh{display:flex;align-items:flex-start;gap:.5rem}.exn{flex:1;min-width:0}.exn b{display:block;font-size:1.05rem;line-height:1.3}.exn small{color:var(--mut);font-size:.8rem;font-weight:700}
+.xbtn{width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;color:#9AA6AF;flex:none}.xbtn svg{width:1rem;height:1rem}
+.xbtn.arm{background:var(--acc);color:#fff}
+.lastt{margin-top:.45rem;font-size:.8rem;color:#1D4ED8;background:#EFF4FF;border-radius:.6rem;padding:.35rem .6rem}
+.sets{margin-top:.55rem;display:flex;flex-direction:column;gap:.4rem}
+.setrow{display:flex;align-items:center;gap:.4rem}
+.sn{width:1.4rem;text-align:center;font-weight:800;color:var(--mut);flex:none}
+.sx{color:var(--mut);font-weight:700}
+.setrow .si{flex:1;min-width:0;justify-content:center}.setrow .si input{width:100%;min-width:0}
+.stick{width:2.8rem;height:2.8rem;border-radius:.8rem;border:2.5px solid #C5CED5;display:grid;place-items:center;color:transparent;flex:none;background:#fff}
+.stick svg{stroke-width:3}
+.setrow.ok .stick{background:var(--ok);border-color:var(--ok);color:#fff}
+.setrow.ok .si{background:#F0FAF3;border-color:#BFE3CB}
+.setbtns{display:flex;gap:.5rem;margin-top:.6rem}
+.setbtns button{font-size:.82rem;font-weight:800;color:var(--pri);background:var(--tint);border-radius:99px;padding:.38rem .85rem}
+.addex{display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;margin-top:.75rem;height:3.2rem;border-radius:1rem;border:2px dashed #BFCAD1;color:var(--pri);font-weight:800}
+.usebtns{display:flex;flex-wrap:wrap;gap:.45rem}
+.restc h3{color:var(--ink)}
+.rtrow{padding:.75rem 0;border-bottom:1px solid var(--line)}.rtrow b{display:block;margin-bottom:.4rem}
+.rtsel{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.rtsel label{font-size:.75rem;font-weight:800;color:var(--mut);display:flex;flex-direction:column;gap:.25rem}
+.rtsel select{height:2.9rem;border-radius:.8rem;border:2px solid var(--line);font:inherit;font-size:.95rem;padding:0 .5rem;background:#fff;color:var(--ink)}
+.hero-w{position:relative;display:inline-flex;align-items:center;gap:.4rem;margin:-.35rem 0 .85rem;padding:.32rem .8rem;border-radius:99px;background:rgba(255,255,255,.2);font-weight:800;font-size:.85rem;color:#fff}
+.hero-w svg{width:1rem;height:1rem}
+.frow[disabled]{opacity:.45}
+.tab .ic{width:3.2rem}
+.tab{font-size:.72rem}
+.hist small{color:var(--mut);font-size:.78rem}
+/* wide screens (preview on a laptop): keep the phone layout centred */
+@media (min-width:600px){
+  html{background:#DDE3E1} body{max-width:480px;margin:0 auto;min-height:100vh;box-shadow:0 0 40px rgba(20,33,43,.12)}
+  .tabs,.cook,.sheet{max-width:480px;margin:0 auto} .scrim{max-width:none}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sheetwrap"></div>
+<script>
+(function(){
+"use strict";
+const BUNDLE = {"version":2026120701,"appCode":4,"remote":"https://storage.googleapis.com/kitchenplan-menu-7q4x2k/menu.json","langs":{"hi":{"code":"hi","label":"हिंदी","sample":"आज क्या बनाना है?","ui":{"appName":"किचन प्लान","week":"हफ़्ता","shop":"शॉपिंग","guide":"नियम","today":"आज","dishes":"चीज़ें","recipe":"रेसिपी","noRecipeTitle":"रेसिपी की ज़रूरत नहीं","noRecipe":"जैसे रोज़ बनाते हैं, वैसे ही बनाएँ।","whatToMake":"क्या बनाना है?","lunchDinner":"3 लोग · लंच + डिनर","start":"बनाना शुरू करें","startSub":"सारी चीज़ें, एक-एक करके","ingredients":"सामान","method":"तरीका","tonight":"आज रात की तैयारी","next":"आगे","prev":"पीछे","finish":"पूरा","allDone":"आज का सब हो गया!","allDoneSub":"बहुत बढ़िया। सोने से पहले यह कर दें:","markDone":"हो गया","isDone":"हो गया","clear":"टिक हटाएँ","shopTitle":"हफ़्ते की शॉपिंग","shopSub":"3 लोग · 7 दिन · लगभग मात्रा","bought":"लिया","rules":"रोज़ के नियम","airFryer":"एयर फ्रायर — तापमान और समय","measure":"नाप","soups":"सूप — 4 रेसिपी","nightPrep":"रात की तैयारी — पूरा हफ़्ता","settings":"सेटिंग्स","language":"भाषा","textSize":"अक्षर का साइज़","done":"ठीक है","backToDay":"दिन पर वापस","langShort":"हिं","dinner":"डिनर","tracker":"ट्रैकर","trackerSub":"सिर्फ़ मेरे लिए","eaten":"खाया","left":"बाकी","over":"ज़्यादा","of":"में से","protein":"प्रोटीन","carbs":"कार्ब्स","fat":"फ़ैट","meals":["नाश्ता","लंच","वर्कआउट के बाद","स्नैक","डिनर"],"add":"जोड़ें","addTo":"{m} में जोड़ें","search":"खोजें…","todayMenu":"उस दिन का मेन्यू","staples":"रोज़ का","allFoods":"सारी डिशें","custom":"कुछ और (खुद लिखें)","per100":"100 ग्राम में","per":"1 {u} में","grams":"ग्राम","save":"सेव करें","remove":"हटाएँ","name":"नाम","week7":"पिछले 7 दिन","avg":"औसत","history":"पुराने दिन","nothing":"अभी कुछ नहीं लिखा","targets":"लक्ष्य बदलें","targetKcal":"कैलोरी लक्ष्य","targetP":"प्रोटीन लक्ष्य (ग्राम)","menuUpdated":"मेन्यू अपडेट हो गया","appUpdate":"नया ऐप वर्ज़न आया है — अपडेट करें","katori":"1 कटोरी","nutri":"100 ग्राम ≈ {k} kcal · प्रोटीन {p} ग्राम","dataTitle":"आपका डेटा","dataNote":"सिर्फ़ इसी फ़ोन पर सेव है। हर बार कुछ लिखने पर बैकअप अपने-आप Download/KitchenPlan में बन जाता है।","lastBackup":"आख़िरी बैकअप","noBackup":"अभी कोई बैकअप नहीं","export":"एक्सपोर्ट","restore":"बैकअप वापस लाएँ","exportTitle":"डेटा एक्सपोर्ट करें","exportNote":"फ़ाइल कहाँ सेव करनी है, आप चुनेंगे — फ़ोन या Google Drive।","expMonth":"इस महीने का — CSV (Excel / Sheets)","expAll":"सारा डेटा — CSV","expBackup":"पूरा बैकअप — वापस लाने के लिए (.json)","saved":"सेव हो गया","restored":"{n} दिन वापस आ गए","badFile":"यह Kitchen Plan का बैकअप नहीं है","tickAll":"सब ✓","planNote":"प्लान: {k} kcal · प्रोटीन {p} ग्राम","expGym":"वर्कआउट — CSV","planned":"प्लान","weight":"वज़न","weightNote":"सुबह, खाली पेट","avg7":"7 दिन का औसत","gym":"वर्कआउट","gymSub":"6 दिन का रूटीन","rest":"आराम का दिन","restNote":"आराम, हल्की वॉक, स्ट्रेचिंग।","trainAnyway":"फिर भी वर्कआउट करना है? चुनें:","sets":"सेट","volume":"वॉल्यूम","lastTime":"पिछली बार","addSet":"+ सेट","delSet":"− सेट","addEx":"एक्सरसाइज़ जोड़ें","editRoutine":"रूटीन बदलें","primary":"मुख्य","secondary":"साथ में","noWorkout":"अभी कोई वर्कआउट नहीं","reps":"रेप्स","sec":"सेकंड","weekDone":"इस हफ़्ते","routineTitle":"मेरा रूटीन","noneOpt":"— आराम —","resetRoutine":"शुरुआती रूटीन वापस लाएँ","routineNote":"मुख्य मसल को ज़्यादा सेट (4), साथ वाले को 3। बदलने पर उस दिन की एक्सरसाइज़ नई बन जाती हैं।","workoutsHist":"पिछले वर्कआउट"},"days":[{"day":"सोमवार","alt":"Monday","short":"सोम","color":"#0F766E","items":[{"name":"लेमन गार्लिक हर्ब चिकन","recipe":{"name":"लेमन गार्लिक हर्ब चिकन","kind":"चिकन","air":"एयर फ्रायर 190°C · 10–12 मिनट","ings":[["चिकन ब्रेस्ट","750 ग्राम"],["लहसुन (कुचला)","6 कली"],["नींबू का रस","2 बड़े चम्मच"],["ऑलिव ऑयल","1 बड़ा चम्मच"],["ओरिगैनो / मिक्स्ड हर्ब्स","1 छोटा चम्मच"],["कश्मीरी मिर्च","1 छोटा चम्मच"],["काली मिर्च","1 छोटा चम्मच"],["नमक",""]],"steps":[]},"id":"ch_lemon","n":{"kcal":189,"p":30.0,"c":2.3,"f":5.9}},{"name":"जीरा राइस","recipe":{"name":"जीरा राइस","kind":"अनाज","air":"","ings":[["चावल","200 ग्राम"],["पानी","400 मि.ली."],["घी","1 छोटा चम्मच"],["जीरा","1 छोटा चम्मच"],["नमक",""]],"steps":["चावल धोकर 20 मिनट भिगो दें।","घी में जीरा चटकाएँ, चावल + 400 मि.ली. पानी + नमक। कुकर में 2 सीटी / ढककर 12–15 मिनट।"]},"hint":"","id":"jeera_rice","n":{"kcal":128,"p":2.3,"c":26.5,"f":1.0}},{"name":"गाढ़ी मूंग दाल","recipe":{"name":"गाढ़ी मूंग दाल","kind":"दाल","air":"","ings":[["पीली मूंग दाल","150 ग्राम"],["पानी","450 मि.ली."],["हल्दी","½ छोटा चम्मच"],["नमक",""],["घी","1 छोटा चम्मच"],["जीरा","1 छोटा चम्मच"],["लहसुन","3 कली"],["हींग","1 चुटकी"],["हरा धनिया","स्वाद अनुसार"]],"steps":["30 मिनट भीगी दाल + 450 मि.ली. पानी + हल्दी + नमक: कुकर में 3 सीटी। दाल **बहुत गाढ़ी** रखें।","तड़का: 1 छोटा चम्मच घी, जीरा, लहसुन, हींग। ऊपर हरा धनिया।"]},"hint":"","id":"moong_dal","n":{"kcal":108,"p":6.9,"c":17.2,"f":1.2}},{"name":"ग्रीक सलाद","recipe":{"name":"ग्रीक सलाद","kind":"सलाद","air":"","ings":[["खीरा","2"],["टमाटर","2"],["शिमला मिर्च","1"],["प्याज़","1"],["नींबू","1"],["ओरिगैनो","½ छोटा चम्मच"],["काली मिर्च","½ छोटा चम्मच"],["नमक",""]],"steps":["सब बड़े टुकड़ों में काटें।","नींबू, ओरिगैनो, काली मिर्च, नमक — खाने के समय डालें (पहले डालने से पानी छोड़ता है)।"]},"hint":"","desc":"खीरा, टमाटर, शिमला मिर्च, प्याज़ + ओरिगैनो","id":"greek_salad","n":{"kcal":20,"p":0.8,"c":4.7,"f":0.2}},{"name":"आलू वेजेज़","recipe":{"name":"आलू वेजेज़","kind":"सब्ज़ी","air":"एयर फ्रायर 200°C · 18–22 मिनट","ings":[["आलू","500 ग्राम"],["तेल","1 बड़ा चम्मच"],["कश्मीरी मिर्च","½ छोटा चम्मच"],["मिक्स्ड हर्ब्स","½ छोटा चम्मच"],["नमक",""]],"steps":["छिलके के साथ लंबी वेजेज़ काटें। 15 मिनट पानी में भिगोकर कपड़े से सुखा लें।","तेल + मसाले में लपेटें। **एयर फ्रायर 200°C, 18–22 मिनट**, बीच में हिलाएँ।"]},"hint":"एयर फ्रायर 200°C · 18–22 मिनट","id":"aloo_wedges","n":{"kcal":138,"p":2.8,"c":23.9,"f":3.8}},{"name":"मशरूम सूप","recipe":{"name":"मशरूम सूप","kind":"सूप","air":"","ings":[["मशरूम","250 ग्राम"],["प्याज़","1 छोटा"],["लहसुन","3 कली"],["मक्खन","1 छोटा चम्मच"],["पानी","400 मि.ली."],["मिल्क पाउडर","2 बड़े चम्मच"]],"steps":["मक्खन में प्याज़-लहसुन 2 मिनट, फिर मशरूम 5 मिनट। 300 मि.ली. पानी, 10 मिनट। ब्लेंड करें।","मिल्क पाउडर 100 मि.ली. गरम पानी में घोलकर मिलाएँ, 2 मिनट गरम करें। नमक, काली मिर्च।"]},"id":"mush_soup","n":{"kcal":30,"p":2.3,"c":4.1,"f":0.8}},{"name":"लहसुन वाली ब्रोकली","recipe":{"name":"लहसुन वाली ब्रोकली","kind":"सब्ज़ी","air":"","ings":[["ब्रोकली","300 ग्राम"],["तेल","1 छोटा चम्मच"],["लहसुन","3 कली"],["काली मिर्च","¼ छोटा चम्मच"],["नमक",""]],"steps":["छोटे टुकड़े, 2 मिनट उबालकर पानी निकाल दें।","1 छोटा चम्मच तेल में लहसुन 30 सेकंड, ब्रोकली 2–3 मिनट। नमक, काली मिर्च — थोड़ी कुरकुरी रखें।"]},"hint":"","id":"garlic_broccoli","n":{"kcal":56,"p":3.2,"c":8.3,"f":2.0}}],"tonight":"कल के लिए: **150 ग्राम काला चना** भिगो दें + **300 ग्राम दही** कपड़े में बाँधकर लटका दें (टिक्का के लिए)।"},{"day":"मंगलवार","alt":"Tuesday","short":"मंगल","color":"#C2410C","items":[{"name":"तंदूरी चिकन टिक्का","recipe":{"name":"तंदूरी चिकन टिक्का","kind":"चिकन","air":"एयर फ्रायर 190°C · 10–12 मिनट","ings":[["चिकन ब्रेस्ट","750 ग्राम"],["गाढ़ा दही","150 ग्राम"],["अदरक-लहसुन पेस्ट","1 बड़ा चम्मच"],["तंदूरी मसाला","2 छोटे चम्मच"],["कश्मीरी मिर्च","1 छोटा चम्मच"],["भुना जीरा पाउडर","1 छोटा चम्मच"],["नींबू का रस","1 बड़ा चम्मच"],["नमक",""]],"steps":[]},"id":"ch_tikka","n":{"kcal":173,"p":29.2,"c":2.3,"f":4.5}},{"name":"चावल","recipe":{"name":"चावल","kind":"अनाज","air":"","ings":[["चावल","200 ग्राम"],["पानी","400 मि.ली."]],"steps":["चावल धोकर 20 मिनट भिगो दें।","400 मि.ली. पानी: कुकर में 2 सीटी / ढककर 12–15 मिनट।"]},"hint":"","id":"rice","n":{"kcal":120,"p":2.3,"c":26.3,"f":0.2}},{"name":"काला चना सलाद","recipe":{"name":"काला चना सलाद","kind":"प्रोटीन साइड","air":"","ings":[["काला चना","150 ग्राम"],["खीरा","1"],["टमाटर","1"],["प्याज़","1 छोटा"],["हरी मिर्च","1"],["हरा धनिया","2 बड़े चम्मच"],["नींबू","1"],["चाट मसाला","½ छोटा चम्मच"],["भुना जीरा","½ छोटा चम्मच"],["नमक",""]],"steps":["भीगे चने, नया पानी + नमक: कुकर में 5–6 सीटी (नरम, पर गले नहीं)। ठंडा करें।","कटी सब्ज़ियाँ और मसाले मिलाएँ। नींबू खाने के समय।"]},"id":"kala_salad","n":{"kcal":86,"p":4.0,"c":15.8,"f":1.2}},{"name":"खीरा रायता","recipe":{"name":"खीरा रायता","kind":"दही","air":"","ings":[["दही","250 ग्राम"],["खीरा","1"],["भुना जीरा","½ छोटा चम्मच"],["नमक",""]],"steps":["खीरा कद्दूकस करके पानी निचोड़ें।","फेंटे हुए दही में खीरा, भुना जीरा, नमक।"]},"hint":"","id":"kheera_raita","n":{"kcal":45,"p":2.5,"c":4.4,"f":2.1}},{"name":"शकरकंदी वेजेज़","recipe":{"name":"शकरकंदी वेजेज़","kind":"सब्ज़ी","air":"एयर फ्रायर 190–200°C · 15–20 मिनट","ings":[["शकरकंदी","500 ग्राम"],["तेल","1 बड़ा चम्मच"],["चाट मसाला","½ छोटा चम्मच"],["काली मिर्च","¼ छोटा चम्मच"],["नमक",""]],"steps":["छिलके के साथ वेजेज़ काटें, कपड़े से सुखा लें।","तेल + मसाले में लपेटें। **एयर फ्रायर 190–200°C, 15–20 मिनट**, बीच में हिलाएँ।"]},"hint":"एयर फ्रायर 190–200°C · 15–20 मिनट","id":"shakarkandi_wedges","n":{"kcal":150,"p":2.2,"c":27.2,"f":3.8}},{"name":"मिक्स सब्ज़ी","recipe":{"name":"मिक्स सब्ज़ी","kind":"सब्ज़ी","air":"","ings":[["ब्रोकली","150 ग्राम"],["गाजर","1"],["बीन्स","100 ग्राम"],["शिमला मिर्च","1"],["लहसुन","3 कली"],["तेल","1 बड़ा चम्मच"],["काली मिर्च","½ छोटा चम्मच"],["नमक",""]],"steps":["सब्ज़ी लंबी-पतली काटें।","तेज़ आँच: 1 बड़ा चम्मच तेल में लहसुन, फिर सब्ज़ी 5–6 मिनट — कुरकुरी रखें। नमक, काली मिर्च।"]},"hint":"","id":"mixed_veg","n":{"kcal":66,"p":2.1,"c":8.2,"f":3.5}},{"name":"खीरा सलाद","recipe":{"name":"खीरा सलाद","kind":"सलाद","air":"","ings":[["खीरा","2"],["नींबू","स्वाद अनुसार"],["काली मिर्च","¼ छोटा चम्मच"],["नमक",""]],"steps":["खीरा गोल काटें। नींबू, काली मिर्च, नमक खाने के समय।"]},"hint":"","id":"kheera_salad","n":{"kcal":16,"p":0.7,"c":3.8,"f":0.1}}],"tonight":"कल के लिए: **150 ग्राम काबुली चना** भिगो दें।"},{"day":"बुधवार","alt":"Wednesday","short":"बुध","color":"#4F46E5","items":[{"name":"मेडिटेरेनियन हर्ब चिकन","recipe":{"name":"मेडिटेरेनियन हर्ब चिकन","kind":"चिकन","air":"एयर फ्रायर 190°C · 10–12 मिनट","ings":[["चिकन ब्रेस्ट","750 ग्राम"],["लहसुन (कुचला)","5 कली"],["नींबू का रस","2 बड़े चम्मच"],["ऑलिव ऑयल","1 बड़ा चम्मच"],["ओरिगैनो / मिक्स्ड हर्ब्स","1 छोटा चम्मच"],["जीरा पाउडर","½ छोटा चम्मच"],["कश्मीरी मिर्च","1 छोटा चम्मच"],["काली मिर्च","1 छोटा चम्मच"],["नमक",""]],"steps":[]},"id":"ch_med","n":{"kcal":189,"p":30.0,"c":2.2,"f":6.0}},{"name":"नमकीन सब्ज़ी दलिया","recipe":{"name":"नमकीन सब्ज़ी दलिया","kind":"अनाज","air":"","ings":[["दलिया","150 ग्राम"],["गाजर","1"],["मटर","50 ग्राम"],["प्याज़","1"],["तेल","1 छोटा चम्मच"],["जीरा","½ छोटा चम्मच"],["हल्दी","¼ छोटा चम्मच"],["पानी","600 मि.ली."],["नमक",""]],"steps":["1 छोटा चम्मच तेल में जीरा, प्याज़ 2 मिनट, गाजर-मटर, फिर दलिया 2 मिनट भूनें।","600 मि.ली. पानी, हल्दी, नमक: कुकर में 3 सीटी। खिला-खिला रखें।"]},"hint":"","id":"veg_dalia","n":{"kcal":102,"p":3.5,"c":21.1,"f":1.1}},{"name":"काबुली चना सलाद","recipe":{"name":"काबुली चना सलाद","kind":"प्रोटीन साइड","air":"","ings":[["काबुली चना","150 ग्राम"],["खीरा","1"],["टमाटर","1"],["प्याज़","1 छोटा"],["शिमला मिर्च","½"],["हरा धनिया","2 बड़े चम्मच"],["नींबू","1"],["ऑलिव ऑयल","1 छोटा चम्मच"],["काली मिर्च","½ छोटा चम्मच"],["नमक",""]],"steps":["भीगे चने, नया पानी + नमक: कुकर में 5–6 सीटी — नरम। ठंडा करें।","कटी सब्ज़ियाँ, धनिया मिलाएँ। नींबू, ऑलिव ऑयल, काली मिर्च, नमक खाने के समय।"]},"id":"kabuli_salad","n":{"kcal":87,"p":4.2,"c":14.5,"f":1.8}},{"name":"आलू वेजेज़","recipe":{"name":"आलू वेजेज़","kind":"सब्ज़ी","air":"एयर फ्रायर 200°C · 18–22 मिनट","ings":[["आलू","500 ग्राम"],["तेल","1 बड़ा चम्मच"],["कश्मीरी मिर्च","½ छोटा चम्मच"],["मिक्स्ड हर्ब्स","½ छोटा चम्मच"],["नमक",""]],"steps":["छिलके के साथ लंबी वेजेज़ काटें। 15 मिनट पानी में भिगोकर कपड़े से सुखा लें।","तेल + मसाले में लपेटें। **एयर फ्रायर 200°C, 18–22 मिनट**, बीच में हिलाएँ।"]},"hint":"एयर फ्रायर 200°C · 18–22 मिनट","id":"aloo_wedges","n":{"kcal":138,"p":2.8,"c":23.9,"f":3.8}},{"name":"टमाटर सूप","recipe":{"name":"टमाटर सूप","kind":"सूप","air":"","ings":[["टमाटर","500 ग्राम"],["प्याज़","1"],["लहसुन","3 कली"],["तेल","1 छोटा चम्मच"],["पानी","300 मि.ली."],["मिल्क पाउडर (चाहें तो)","1 बड़ा चम्मच"]],"steps":["तेल में प्याज़-लहसुन 2 मिनट, टमाटर 8–10 मिनट। पानी, 10 मिनट। ब्लेंड करें।","नमक, काली मिर्च। क्रीमी चाहिए तो मिल्क पाउडर घोलकर मिलाएँ।"]},"id":"tom_soup","n":{"kcal":27,"p":1.2,"c":4.7,"f":0.7}},{"name":"मशरूम + शिमला मिर्च","recipe":{"name":"मशरूम + शिमला मिर्च","kind":"सब्ज़ी","air":"","ings":[["मशरूम","200 ग्राम"],["शिमला मिर्च","1"],["लहसुन","2 कली"],["तेल","1 छोटा चम्मच"],["काली मिर्च","½ छोटा चम्मच"],["नमक",""]],"steps":["तेज़ आँच: 1 छोटा चम्मच तेल में लहसुन, मशरूम 3–4 मिनट (पानी सूखने दें), फिर शिमला मिर्च 2 मिनट। नमक, काली मिर्च।"]},"hint":"","id":"mush_capsicum","n":{"kcal":49,"p":3.2,"c":6.1,"f":2.2}}],"tonight":"कल के लिए: **200 ग्राम दही** कपड़े में लटका दें (कोलस्लॉ के लिए)।"},{"day":"गुरुवार","alt":"Thursday","short":"गुरु","color":"#BE123C","items":[{"name":"चिकन करी (पपरिका टमाटर)","recipe":{"name":"चिकन करी (पपरिका टमाटर)","kind":"चिकन","air":"एयर फ्रायर 190°C · 10–12 मिनट","ings":[["चिकन ब्रेस्ट","750 ग्राम"],["प्याज़ (बारीक)","1"],["लहसुन","5 कली"],["कश्मीरी मिर्च","2 छोटे चम्मच"],["टमाटर प्यूरी","200 ग्राम"],["ऑलिव ऑयल","1 बड़ा चम्मच"],["मिल्क पाउडर","1 बड़ा चम्मच"],["काली मिर्च","½ छोटा चम्मच"],["नमक",""]],"steps":["ग्रेवी: तेल में प्याज़-लहसुन, कश्मीरी मिर्च, टमाटर प्यूरी 5 मिनट। मिल्क पाउडर ½ कप पानी में घोलकर डालें।","एयर फ्राई किया चिकन ग्रेवी में डालकर 3–4 मिनट।"]},"id":"ch_paprika","n":{"kcal":134,"p":19.7,"c":4.6,"f":3.8}},{"name":"पास्ता","recipe":{"name":"पास्ता","kind":"अनाज","air":"","ings":[["पास्ता (सूखा)","180 ग्राम"],["पानी","1.5 लीटर"],["नमक","1 छोटा चम्मच"]],"steps":["उबलते नमक वाले पानी में पास्ता 8–10 मिनट। पानी निकाल दें।","चिकन करी की ग्रेवी में मिलाएँ।"]},"hint":"","id":"pasta","n":{"kcal":148,"p":5.2,"c":30.0,"f":0.6}},{"name":"बीन्स","recipe":{"name":"बीन्स","kind":"सब्ज़ी","air":"","ings":[["बीन्स","250 ग्राम"],["मक्खन","1 छोटा चम्मच"],["लहसुन","2 कली"],["काली मिर्च","¼ छोटा चम्मच"],["नमक",""]],"steps":["बीन्स 2 इंच के टुकड़े, 4–5 मिनट उबालें / भाप दें।","1 छोटा चम्मच मक्खन में लहसुन, बीन्स 1–2 मिनट। नमक, काली मिर्च।"]},"hint":"","id":"beans","n":{"kcal":51,"p":2.0,"c":8.2,"f":1.9}},{"name":"कोलस्लॉ","recipe":{"name":"कोलस्लॉ","kind":"सलाद","air":"","ings":[["पत्ता गोभी","250 ग्राम"],["गाजर","1"],["गाढ़ा दही","100 ग्राम"],["मेयोनीज़","1 बड़ा चम्मच"],["नींबू","स्वाद अनुसार"],["काली मिर्च","½ छोटा चम्मच"],["नमक",""]],"steps":["गोभी, गाजर पतली लंबी काटें / कद्दूकस करें। दही, मेयो, नींबू, काली मिर्च, नमक मिलाएँ — खाने से थोड़ा पहले।"]},"id":"coleslaw","n":{"kcal":64,"p":2.9,"c":6.1,"f":3.5}},{"name":"चावल","recipe":{"name":"चावल","kind":"अनाज","air":"","ings":[["चावल","200 ग्राम"],["पानी","400 मि.ली."]],"steps":["चावल धोकर 20 मिनट भिगो दें।","400 मि.ली. पानी: कुकर में 2 सीटी / ढककर 12–15 मिनट।"]},"hint":"","id":"rice","n":{"kcal":120,"p":2.3,"c":26.3,"f":0.2}},{"name":"पनीर भुर्जी","recipe":{"name":"पनीर भुर्जी","kind":"सब्ज़ी","air":"","ings":[["पनीर","200 ग्राम"],["प्याज़","1"],["टमाटर","1"],["हरी मिर्च","1"],["तेल","1 छोटा चम्मच"],["जीरा","½ छोटा चम्मच"],["हल्दी","¼ छोटा चम्मच"],["हरा धनिया","2 बड़े चम्मच"],["नमक",""]],"steps":["1 छोटा चम्मच तेल में जीरा, प्याज़ 2 मिनट, टमाटर + हरी मिर्च + हल्दी 3 मिनट।","पनीर हाथ से मसलकर 2 मिनट। नमक, धनिया। ज़्यादा न पकाएँ (सख़्त हो जाता है)।"]},"hint":"","id":"paneer_bhurji","n":{"kcal":177,"p":10.8,"c":4.8,"f":12.9}},{"name":"रोस्टेड गाजर + शिमला मिर्च","recipe":{"name":"रोस्टेड गाजर + शिमला मिर्च","kind":"सब्ज़ी","air":"एयर फ्रायर 190°C · 10–12 मिनट","ings":[["गाजर","2"],["शिमला मिर्च","2"],["तेल","1 छोटा चम्मच"],["मिक्स्ड हर्ब्स","½ छोटा चम्मच"],["नमक",""]],"steps":["मोटे टुकड़े काटें। तेल + हर्ब्स + नमक में लपेटें। **एयर फ्रायर 190°C, 10–12 मिनट।**"]},"hint":"एयर फ्रायर 190°C · 10–12 मिनट","id":"roast_gajar_capsicum","n":{"kcal":52,"p":1.2,"c":8.9,"f":1.8}}],"tonight":"कल के लिए: **150 ग्राम काला चना** भिगो दें + **400 ग्राम दही** लटका दें (लहसुन वाले दही के लिए)।"},{"day":"शुक्रवार","alt":"Friday","short":"शुक्र","color":"#A16207","items":[{"name":"चिकन शवारमा स्ट्रिप्स","recipe":{"name":"चिकन शवारमा स्ट्रिप्स","kind":"चिकन","air":"एयर फ्रायर 190°C · 10–12 मिनट","ings":[["चिकन ब्रेस्ट","750 ग्राम"],["दही","100 ग्राम"],["लहसुन (कुचला)","5 कली"],["नींबू का रस","2 बड़े चम्मच"],["जीरा पाउडर","1 छोटा चम्मच"],["धनिया पाउडर","1 छोटा चम्मच"],["कश्मीरी मिर्च","1 छोटा चम्मच"],["काली मिर्च","½ छोटा चम्मच"],["दालचीनी पाउडर","1 चुटकी"],["नमक",""]],"steps":[]},"id":"ch_shawarma","n":{"kcal":167,"p":28.4,"c":2.9,"f":3.9}},{"name":"चावल","recipe":{"name":"चावल","kind":"अनाज","air":"","ings":[["चावल","200 ग्राम"],["पानी","400 मि.ली."]],"steps":["चावल धोकर 20 मिनट भिगो दें।","400 मि.ली. पानी: कुकर में 2 सीटी / ढककर 12–15 मिनट।"]},"hint":"","id":"rice","n":{"kcal":120,"p":2.3,"c":26.3,"f":0.2}},{"name":"काला चना सलाद","recipe":{"name":"काला चना सलाद","kind":"प्रोटीन साइड","air":"","ings":[["काला चना","150 ग्राम"],["खीरा","1"],["टमाटर","1"],["प्याज़","1 छोटा"],["हरी मिर्च","1"],["हरा धनिया","2 बड़े चम्मच"],["नींबू","1"],["चाट मसाला","½ छोटा चम्मच"],["भुना जीरा","½ छोटा चम्मच"],["नमक",""]],"steps":["भीगे चने, नया पानी + नमक: कुकर में 5–6 सीटी (नरम, पर गले नहीं)। ठंडा करें।","कटी सब्ज़ियाँ और मसाले मिलाएँ। नींबू खाने के समय।"]},"id":"kala_salad","n":{"kcal":86,"p":4.0,"c":15.8,"f":1.2}},{"name":"लहसुन वाला दही","recipe":{"name":"लहसुन वाला दही","kind":"दही","air":"","ings":[["गाढ़ा दही","200 ग्राम"],["लहसुन","1 कली"],["नींबू","स्वाद अनुसार"],["नमक",""]],"steps":["गाढ़े दही में 1 कली लहसुन कद्दूकस, नींबू, नमक। फेंटकर स्मूद करें।"]},"hint":"","id":"garlic_dahi","n":{"kcal":94,"p":8.5,"c":4.7,"f":4.7}},{"name":"शकरकंदी वेजेज़","recipe":{"name":"शकरकंदी वेजेज़","kind":"सब्ज़ी","air":"एयर फ्रायर 190–200°C · 15–20 मिनट","ings":[["शकरकंदी","500 ग्राम"],["तेल","1 बड़ा चम्मच"],["चाट मसाला","½ छोटा चम्मच"],["काली मिर्च","¼ छोटा चम्मच"],["नमक",""]],"steps":["छिलके के साथ वेजेज़ काटें, कपड़े से सुखा लें।","तेल + मसाले में लपेटें। **एयर फ्रायर 190–200°C, 15–20 मिनट**, बीच में हिलाएँ।"]},"hint":"एयर फ्रायर 190–200°C · 15–20 मिनट","id":"shakarkandi_wedges","n":{"kcal":150,"p":2.2,"c":27.2,"f":3.8}},{"name":"ब्रोकली सूप","recipe":{"name":"ब्रोकली सूप","kind":"सूप","air":"","ings":[["ब्रोकली","300 ग्राम"],["प्याज़","1 छोटा"],["लहसुन","2 कली"],["पानी","450 मि.ली."],["मिल्क पाउडर","2½ बड़े चम्मच"]],"steps":["350 मि.ली. पानी में प्याज़, लहसुन, ब्रोकली 8–10 मिनट उबालें। ब्लेंड करें।","मिल्क पाउडर 100 मि.ली. गरम पानी में घोलकर मिलाएँ, 2 मिनट गरम करें। नमक, काली मिर्च।"]},"id":"broc_soup","n":{"kcal":30,"p":2.4,"c":5.4,"f":0.2}},{"name":"खीरा सलाद","recipe":{"name":"खीरा सलाद","kind":"सलाद","air":"","ings":[["खीरा","2"],["नींबू","स्वाद अनुसार"],["काली मिर्च","¼ छोटा चम्मच"],["नमक",""]],"steps":["खीरा गोल काटें। नींबू, काली मिर्च, नमक खाने के समय।"]},"hint":"","id":"kheera_salad","n":{"kcal":16,"p":0.7,"c":3.8,"f":0.1}}],"tonight":"कल के लिए: **120 ग्राम राजमा** पानी में भिगो दें।"},{"day":"शनिवार","alt":"Saturday","short":"शनि","color":"#15803D","items":[{"name":"हरियाली चिकन","recipe":{"name":"हरियाली चिकन","kind":"चिकन","air":"एयर फ्रायर 190°C · 10–12 मिनट","ings":[["चिकन ब्रेस्ट","750 ग्राम"],["हरा धनिया","1 कप"],["पुदीना","½ कप"],["हरी मिर्च","2"],["लहसुन","4 कली"],["अदरक","1 इंच"],["दही","100 ग्राम"],["नींबू का रस","1 बड़ा चम्मच"],["जीरा पाउडर","1 छोटा चम्मच"],["नमक",""]],"steps":[]},"id":"ch_hariyali","n":{"kcal":161,"p":27.7,"c":2.6,"f":3.7}},{"name":"आलू वेजेज़","recipe":{"name":"आलू वेजेज़","kind":"सब्ज़ी","air":"एयर फ्रायर 200°C · 18–22 मिनट","ings":[["आलू","500 ग्राम"],["तेल","1 बड़ा चम्मच"],["कश्मीरी मिर्च","½ छोटा चम्मच"],["मिक्स्ड हर्ब्स","½ छोटा चम्मच"],["नमक",""]],"steps":["छिलके के साथ लंबी वेजेज़ काटें। 15 मिनट पानी में भिगोकर कपड़े से सुखा लें।","तेल + मसाले में लपेटें। **एयर फ्रायर 200°C, 18–22 मिनट**, बीच में हिलाएँ।"]},"hint":"एयर फ्रायर 200°C · 18–22 मिनट","id":"aloo_wedges","n":{"kcal":138,"p":2.8,"c":23.9,"f":3.8}},{"name":"चटपटा कॉर्न","recipe":{"name":"चटपटा कॉर्न","kind":"सलाद","air":"","ings":[["स्वीट कॉर्न","300 ग्राम"],["प्याज़","1 छोटा"],["टमाटर","1"],["नींबू","½"],["चाट मसाला","½ छोटा चम्मच"],["हरा धनिया","2 बड़े चम्मच"],["नमक",""]],"steps":["कॉर्न 5 मिनट उबालकर पानी निकाल दें।","बारीक प्याज़, टमाटर, धनिया, नींबू, चाट मसाला, नमक मिलाएँ।"]},"hint":"","id":"chatpata_corn","n":{"kcal":64,"p":2.5,"c":14.2,"f":1.0}},{"name":"हरा सलाद","recipe":{"name":"हरा सलाद","kind":"सलाद","air":"","ings":[["पत्ता गोभी","100 ग्राम"],["खीरा","1"],["टमाटर","1"],["गाजर","1"],["नींबू","स्वाद अनुसार"],["नमक",""]],"steps":["सब पतला काटें। नींबू, नमक खाने के समय।"]},"hint":"","id":"green_salad","n":{"kcal":22,"p":0.9,"c":5.2,"f":0.1}},{"name":"चावल","recipe":{"name":"चावल","kind":"अनाज","air":"","ings":[["चावल","200 ग्राम"],["पानी","400 मि.ली."]],"steps":["चावल धोकर 20 मिनट भिगो दें।","400 मि.ली. पानी: कुकर में 2 सीटी / ढककर 12–15 मिनट।"]},"hint":"","id":"rice","n":{"kcal":120,"p":2.3,"c":26.3,"f":0.2}},{"name":"राजमा सलाद","recipe":{"name":"राजमा सलाद","kind":"प्रोटीन साइड","air":"","ings":[["राजमा","120 ग्राम"],["खीरा","1"],["टमाटर","1"],["प्याज़","1 छोटा"],["हरा धनिया","2 बड़े चम्मच"],["नींबू","1"],["चाट मसाला","½ छोटा चम्मच"],["नमक",""]],"steps":["भीगा राजमा, नया पानी + नमक: कुकर में 6–8 सीटी। **बिल्कुल नरम** — कच्चा राजमा पेट खराब करता है।","ठंडा करके कटी सब्ज़ियाँ, धनिया, नींबू, चाट मसाला, नमक मिलाएँ।"]},"id":"rajma_salad","n":{"kcal":69,"p":4.6,"c":13.2,"f":0.2}},{"name":"लहसुन वाले मशरूम","recipe":{"name":"लहसुन वाले मशरूम","kind":"सब्ज़ी","air":"","ings":[["मशरूम","250 ग्राम"],["मक्खन","1 छोटा चम्मच"],["लहसुन","4 कली"],["काली मिर्च","½ छोटा चम्मच"],["हरा धनिया","1 बड़ा चम्मच"],["नमक",""]],"steps":["तेज़ आँच: 1 छोटा चम्मच मक्खन में लहसुन 30 सेकंड, मशरूम 5–6 मिनट जब तक पानी सूख जाए।","नमक, काली मिर्च, धनिया।"]},"hint":"","id":"garlic_mushroom","n":{"kcal":62,"p":4.7,"c":7.4,"f":2.6}}],"tonight":"कल कुछ भिगोना नहीं है। मूंग दाल सुबह 30 मिनट भिगो दें।"},{"day":"रविवार","alt":"Sunday","short":"रवि","color":"#7C3AED","items":[{"name":"घर जैसी चिकन करी","recipe":{"name":"घर जैसी चिकन करी","kind":"चिकन","air":"एयर फ्रायर 190°C · 10–12 मिनट","ings":[["चिकन ब्रेस्ट","750 ग्राम"],["प्याज़ (बारीक)","2"],["टमाटर (बारीक)","2"],["अदरक-लहसुन पेस्ट","1 बड़ा चम्मच"],["तेल","1 बड़ा चम्मच"],["जीरा, हल्दी","½-½ छोटा चम्मच"],["धनिया पाउडर","1½ छोटा चम्मच"],["कश्मीरी मिर्च","1 छोटा चम्मच"],["गरम मसाला","½ छोटा चम्मच"],["नमक",""]],"steps":["करी का मसाला भूनें (**सिर्फ़ 1 बड़ा चम्मच तेल**) + ½ कप पानी।","एयर फ्राई किया चिकन डालकर 3–4 मिनट। गरम मसाला, हरा धनिया।"]},"id":"ch_home","n":{"kcal":123,"p":18.2,"c":3.6,"f":3.6}},{"name":"जीरा राइस","recipe":{"name":"जीरा राइस","kind":"अनाज","air":"","ings":[["चावल","200 ग्राम"],["पानी","400 मि.ली."],["घी","1 छोटा चम्मच"],["जीरा","1 छोटा चम्मच"],["नमक",""]],"steps":["चावल धोकर 20 मिनट भिगो दें।","घी में जीरा चटकाएँ, चावल + 400 मि.ली. पानी + नमक। कुकर में 2 सीटी / ढककर 12–15 मिनट।"]},"hint":"","id":"jeera_rice","n":{"kcal":128,"p":2.3,"c":26.5,"f":1.0}},{"name":"गाढ़ी मूंग दाल","recipe":{"name":"गाढ़ी मूंग दाल","kind":"दाल","air":"","ings":[["पीली मूंग दाल","150 ग्राम"],["पानी","450 मि.ली."],["हल्दी","½ छोटा चम्मच"],["नमक",""],["घी","1 छोटा चम्मच"],["जीरा","1 छोटा चम्मच"],["लहसुन","3 कली"],["हींग","1 चुटकी"],["हरा धनिया","स्वाद अनुसार"]],"steps":["30 मिनट भीगी दाल + 450 मि.ली. पानी + हल्दी + नमक: कुकर में 3 सीटी। दाल **बहुत गाढ़ी** रखें।","तड़का: 1 छोटा चम्मच घी, जीरा, लहसुन, हींग। ऊपर हरा धनिया।"]},"hint":"","id":"moong_dal","n":{"kcal":108,"p":6.9,"c":17.2,"f":1.2}},{"name":"खीरा-टमाटर सलाद","recipe":{"name":"खीरा-टमाटर सलाद","kind":"सलाद","air":"","ings":[["खीरा","2"],["टमाटर","2"],["प्याज़","1"],["नींबू","स्वाद अनुसार"],["चाट मसाला","½ छोटा चम्मच"],["नमक",""]],"steps":["गोल काटें। नींबू, चाट मसाला, नमक खाने के समय।"]},"hint":"","id":"kheera_tamatar_salad","n":{"kcal":20,"p":0.8,"c":4.6,"f":0.1}},{"name":"शकरकंदी वेजेज़","recipe":{"name":"शकरकंदी वेजेज़","kind":"सब्ज़ी","air":"एयर फ्रायर 190–200°C · 15–20 मिनट","ings":[["शकरकंदी","500 ग्राम"],["तेल","1 बड़ा चम्मच"],["चाट मसाला","½ छोटा चम्मच"],["काली मिर्च","¼ छोटा चम्मच"],["नमक",""]],"steps":["छिलके के साथ वेजेज़ काटें, कपड़े से सुखा लें।","तेल + मसाले में लपेटें। **एयर फ्रायर 190–200°C, 15–20 मिनट**, बीच में हिलाएँ।"]},"hint":"एयर फ्रायर 190–200°C · 15–20 मिनट","id":"shakarkandi_wedges","n":{"kcal":150,"p":2.2,"c":27.2,"f":3.8}},{"name":"वेज सूप","recipe":{"name":"वेज सूप","kind":"सूप","air":"","ings":[["गाजर","1"],["बीन्स","100 ग्राम"],["पत्ता गोभी","100 ग्राम"],["टमाटर","1"],["लहसुन","2 कली"],["पानी","750 मि.ली."],["ओरिगैनो","½ छोटा चम्मच"]],"steps":["सब्ज़ियाँ छोटे टुकड़ों में काटें। पानी में 15–20 मिनट धीमी आँच पर पकाएँ।","ओरिगैनो, नमक, काली मिर्च। ब्लेंड नहीं करना।"]},"id":"veg_soup","n":{"kcal":12,"p":0.5,"c":2.8,"f":0.1}},{"name":"पनीर सलाद","recipe":{"name":"पनीर सलाद","kind":"सलाद","air":"","ings":[["पनीर","150 ग्राम"],["तेल","½ छोटा चम्मच"],["खीरा","1"],["टमाटर","1"],["नींबू","स्वाद अनुसार"],["काली मिर्च","½ छोटा चम्मच"],["चाट मसाला","½ छोटा चम्मच"],["नमक",""]],"steps":["पनीर के टुकड़े ½ छोटा चम्मच तेल में 2 मिनट सेंक लें।","खीरा, टमाटर के टुकड़ों के साथ। नींबू, काली मिर्च, चाट मसाला, नमक।"]},"hint":"","id":"paneer_salad","n":{"kcal":101,"p":6.4,"c":3.2,"f":7.2}}],"tonight":"शॉपिंग लिस्ट चेक करें। कल मूंग दाल सुबह 30 मिनट भिगो दें।"}],"soups":[{"name":"मशरूम सूप","kind":"सूप","air":"","ings":[["मशरूम","250 ग्राम"],["प्याज़","1 छोटा"],["लहसुन","3 कली"],["मक्खन","1 छोटा चम्मच"],["पानी","400 मि.ली."],["मिल्क पाउडर","2 बड़े चम्मच"]],"steps":["मक्खन में प्याज़-लहसुन 2 मिनट, फिर मशरूम 5 मिनट। 300 मि.ली. पानी, 10 मिनट। ब्लेंड करें।","मिल्क पाउडर 100 मि.ली. गरम पानी में घोलकर मिलाएँ, 2 मिनट गरम करें। नमक, काली मिर्च।"],"when":"सोमवार डिनर"},{"name":"टमाटर सूप","kind":"सूप","air":"","ings":[["टमाटर","500 ग्राम"],["प्याज़","1"],["लहसुन","3 कली"],["तेल","1 छोटा चम्मच"],["पानी","300 मि.ली."],["मिल्क पाउडर (चाहें तो)","1 बड़ा चम्मच"]],"steps":["तेल में प्याज़-लहसुन 2 मिनट, टमाटर 8–10 मिनट। पानी, 10 मिनट। ब्लेंड करें।","नमक, काली मिर्च। क्रीमी चाहिए तो मिल्क पाउडर घोलकर मिलाएँ।"],"when":"बुधवार डिनर"},{"name":"ब्रोकली सूप","kind":"सूप","air":"","ings":[["ब्रोकली","300 ग्राम"],["प्याज़","1 छोटा"],["लहसुन","2 कली"],["पानी","450 मि.ली."],["मिल्क पाउडर","2½ बड़े चम्मच"]],"steps":["350 मि.ली. पानी में प्याज़, लहसुन, ब्रोकली 8–10 मिनट उबालें। ब्लेंड करें।","मिल्क पाउडर 100 मि.ली. गरम पानी में घोलकर मिलाएँ, 2 मिनट गरम करें। नमक, काली मिर्च।"],"when":"शुक्रवार डिनर"},{"name":"वेज सूप","kind":"सूप","air":"","ings":[["गाजर","1"],["बीन्स","100 ग्राम"],["पत्ता गोभी","100 ग्राम"],["टमाटर","1"],["लहसुन","2 कली"],["पानी","750 मि.ली."],["ओरिगैनो","½ छोटा चम्मच"]],"steps":["सब्ज़ियाँ छोटे टुकड़ों में काटें। पानी में 15–20 मिनट धीमी आँच पर पकाएँ।","ओरिगैनो, नमक, काली मिर्च। ब्लेंड नहीं करना।"],"when":"रविवार डिनर"}],"shop":[{"title":"प्रोटीन + डेयरी","items":[["चिकन ब्रेस्ट","5.25 किलो"],["अंडे","30 (1 ट्रे)"],["दही","2–2.5 किलो"],["पनीर","350 ग्राम"],["स्किम्ड मिल्क पाउडर","60 ग्राम"]]},{"title":"दाल + अनाज","items":[["पीली मूंग दाल","300 ग्राम"],["काला चना","300 ग्राम"],["काबुली चना","150 ग्राम"],["राजमा","120 ग्राम"],["चावल","1.2 किलो"],["दलिया","150 ग्राम"],["पास्ता","200 ग्राम"]]},{"title":"सब्ज़ी","items":[["आलू","1.5 किलो"],["शकरकंदी","1.5 किलो"],["खीरा","14–16"],["टमाटर","2 किलो"],["प्याज़","1 किलो"],["लहसुन","4 गाँठ"],["अदरक","1 टुकड़ा"],["ब्रोकली","750 ग्राम"],["मशरूम","700 ग्राम"],["गाजर","7"],["बीन्स","450 ग्राम"],["शिमला मिर्च","5"],["पत्ता गोभी","1 मध्यम"],["मटर","100 ग्राम"],["स्वीट कॉर्न दाने","300 ग्राम"],["नींबू","15"],["हरा धनिया","3 गड्डी"],["पुदीना","1 गड्डी"],["हरी मिर्च","100 ग्राम"]]},{"title":"पैंट्री","items":[["टमाटर प्यूरी","200 ग्राम"],["अदरक-लहसुन पेस्ट","1 जार"],["मेयोनीज़","1 छोटी बोतल"],["ऑलिव ऑयल, तेल, घी, मक्खन",""]]},{"title":"मसाले","items":[["ओरिगैनो / मिक्स्ड हर्ब्स",""],["कश्मीरी मिर्च",""],["तंदूरी मसाला",""],["जीरा",""],["जीरा पाउडर",""],["धनिया पाउडर",""],["हल्दी",""],["गरम मसाला",""],["दालचीनी",""],["हींग",""],["चाट मसाला",""],["काली मिर्च",""]]}],"foods":[{"id":"ch_lemon","name":"लेमन गार्लिक हर्ब चिकन","n":{"kcal":189,"p":30.0,"c":2.3,"f":5.9}},{"id":"jeera_rice","name":"जीरा राइस","n":{"kcal":128,"p":2.3,"c":26.5,"f":1.0}},{"id":"moong_dal","name":"गाढ़ी मूंग दाल","n":{"kcal":108,"p":6.9,"c":17.2,"f":1.2}},{"id":"greek_salad","name":"ग्रीक सलाद","n":{"kcal":20,"p":0.8,"c":4.7,"f":0.2}},{"id":"aloo_wedges","name":"आलू वेजेज़","n":{"kcal":138,"p":2.8,"c":23.9,"f":3.8}},{"id":"mush_soup","name":"मशरूम सूप","n":{"kcal":30,"p":2.3,"c":4.1,"f":0.8}},{"id":"garlic_broccoli","name":"लहसुन वाली ब्रोकली","n":{"kcal":56,"p":3.2,"c":8.3,"f":2.0}},{"id":"ch_tikka","name":"तंदूरी चिकन टिक्का","n":{"kcal":173,"p":29.2,"c":2.3,"f":4.5}},{"id":"rice","name":"चावल","n":{"kcal":120,"p":2.3,"c":26.3,"f":0.2}},{"id":"kala_salad","name":"काला चना सलाद","n":{"kcal":86,"p":4.0,"c":15.8,"f":1.2}},{"id":"kheera_raita","name":"खीरा रायता","n":{"kcal":45,"p":2.5,"c":4.4,"f":2.1}},{"id":"shakarkandi_wedges","name":"शकरकंदी वेजेज़","n":{"kcal":150,"p":2.2,"c":27.2,"f":3.8}},{"id":"mixed_veg","name":"मिक्स सब्ज़ी","n":{"kcal":66,"p":2.1,"c":8.2,"f":3.5}},{"id":"kheera_salad","name":"खीरा सलाद","n":{"kcal":16,"p":0.7,"c":3.8,"f":0.1}},{"id":"ch_med","name":"मेडिटेरेनियन हर्ब चिकन","n":{"kcal":189,"p":30.0,"c":2.2,"f":6.0}},{"id":"veg_dalia","name":"नमकीन सब्ज़ी दलिया","n":{"kcal":102,"p":3.5,"c":21.1,"f":1.1}},{"id":"kabuli_salad","name":"काबुली चना सलाद","n":{"kcal":87,"p":4.2,"c":14.5,"f":1.8}},{"id":"tom_soup","name":"टमाटर सूप","n":{"kcal":27,"p":1.2,"c":4.7,"f":0.7}},{"id":"mush_capsicum","name":"मशरूम + शिमला मिर्च","n":{"kcal":49,"p":3.2,"c":6.1,"f":2.2}},{"id":"ch_paprika","name":"चिकन करी (पपरिका टमाटर)","n":{"kcal":134,"p":19.7,"c":4.6,"f":3.8}},{"id":"pasta","name":"पास्ता","n":{"kcal":148,"p":5.2,"c":30.0,"f":0.6}},{"id":"beans","name":"बीन्स","n":{"kcal":51,"p":2.0,"c":8.2,"f":1.9}},{"id":"coleslaw","name":"कोलस्लॉ","n":{"kcal":64,"p":2.9,"c":6.1,"f":3.5}},{"id":"paneer_bhurji","name":"पनीर भुर्जी","n":{"kcal":177,"p":10.8,"c":4.8,"f":12.9}},{"id":"roast_gajar_capsicum","name":"रोस्टेड गाजर + शिमला मिर्च","n":{"kcal":52,"p":1.2,"c":8.9,"f":1.8}},{"id":"ch_shawarma","name":"चिकन शवारमा स्ट्रिप्स","n":{"kcal":167,"p":28.4,"c":2.9,"f":3.9}},{"id":"garlic_dahi","name":"लहसुन वाला दही","n":{"kcal":94,"p":8.5,"c":4.7,"f":4.7}},{"id":"broc_soup","name":"ब्रोकली सूप","n":{"kcal":30,"p":2.4,"c":5.4,"f":0.2}},{"id":"ch_hariyali","name":"हरियाली चिकन","n":{"kcal":161,"p":27.7,"c":2.6,"f":3.7}},{"id":"chatpata_corn","name":"चटपटा कॉर्न","n":{"kcal":64,"p":2.5,"c":14.2,"f":1.0}},{"id":"green_salad","name":"हरा सलाद","n":{"kcal":22,"p":0.9,"c":5.2,"f":0.1}},{"id":"rajma_salad","name":"राजमा सलाद","n":{"kcal":69,"p":4.6,"c":13.2,"f":0.2}},{"id":"garlic_mushroom","name":"लहसुन वाले मशरूम","n":{"kcal":62,"p":4.7,"c":7.4,"f":2.6}},{"id":"ch_home","name":"घर जैसी चिकन करी","n":{"kcal":123,"p":18.2,"c":3.6,"f":3.6}},{"id":"kheera_tamatar_salad","name":"खीरा-टमाटर सलाद","n":{"kcal":20,"p":0.8,"c":4.6,"f":0.1}},{"id":"veg_soup","name":"वेज सूप","n":{"kcal":12,"p":0.5,"c":2.8,"f":0.1}},{"id":"paneer_salad","name":"पनीर सलाद","n":{"kcal":101,"p":6.4,"c":3.2,"f":7.2}}],"staples":[{"id":"oats","name":"ओवरनाइट ओट्स (मेरा बाउल)","unit":"बाउल","g":300,"n":{"kcal":332,"p":16.5,"c":41.8,"f":11.9},"meal":"b"},{"id":"yeast","name":"यीस्ट प्रोटीन (1 स्कूप)","unit":"स्कूप","g":30,"n":{"kcal":115,"p":24,"c":2,"f":1.5},"meal":"w"},{"id":"egg","name":"उबला अंडा","unit":"अंडा","g":50,"n":{"kcal":70,"p":6,"c":0.4,"f":4.8},"meal":"s"}],"rules":[["चिकन:","रोज़ 750 ग्राम (3 लोग)। **एयर फ्रायर 190°C, 10–12 मिनट** → **2 डिब्बे**: लंच + डिनर।"],["तेल, घी, मक्खन:","चम्मच से नापकर डालें। बोतल से सीधे नहीं।"],["दूध नहीं:","हमेशा **स्किम्ड मिल्क पाउडर**, गरम पानी में घोलकर।"],["एयर फ्रायर:","बास्केट 2/3 से ज़्यादा न भरें। बीच में पलटें / हिलाएँ।"],["फ्रिज:","डिनर का खाना और बचे चावल तुरंत फ्रिज में।"]],"measure":"बड़ा चम्मच = 15 मि.ली. · छोटा चम्मच = 5 मि.ली. · कटोरी = 150 मि.ली.","air":[["चिकन (हर दिन)","190°C","10–12 मिनट"],["आलू वेजेज़","200°C","18–22 मिनट"],["शकरकंदी वेजेज़","190–200°C","15–20 मिनट"],["गाजर, शिमला मिर्च","190°C","10–12 मिनट"]],"diet":{"title":"डाइट प्लेट — मेरे लिए","items":[["चिकन:","मेरा पूरा हिस्सा।"],["दाल / चना / राजमा:","1 कटोरी।"],["लंच:","चावल / दलिया / पास्ता / वेजेज़ — कुल 1 कटोरी। दाल-चने वाले दिन **¾ कटोरी**।"],["डिनर:","पहले 1 बाउल सूप। चावल / वेजेज़ — सिर्फ़ **½ कटोरी**।"],["सब्ज़ी और सलाद:","2 कटोरी — ज़्यादा भी चलेगा।"]]}},"hl":{"code":"hl","label":"Hinglish","sample":"Aaj kya banana hai?","ui":{"appName":"Kitchen Plan","week":"Hafta","shop":"Shopping","guide":"Rules","today":"Aaj","dishes":"cheezein","recipe":"Recipe","noRecipeTitle":"Recipe ki zaroorat nahi","noRecipe":"Jaise roz banate hain, waise hi banao.","whatToMake":"Kya banana hai?","lunchDinner":"3 log · Lunch + Dinner","start":"Banana shuru karo","startSub":"Saari cheezein, ek-ek karke","ingredients":"Saamaan","method":"Tareeka","tonight":"Aaj raat ki taiyaari","next":"Aage","prev":"Peeche","finish":"Poora","allDone":"Aaj ka sab ho gaya!","allDoneSub":"Bahut badhiya. Sone se pehle yeh kar do:","markDone":"Ho gaya","isDone":"Ho gaya","clear":"Tick hatao","shopTitle":"Hafte ki shopping","shopSub":"3 log · 7 din · lagbhag quantity","bought":"liya","rules":"Roz ke rules","airFryer":"Air fryer — temperature aur time","measure":"Naap","soups":"Soup — 4 recipes","nightPrep":"Raat ki taiyaari — poora hafta","settings":"Settings","language":"Bhasha","textSize":"Font size","done":"Theek hai","backToDay":"Din par wapas","langShort":"Hing","dinner":"dinner","tracker":"Tracker","trackerSub":"Sirf mere liye","eaten":"khaaya","left":"baaki","over":"zyada","of":"mein se","protein":"Protein","carbs":"Carbs","fat":"Fat","meals":["Nashta","Lunch","Workout ke baad","Snack","Dinner"],"add":"Jodo","addTo":"{m} mein jodo","search":"Dhoondo…","todayMenu":"Us din ka menu","staples":"Roz ka","allFoods":"Saari dishes","custom":"Kuch aur (khud likho)","per100":"100 g mein","per":"1 {u} mein","grams":"gram","save":"Save","remove":"Hatao","name":"Naam","week7":"Pichhle 7 din","avg":"average","history":"Purane din","nothing":"Abhi kuch nahi likha","targets":"Target badlo","targetKcal":"Calorie target","targetP":"Protein target (g)","menuUpdated":"Menu update ho gaya","appUpdate":"Naya app version aaya hai — update karo","katori":"1 katori","nutri":"100 g ≈ {k} kcal · protein {p} g","dataTitle":"Aapka data","dataNote":"Sirf isi phone par save hai. Har entry ke baad backup apne-aap Download/KitchenPlan mein ban jaata hai.","lastBackup":"Aakhri backup","noBackup":"Abhi koi backup nahi","export":"Export","restore":"Backup wapas lao","exportTitle":"Data export karo","exportNote":"File kahan save karni hai, aap chunoge — phone ya Google Drive.","expMonth":"Is mahine ka — CSV (Excel / Sheets)","expAll":"Saara data — CSV","expBackup":"Poora backup — wapas laane ke liye (.json)","saved":"Save ho gaya","restored":"{n} din wapas aa gaye","badFile":"Yeh Kitchen Plan ka backup nahi hai","tickAll":"Sab ✓","planNote":"Plan: {k} kcal · protein {p} g","expGym":"Workouts — CSV","planned":"Plan","weight":"Wazan","weightNote":"Subah, khaali pet","avg7":"7 din ka average","gym":"Workout","gymSub":"6 din ka routine","rest":"Aaram ka din","restNote":"Aaram, halki walk, stretching.","trainAnyway":"Phir bhi workout karna hai? Chuno:","sets":"Sets","volume":"Volume","lastTime":"Pichhli baar","addSet":"+ Set","delSet":"− Set","addEx":"Exercise jodo","editRoutine":"Routine badlo","primary":"Main","secondary":"Saath mein","noWorkout":"Abhi koi workout nahi","reps":"reps","sec":"sec","weekDone":"Is hafte","routineTitle":"Mera routine","noneOpt":"— Aaram —","resetRoutine":"Shuru wala routine wapas lao","routineNote":"Main muscle ke zyada sets (4), saath wale ke 3. Badalne par us din ki exercises nayi ban jaati hain.","workoutsHist":"Pichhle workouts"},"days":[{"day":"Monday","alt":"Somvaar","short":"Mon","color":"#0F766E","items":[{"name":"Lemon Garlic Herb Chicken","recipe":{"name":"Lemon Garlic Herb Chicken","kind":"chicken","air":"Air fryer 190°C · 10–12 min","ings":[["Chicken breast","750 g"],["Lehsun (crushed)","6 kali"],["Nimbu ka ras","2 tbsp"],["Olive oil","1 tbsp"],["Oregano / mixed herbs","1 tsp"],["Kashmiri mirch","1 tsp"],["Kali mirch","1 tsp"],["Namak",""]],"steps":[]},"id":"ch_lemon","n":{"kcal":189,"p":30.0,"c":2.3,"f":5.9}},{"name":"Jeera rice","recipe":{"name":"Jeera rice","kind":"anaaj","air":"","ings":[["Chawal","200 g"],["Paani","400 ml"],["Ghee","1 tsp"],["Jeera","1 tsp"],["Namak",""]],"steps":["Chawal dho kar 20 min bhigo do.","Ghee mein jeera chatkao, chawal + 400 ml paani + namak. Cooker 2 seeti / dhak kar 12–15 min."]},"hint":"","id":"jeera_rice","n":{"kcal":128,"p":2.3,"c":26.5,"f":1.0}},{"name":"Gaadha moong dal","recipe":{"name":"Gaadha moong dal","kind":"dal","air":"","ings":[["Peeli moong dal","150 g"],["Paani","450 ml"],["Haldi","½ tsp"],["Namak",""],["Ghee","1 tsp"],["Jeera","1 tsp"],["Lehsun","3 kali"],["Hing","1 chutki"],["Hara dhaniya","swaad anusaar"]],"steps":["30 min bhigi dal + 450 ml paani + haldi + namak: cooker 3 seeti. **Bahut gaadhi** rakho.","Tadka: 1 tsp ghee, jeera, lehsun, hing. Upar dhaniya."]},"hint":"","id":"moong_dal","n":{"kcal":108,"p":6.9,"c":17.2,"f":1.2}},{"name":"Greek salad","recipe":{"name":"Greek salad","kind":"salad","air":"","ings":[["Kheera","2"],["Tamatar","2"],["Shimla mirch","1"],["Pyaaz","1"],["Nimbu","1"],["Oregano","½ tsp"],["Kali mirch","½ tsp"],["Namak",""]],"steps":["Sab bade tukdon mein kaato.","Nimbu, oregano, kali mirch, namak — khaane ke time (pehle daaloge to paani chhodega)."]},"hint":"","desc":"kheera, tamatar, shimla mirch, pyaaz + oregano","id":"greek_salad","n":{"kcal":20,"p":0.8,"c":4.7,"f":0.2}},{"name":"Aloo wedges","recipe":{"name":"Aloo wedges","kind":"sabzi","air":"Air fryer 200°C · 18–22 min","ings":[["Aloo","500 g"],["Oil","1 tbsp"],["Kashmiri mirch","½ tsp"],["Mixed herbs","½ tsp"],["Namak",""]],"steps":["Chhilke ke saath lambi wedges kaato. 15 min paani mein bhigo kar kapde se sukha lo.","Oil + masala mein lapeto. **Air fryer 200°C, 18–22 min**, beech mein shake karo."]},"hint":"Air fryer 200°C · 18–22 min","id":"aloo_wedges","n":{"kcal":138,"p":2.8,"c":23.9,"f":3.8}},{"name":"Mushroom Soup","recipe":{"name":"Mushroom Soup","kind":"soup","air":"","ings":[["Mushroom","250 g"],["Pyaaz","1 chhota"],["Lehsun","3 kali"],["Butter","1 tsp"],["Paani","400 ml"],["Milk powder","2 tbsp (15 g)"]],"steps":["Butter mein pyaaz-lehsun 2 min, mushroom 5 min. 300 ml paani, 10 min. Blend.","Milk powder 100 ml garam paani mein ghol kar milao, 2 min garam. Namak, kali mirch."]},"id":"mush_soup","n":{"kcal":30,"p":2.3,"c":4.1,"f":0.8}},{"name":"Garlic broccoli","recipe":{"name":"Garlic broccoli","kind":"sabzi","air":"","ings":[["Broccoli","300 g"],["Oil","1 tsp"],["Lehsun","3 kali"],["Kali mirch","¼ tsp"],["Namak",""]],"steps":["Chhote tukde, 2 min ubaal kar paani nikaal do.","1 tsp oil mein lehsun 30 sec, broccoli 2–3 min. Namak, kali mirch — thoda crunchy rakho."]},"hint":"","id":"garlic_broccoli","n":{"kcal":56,"p":3.2,"c":8.3,"f":2.0}}],"tonight":"Kal ke liye: **150 g kala chana** bhigo do + **300 g dahi** kapde mein latka do (tikka ke liye)."},{"day":"Tuesday","alt":"Mangalvaar","short":"Tue","color":"#C2410C","items":[{"name":"Tandoori Chicken Tikka","recipe":{"name":"Tandoori Chicken Tikka","kind":"chicken","air":"Air fryer 190°C · 10–12 min","ings":[["Chicken breast","750 g"],["Gaadha dahi","150 g"],["Adrak-lehsun paste","1 tbsp"],["Tandoori masala","2 tsp"],["Kashmiri mirch","1 tsp"],["Bhuna jeera powder","1 tsp"],["Nimbu ka ras","1 tbsp"],["Namak",""]],"steps":[]},"id":"ch_tikka","n":{"kcal":173,"p":29.2,"c":2.3,"f":4.5}},{"name":"Chawal","recipe":{"name":"Chawal","kind":"anaaj","air":"","ings":[["Chawal","200 g"],["Paani","400 ml"]],"steps":["Chawal dho kar 20 min bhigo do.","400 ml paani: cooker 2 seeti / dhak kar 12–15 min."]},"hint":"","id":"rice","n":{"kcal":120,"p":2.3,"c":26.3,"f":0.2}},{"name":"Kala Chana Salad","recipe":{"name":"Kala Chana Salad","kind":"protein side","air":"","ings":[["Kala chana","150 g"],["Kheera","1"],["Tamatar","1"],["Pyaaz","1 chhota"],["Hari mirch","1"],["Dhaniya","2 tbsp"],["Nimbu","1"],["Chaat masala","½ tsp"],["Bhuna jeera","½ tsp"],["Namak",""]],"steps":["Bhige chana, naya paani + namak: cooker 5–6 seeti (naram, gale nahi). Thanda karo.","Kati sabzi aur masale milao. Nimbu khaane ke time."]},"id":"kala_salad","n":{"kcal":86,"p":4.0,"c":15.8,"f":1.2}},{"name":"Kheera raita","recipe":{"name":"Kheera raita","kind":"dahi","air":"","ings":[["Dahi","250 g"],["Kheera","1"],["Bhuna jeera","½ tsp"],["Namak",""]],"steps":["Kheera kaddukas karke paani nichodo.","Phente hue dahi mein kheera, bhuna jeera, namak."]},"hint":"","id":"kheera_raita","n":{"kcal":45,"p":2.5,"c":4.4,"f":2.1}},{"name":"Shakarkandi wedges","recipe":{"name":"Shakarkandi wedges","kind":"sabzi","air":"Air fryer 190–200°C · 15–20 min","ings":[["Shakarkandi","500 g"],["Oil","1 tbsp"],["Chaat masala","½ tsp"],["Kali mirch","¼ tsp"],["Namak",""]],"steps":["Chhilke ke saath wedges kaato, kapde se sukha lo.","Oil + masala mein lapeto. **Air fryer 190–200°C, 15–20 min**, beech mein shake karo."]},"hint":"Air fryer 190–200°C · 15–20 min","id":"shakarkandi_wedges","n":{"kcal":150,"p":2.2,"c":27.2,"f":3.8}},{"name":"Mixed veg stir-fry","recipe":{"name":"Mixed veg stir-fry","kind":"sabzi","air":"","ings":[["Broccoli","150 g"],["Gajar","1"],["Beans","100 g"],["Shimla mirch","1"],["Lehsun","3 kali"],["Oil","1 tbsp"],["Kali mirch","½ tsp"],["Namak",""]],"steps":["Sabzi lambi patli kaato.","Tez aanch: 1 tbsp oil mein lehsun, phir sabzi 5–6 min — crunchy rakho. Namak, kali mirch."]},"hint":"","id":"mixed_veg","n":{"kcal":66,"p":2.1,"c":8.2,"f":3.5}},{"name":"Kheera salad","recipe":{"name":"Kheera salad","kind":"salad","air":"","ings":[["Kheera","2"],["Nimbu","swaad anusaar"],["Kali mirch","¼ tsp"],["Namak",""]],"steps":["Kheera gol kaato. Nimbu, kali mirch, namak khaane ke time."]},"hint":"","id":"kheera_salad","n":{"kcal":16,"p":0.7,"c":3.8,"f":0.1}}],"tonight":"Kal ke liye: **150 g kabuli chana** bhigo do."},{"day":"Wednesday","alt":"Budhvaar","short":"Wed","color":"#4F46E5","items":[{"name":"Mediterranean Herb Chicken","recipe":{"name":"Mediterranean Herb Chicken","kind":"chicken","air":"Air fryer 190°C · 10–12 min","ings":[["Chicken breast","750 g"],["Lehsun (crushed)","5 kali"],["Nimbu ka ras","2 tbsp"],["Olive oil","1 tbsp"],["Oregano / mixed herbs","1 tsp"],["Jeera powder","½ tsp"],["Kashmiri mirch","1 tsp"],["Kali mirch","1 tsp"],["Namak",""]],"steps":[]},"id":"ch_med","n":{"kcal":189,"p":30.0,"c":2.2,"f":6.0}},{"name":"Namkeen veg dalia","recipe":{"name":"Namkeen veg dalia","kind":"anaaj","air":"","ings":[["Dalia","150 g"],["Gajar","1"],["Matar","50 g"],["Pyaaz","1"],["Oil","1 tsp"],["Jeera","½ tsp"],["Haldi","¼ tsp"],["Paani","600 ml"],["Namak",""]],"steps":["1 tsp oil mein jeera, pyaaz 2 min, gajar-matar, phir dalia 2 min bhuno.","600 ml paani, haldi, namak: cooker 3 seeti. Khila-khila rakho."]},"hint":"","id":"veg_dalia","n":{"kcal":102,"p":3.5,"c":21.1,"f":1.1}},{"name":"Kabuli Chana Salad","recipe":{"name":"Kabuli Chana Salad","kind":"protein side","air":"","ings":[["Kabuli chana","150 g"],["Kheera","1"],["Tamatar","1"],["Pyaaz","1 chhota"],["Shimla mirch","½"],["Dhaniya","2 tbsp"],["Nimbu","1"],["Olive oil","1 tsp"],["Kali mirch","½ tsp"],["Namak",""]],"steps":["Bhige chana, naya paani + namak: cooker 5–6 seeti — naram. Thanda karo.","Kati sabzi, dhaniya milao. Nimbu, olive oil, kali mirch, namak khaane ke time."]},"id":"kabuli_salad","n":{"kcal":87,"p":4.2,"c":14.5,"f":1.8}},{"name":"Aloo wedges","recipe":{"name":"Aloo wedges","kind":"sabzi","air":"Air fryer 200°C · 18–22 min","ings":[["Aloo","500 g"],["Oil","1 tbsp"],["Kashmiri mirch","½ tsp"],["Mixed herbs","½ tsp"],["Namak",""]],"steps":["Chhilke ke saath lambi wedges kaato. 15 min paani mein bhigo kar kapde se sukha lo.","Oil + masala mein lapeto. **Air fryer 200°C, 18–22 min**, beech mein shake karo."]},"hint":"Air fryer 200°C · 18–22 min","id":"aloo_wedges","n":{"kcal":138,"p":2.8,"c":23.9,"f":3.8}},{"name":"Tomato Soup","recipe":{"name":"Tomato Soup","kind":"soup","air":"","ings":[["Tamatar","500 g"],["Pyaaz","1"],["Lehsun","3 kali"],["Oil","1 tsp"],["Paani","300 ml"],["Milk powder (optional)","1 tbsp"]],"steps":["Oil mein pyaaz-lehsun 2 min, tamatar 8–10 min. Paani, 10 min. Blend.","Namak, kali mirch. Creamy chahiye to milk powder ghol kar milao."]},"id":"tom_soup","n":{"kcal":27,"p":1.2,"c":4.7,"f":0.7}},{"name":"Mushroom + shimla mirch","recipe":{"name":"Mushroom + shimla mirch","kind":"sabzi","air":"","ings":[["Mushroom","200 g"],["Shimla mirch","1"],["Lehsun","2 kali"],["Oil","1 tsp"],["Kali mirch","½ tsp"],["Namak",""]],"steps":["Tez aanch: 1 tsp oil mein lehsun, mushroom 3–4 min (paani sookhne do), phir shimla mirch 2 min. Namak, kali mirch."]},"hint":"","id":"mush_capsicum","n":{"kcal":49,"p":3.2,"c":6.1,"f":2.2}}],"tonight":"Kal ke liye: **200 g dahi** kapde mein latka do (coleslaw ke liye)."},{"day":"Thursday","alt":"Guruvaar","short":"Thu","color":"#BE123C","items":[{"name":"Chicken Curry (Paprika Tomato)","recipe":{"name":"Chicken Curry (Paprika Tomato)","kind":"chicken","air":"Air fryer 190°C · 10–12 min","ings":[["Chicken breast","750 g"],["Pyaaz (barik)","1"],["Lehsun","5 kali"],["Kashmiri mirch","2 tsp"],["Tamatar puree","200 g"],["Olive oil","1 tbsp"],["Milk powder","1 tbsp (10 g)"],["Kali mirch","½ tsp"],["Namak",""]],"steps":["Gravy: oil mein pyaaz-lehsun, Kashmiri mirch, tamatar puree 5 min. Milk powder ½ cup paani mein ghol kar daalo.","Air-fried chicken gravy mein daal kar 3–4 minute."]},"id":"ch_paprika","n":{"kcal":134,"p":19.7,"c":4.6,"f":3.8}},{"name":"Pasta","recipe":{"name":"Pasta","kind":"anaaj","air":"","ings":[["Pasta (sookha)","180 g"],["Paani","1.5 litre"],["Namak","1 tsp"]],"steps":["Ubalte namak wale paani mein pasta 8–10 min. Paani nikaal do.","Chicken curry ki gravy mein milao."]},"hint":"","id":"pasta","n":{"kcal":148,"p":5.2,"c":30.0,"f":0.6}},{"name":"Beans","recipe":{"name":"Beans","kind":"sabzi","air":"","ings":[["Beans","250 g"],["Butter","1 tsp"],["Lehsun","2 kali"],["Kali mirch","¼ tsp"],["Namak",""]],"steps":["Beans 2 inch tukde, 4–5 min ubaal / steam.","1 tsp butter mein lehsun, beans 1–2 min. Namak, kali mirch."]},"hint":"","id":"beans","n":{"kcal":51,"p":2.0,"c":8.2,"f":1.9}},{"name":"Coleslaw","recipe":{"name":"Coleslaw","kind":"salad","air":"","ings":[["Patta gobhi","250 g"],["Gajar","1"],["Gaadha dahi","100 g"],["Mayonnaise","1 tbsp"],["Nimbu","swaad anusaar"],["Kali mirch","½ tsp"],["Namak",""]],"steps":["Gobhi, gajar patla lamba kaato / kaddukas. Dahi, mayo, nimbu, kali mirch, namak milao — khaane se thoda pehle."]},"id":"coleslaw","n":{"kcal":64,"p":2.9,"c":6.1,"f":3.5}},{"name":"Chawal","recipe":{"name":"Chawal","kind":"anaaj","air":"","ings":[["Chawal","200 g"],["Paani","400 ml"]],"steps":["Chawal dho kar 20 min bhigo do.","400 ml paani: cooker 2 seeti / dhak kar 12–15 min."]},"hint":"","id":"rice","n":{"kcal":120,"p":2.3,"c":26.3,"f":0.2}},{"name":"Paneer bhurji","recipe":{"name":"Paneer bhurji","kind":"sabzi","air":"","ings":[["Paneer","200 g"],["Pyaaz","1"],["Tamatar","1"],["Hari mirch","1"],["Oil","1 tsp"],["Jeera","½ tsp"],["Haldi","¼ tsp"],["Hara dhaniya","2 tbsp"],["Namak",""]],"steps":["1 tsp oil mein jeera, pyaaz 2 min, tamatar + hari mirch + haldi 3 min.","Paneer haath se masal kar 2 min. Namak, dhaniya. Zyada mat pakao (sakht ho jaata hai)."]},"hint":"","id":"paneer_bhurji","n":{"kcal":177,"p":10.8,"c":4.8,"f":12.9}},{"name":"Roasted gajar + shimla mirch","recipe":{"name":"Roasted gajar + shimla mirch","kind":"sabzi","air":"Air fryer 190°C · 10–12 min","ings":[["Gajar","2"],["Shimla mirch","2"],["Oil","1 tsp"],["Mixed herbs","½ tsp"],["Namak",""]],"steps":["Mote tukde kaato. Oil + herbs + namak mein lapeto. **Air fryer 190°C, 10–12 min.**"]},"hint":"Air fryer 190°C · 10–12 min","id":"roast_gajar_capsicum","n":{"kcal":52,"p":1.2,"c":8.9,"f":1.8}}],"tonight":"Kal ke liye: **150 g kala chana** bhigo do + **400 g dahi** latka do (garlic dahi ke liye)."},{"day":"Friday","alt":"Shukravaar","short":"Fri","color":"#A16207","items":[{"name":"Chicken Shawarma Strips","recipe":{"name":"Chicken Shawarma Strips","kind":"chicken","air":"Air fryer 190°C · 10–12 min","ings":[["Chicken breast","750 g"],["Dahi","100 g"],["Lehsun (crushed)","5 kali"],["Nimbu ka ras","2 tbsp"],["Jeera powder","1 tsp"],["Dhaniya powder","1 tsp"],["Kashmiri mirch","1 tsp"],["Kali mirch","½ tsp"],["Dalchini powder","1 chutki"],["Namak",""]],"steps":[]},"id":"ch_shawarma","n":{"kcal":167,"p":28.4,"c":2.9,"f":3.9}},{"name":"Chawal","recipe":{"name":"Chawal","kind":"anaaj","air":"","ings":[["Chawal","200 g"],["Paani","400 ml"]],"steps":["Chawal dho kar 20 min bhigo do.","400 ml paani: cooker 2 seeti / dhak kar 12–15 min."]},"hint":"","id":"rice","n":{"kcal":120,"p":2.3,"c":26.3,"f":0.2}},{"name":"Kala Chana Salad","recipe":{"name":"Kala Chana Salad","kind":"protein side","air":"","ings":[["Kala chana","150 g"],["Kheera","1"],["Tamatar","1"],["Pyaaz","1 chhota"],["Hari mirch","1"],["Dhaniya","2 tbsp"],["Nimbu","1"],["Chaat masala","½ tsp"],["Bhuna jeera","½ tsp"],["Namak",""]],"steps":["Bhige chana, naya paani + namak: cooker 5–6 seeti (naram, gale nahi). Thanda karo.","Kati sabzi aur masale milao. Nimbu khaane ke time."]},"id":"kala_salad","n":{"kcal":86,"p":4.0,"c":15.8,"f":1.2}},{"name":"Garlic dahi","recipe":{"name":"Garlic dahi","kind":"dahi","air":"","ings":[["Gaadha dahi","200 g"],["Lehsun","1 kali"],["Nimbu","swaad anusaar"],["Namak",""]],"steps":["Gaadhe dahi mein 1 kali lehsun kaddukas, nimbu, namak. Phent kar smooth karo."]},"hint":"","id":"garlic_dahi","n":{"kcal":94,"p":8.5,"c":4.7,"f":4.7}},{"name":"Shakarkandi wedges","recipe":{"name":"Shakarkandi wedges","kind":"sabzi","air":"Air fryer 190–200°C · 15–20 min","ings":[["Shakarkandi","500 g"],["Oil","1 tbsp"],["Chaat masala","½ tsp"],["Kali mirch","¼ tsp"],["Namak",""]],"steps":["Chhilke ke saath wedges kaato, kapde se sukha lo.","Oil + masala mein lapeto. **Air fryer 190–200°C, 15–20 min**, beech mein shake karo."]},"hint":"Air fryer 190–200°C · 15–20 min","id":"shakarkandi_wedges","n":{"kcal":150,"p":2.2,"c":27.2,"f":3.8}},{"name":"Broccoli Soup","recipe":{"name":"Broccoli Soup","kind":"soup","air":"","ings":[["Broccoli","300 g"],["Pyaaz","1 chhota"],["Lehsun","2 kali"],["Paani","450 ml"],["Milk powder","2½ tbsp (20 g)"]],"steps":["350 ml paani mein pyaaz, lehsun, broccoli 8–10 min ubaalo. Blend.","Milk powder 100 ml garam paani mein ghol kar milao, 2 min garam. Namak, kali mirch."]},"id":"broc_soup","n":{"kcal":30,"p":2.4,"c":5.4,"f":0.2}},{"name":"Kheera salad","recipe":{"name":"Kheera salad","kind":"salad","air":"","ings":[["Kheera","2"],["Nimbu","swaad anusaar"],["Kali mirch","¼ tsp"],["Namak",""]],"steps":["Kheera gol kaato. Nimbu, kali mirch, namak khaane ke time."]},"hint":"","id":"kheera_salad","n":{"kcal":16,"p":0.7,"c":3.8,"f":0.1}}],"tonight":"Kal ke liye: **120 g rajma** paani mein bhigo do."},{"day":"Saturday","alt":"Shanivaar","short":"Sat","color":"#15803D","items":[{"name":"Hariyali Chicken","recipe":{"name":"Hariyali Chicken","kind":"chicken","air":"Air fryer 190°C · 10–12 min","ings":[["Chicken breast","750 g"],["Hara dhaniya","1 cup"],["Pudina","½ cup"],["Hari mirch","2"],["Lehsun","4 kali"],["Adrak","1 inch"],["Dahi","100 g"],["Nimbu ka ras","1 tbsp"],["Jeera powder","1 tsp"],["Namak",""]],"steps":[]},"id":"ch_hariyali","n":{"kcal":161,"p":27.7,"c":2.6,"f":3.7}},{"name":"Aloo wedges","recipe":{"name":"Aloo wedges","kind":"sabzi","air":"Air fryer 200°C · 18–22 min","ings":[["Aloo","500 g"],["Oil","1 tbsp"],["Kashmiri mirch","½ tsp"],["Mixed herbs","½ tsp"],["Namak",""]],"steps":["Chhilke ke saath lambi wedges kaato. 15 min paani mein bhigo kar kapde se sukha lo.","Oil + masala mein lapeto. **Air fryer 200°C, 18–22 min**, beech mein shake karo."]},"hint":"Air fryer 200°C · 18–22 min","id":"aloo_wedges","n":{"kcal":138,"p":2.8,"c":23.9,"f":3.8}},{"name":"Chatpata corn","recipe":{"name":"Chatpata corn","kind":"salad","air":"","ings":[["Sweet corn","300 g"],["Pyaaz","1 chhota"],["Tamatar","1"],["Nimbu","½"],["Chaat masala","½ tsp"],["Hara dhaniya","2 tbsp"],["Namak",""]],"steps":["Corn 5 min ubaal kar paani nikaal do.","Barik pyaaz, tamatar, dhaniya, nimbu, chaat masala, namak milao."]},"hint":"","id":"chatpata_corn","n":{"kcal":64,"p":2.5,"c":14.2,"f":1.0}},{"name":"Green salad","recipe":{"name":"Green salad","kind":"salad","air":"","ings":[["Patta gobhi","100 g"],["Kheera","1"],["Tamatar","1"],["Gajar","1"],["Nimbu","swaad anusaar"],["Namak",""]],"steps":["Sab patla kaato. Nimbu, namak khaane ke time."]},"hint":"","id":"green_salad","n":{"kcal":22,"p":0.9,"c":5.2,"f":0.1}},{"name":"Chawal","recipe":{"name":"Chawal","kind":"anaaj","air":"","ings":[["Chawal","200 g"],["Paani","400 ml"]],"steps":["Chawal dho kar 20 min bhigo do.","400 ml paani: cooker 2 seeti / dhak kar 12–15 min."]},"hint":"","id":"rice","n":{"kcal":120,"p":2.3,"c":26.3,"f":0.2}},{"name":"Rajma Salad","recipe":{"name":"Rajma Salad","kind":"protein side","air":"","ings":[["Rajma","120 g"],["Kheera","1"],["Tamatar","1"],["Pyaaz","1 chhota"],["Dhaniya","2 tbsp"],["Nimbu","1"],["Chaat masala","½ tsp"],["Namak",""]],"steps":["Bhige rajma, naya paani + namak: cooker 6–8 seeti. **Bilkul naram** — kaccha rajma pet kharab karta hai.","Thanda karke kati sabzi, dhaniya, nimbu, chaat masala, namak milao."]},"id":"rajma_salad","n":{"kcal":69,"p":4.6,"c":13.2,"f":0.2}},{"name":"Garlic mushroom","recipe":{"name":"Garlic mushroom","kind":"sabzi","air":"","ings":[["Mushroom","250 g"],["Butter","1 tsp"],["Lehsun","4 kali"],["Kali mirch","½ tsp"],["Hara dhaniya","1 tbsp"],["Namak",""]],"steps":["Tez aanch: 1 tsp butter mein lehsun 30 sec, mushroom 5–6 min jab tak paani sookh jaaye.","Namak, kali mirch, dhaniya."]},"hint":"","id":"garlic_mushroom","n":{"kcal":62,"p":4.7,"c":7.4,"f":2.6}}],"tonight":"Kal kuch bhigona nahi. Moong dal subah 30 min bhigo dena."},{"day":"Sunday","alt":"Ravivaar","short":"Sun","color":"#7C3AED","items":[{"name":"Home-Style Chicken Curry","recipe":{"name":"Home-Style Chicken Curry","kind":"chicken","air":"Air fryer 190°C · 10–12 min","ings":[["Chicken breast","750 g"],["Pyaaz (barik)","2"],["Tamatar (barik)","2"],["Adrak-lehsun paste","1 tbsp"],["Oil","1 tbsp"],["Jeera, haldi","½ tsp each"],["Dhaniya powder","1½ tsp"],["Kashmiri mirch","1 tsp"],["Garam masala","½ tsp"],["Namak",""]],"steps":["Curry masala bhuno (**sirf 1 tbsp oil**) + ½ cup paani.","Air-fried chicken daal kar 3–4 minute. Garam masala, dhaniya."]},"id":"ch_home","n":{"kcal":123,"p":18.2,"c":3.6,"f":3.6}},{"name":"Jeera rice","recipe":{"name":"Jeera rice","kind":"anaaj","air":"","ings":[["Chawal","200 g"],["Paani","400 ml"],["Ghee","1 tsp"],["Jeera","1 tsp"],["Namak",""]],"steps":["Chawal dho kar 20 min bhigo do.","Ghee mein jeera chatkao, chawal + 400 ml paani + namak. Cooker 2 seeti / dhak kar 12–15 min."]},"hint":"","id":"jeera_rice","n":{"kcal":128,"p":2.3,"c":26.5,"f":1.0}},{"name":"Gaadha moong dal","recipe":{"name":"Gaadha moong dal","kind":"dal","air":"","ings":[["Peeli moong dal","150 g"],["Paani","450 ml"],["Haldi","½ tsp"],["Namak",""],["Ghee","1 tsp"],["Jeera","1 tsp"],["Lehsun","3 kali"],["Hing","1 chutki"],["Hara dhaniya","swaad anusaar"]],"steps":["30 min bhigi dal + 450 ml paani + haldi + namak: cooker 3 seeti. **Bahut gaadhi** rakho.","Tadka: 1 tsp ghee, jeera, lehsun, hing. Upar dhaniya."]},"hint":"","id":"moong_dal","n":{"kcal":108,"p":6.9,"c":17.2,"f":1.2}},{"name":"Kheera-tamatar salad","recipe":{"name":"Kheera-tamatar salad","kind":"salad","air":"","ings":[["Kheera","2"],["Tamatar","2"],["Pyaaz","1"],["Nimbu","swaad anusaar"],["Chaat masala","½ tsp"],["Namak",""]],"steps":["Gol kaato. Nimbu, chaat masala, namak khaane ke time."]},"hint":"","id":"kheera_tamatar_salad","n":{"kcal":20,"p":0.8,"c":4.6,"f":0.1}},{"name":"Shakarkandi wedges","recipe":{"name":"Shakarkandi wedges","kind":"sabzi","air":"Air fryer 190–200°C · 15–20 min","ings":[["Shakarkandi","500 g"],["Oil","1 tbsp"],["Chaat masala","½ tsp"],["Kali mirch","¼ tsp"],["Namak",""]],"steps":["Chhilke ke saath wedges kaato, kapde se sukha lo.","Oil + masala mein lapeto. **Air fryer 190–200°C, 15–20 min**, beech mein shake karo."]},"hint":"Air fryer 190–200°C · 15–20 min","id":"shakarkandi_wedges","n":{"kcal":150,"p":2.2,"c":27.2,"f":3.8}},{"name":"Veg Soup","recipe":{"name":"Veg Soup","kind":"soup","air":"","ings":[["Gajar","1"],["Beans","100 g"],["Patta gobhi","100 g"],["Tamatar","1"],["Lehsun","2 kali"],["Paani","750 ml"],["Oregano","½ tsp"]],"steps":["Sabzi chhote tukde. Paani mein 15–20 min dheemi aanch.","Oregano, namak, kali mirch. Blend nahi karna."]},"id":"veg_soup","n":{"kcal":12,"p":0.5,"c":2.8,"f":0.1}},{"name":"Paneer salad","recipe":{"name":"Paneer salad","kind":"salad","air":"","ings":[["Paneer","150 g"],["Oil","½ tsp"],["Kheera","1"],["Tamatar","1"],["Nimbu","swaad anusaar"],["Kali mirch","½ tsp"],["Chaat masala","½ tsp"],["Namak",""]],"steps":["Paneer cubes ½ tsp oil mein 2 min sekh lo.","Kheera, tamatar cubes ke saath. Nimbu, kali mirch, chaat masala, namak."]},"hint":"","id":"paneer_salad","n":{"kcal":101,"p":6.4,"c":3.2,"f":7.2}}],"tonight":"Shopping list check karo. Kal moong dal subah 30 minute bhigo dena."}],"soups":[{"name":"Mushroom Soup","kind":"soup","air":"","ings":[["Mushroom","250 g"],["Pyaaz","1 chhota"],["Lehsun","3 kali"],["Butter","1 tsp"],["Paani","400 ml"],["Milk powder","2 tbsp (15 g)"]],"steps":["Butter mein pyaaz-lehsun 2 min, mushroom 5 min. 300 ml paani, 10 min. Blend.","Milk powder 100 ml garam paani mein ghol kar milao, 2 min garam. Namak, kali mirch."],"when":"Monday dinner"},{"name":"Tomato Soup","kind":"soup","air":"","ings":[["Tamatar","500 g"],["Pyaaz","1"],["Lehsun","3 kali"],["Oil","1 tsp"],["Paani","300 ml"],["Milk powder (optional)","1 tbsp"]],"steps":["Oil mein pyaaz-lehsun 2 min, tamatar 8–10 min. Paani, 10 min. Blend.","Namak, kali mirch. Creamy chahiye to milk powder ghol kar milao."],"when":"Wednesday dinner"},{"name":"Broccoli Soup","kind":"soup","air":"","ings":[["Broccoli","300 g"],["Pyaaz","1 chhota"],["Lehsun","2 kali"],["Paani","450 ml"],["Milk powder","2½ tbsp (20 g)"]],"steps":["350 ml paani mein pyaaz, lehsun, broccoli 8–10 min ubaalo. Blend.","Milk powder 100 ml garam paani mein ghol kar milao, 2 min garam. Namak, kali mirch."],"when":"Friday dinner"},{"name":"Veg Soup","kind":"soup","air":"","ings":[["Gajar","1"],["Beans","100 g"],["Patta gobhi","100 g"],["Tamatar","1"],["Lehsun","2 kali"],["Paani","750 ml"],["Oregano","½ tsp"]],"steps":["Sabzi chhote tukde. Paani mein 15–20 min dheemi aanch.","Oregano, namak, kali mirch. Blend nahi karna."],"when":"Sunday dinner"}],"shop":[{"title":"Protein + dairy","items":[["Chicken breast","5.25 kg"],["Ande","30 (1 tray)"],["Dahi","2–2.5 kg"],["Paneer","350 g"],["Skimmed milk powder","60 g"]]},{"title":"Dal + anaaj","items":[["Peeli moong dal","300 g"],["Kala chana","300 g"],["Kabuli chana","150 g"],["Rajma","120 g"],["Chawal","1.2 kg"],["Dalia","150 g"],["Pasta","200 g"]]},{"title":"Sabzi","items":[["Aloo","1.5 kg"],["Shakarkandi","1.5 kg"],["Kheera","14–16"],["Tamatar","2 kg"],["Pyaaz","1 kg"],["Lehsun","4 gaanth"],["Adrak","1 tukda"],["Broccoli","750 g"],["Mushroom","700 g"],["Gajar","7"],["Beans","450 g"],["Shimla mirch","5"],["Patta gobhi","1 medium"],["Matar","100 g"],["Sweet corn daane","300 g"],["Nimbu","15"],["Hara dhaniya","3 gaddi"],["Pudina","1 gaddi"],["Hari mirch","100 g"]]},{"title":"Pantry","items":[["Tamatar puree","200 g"],["Adrak-lehsun paste","1 jar"],["Mayonnaise","1 chhoti bottle"],["Olive oil, oil, ghee, butter",""]]},{"title":"Masale","items":[["oregano / mixed herbs",""],["Kashmiri mirch",""],["tandoori masala",""],["jeera",""],["jeera powder",""],["dhaniya powder",""],["haldi",""],["garam masala",""],["dalchini",""],["hing",""],["chaat masala",""],["kali mirch",""]]}],"foods":[{"id":"ch_lemon","name":"Lemon Garlic Herb Chicken","n":{"kcal":189,"p":30.0,"c":2.3,"f":5.9}},{"id":"jeera_rice","name":"Jeera rice","n":{"kcal":128,"p":2.3,"c":26.5,"f":1.0}},{"id":"moong_dal","name":"Gaadha moong dal","n":{"kcal":108,"p":6.9,"c":17.2,"f":1.2}},{"id":"greek_salad","name":"Greek salad","n":{"kcal":20,"p":0.8,"c":4.7,"f":0.2}},{"id":"aloo_wedges","name":"Aloo wedges","n":{"kcal":138,"p":2.8,"c":23.9,"f":3.8}},{"id":"mush_soup","name":"Mushroom Soup","n":{"kcal":30,"p":2.3,"c":4.1,"f":0.8}},{"id":"garlic_broccoli","name":"Garlic broccoli","n":{"kcal":56,"p":3.2,"c":8.3,"f":2.0}},{"id":"ch_tikka","name":"Tandoori Chicken Tikka","n":{"kcal":173,"p":29.2,"c":2.3,"f":4.5}},{"id":"rice","name":"Chawal","n":{"kcal":120,"p":2.3,"c":26.3,"f":0.2}},{"id":"kala_salad","name":"Kala Chana Salad","n":{"kcal":86,"p":4.0,"c":15.8,"f":1.2}},{"id":"kheera_raita","name":"Kheera raita","n":{"kcal":45,"p":2.5,"c":4.4,"f":2.1}},{"id":"shakarkandi_wedges","name":"Shakarkandi wedges","n":{"kcal":150,"p":2.2,"c":27.2,"f":3.8}},{"id":"mixed_veg","name":"Mixed veg stir-fry","n":{"kcal":66,"p":2.1,"c":8.2,"f":3.5}},{"id":"kheera_salad","name":"Kheera salad","n":{"kcal":16,"p":0.7,"c":3.8,"f":0.1}},{"id":"ch_med","name":"Mediterranean Herb Chicken","n":{"kcal":189,"p":30.0,"c":2.2,"f":6.0}},{"id":"veg_dalia","name":"Namkeen veg dalia","n":{"kcal":102,"p":3.5,"c":21.1,"f":1.1}},{"id":"kabuli_salad","name":"Kabuli Chana Salad","n":{"kcal":87,"p":4.2,"c":14.5,"f":1.8}},{"id":"tom_soup","name":"Tomato Soup","n":{"kcal":27,"p":1.2,"c":4.7,"f":0.7}},{"id":"mush_capsicum","name":"Mushroom + shimla mirch","n":{"kcal":49,"p":3.2,"c":6.1,"f":2.2}},{"id":"ch_paprika","name":"Chicken Curry (Paprika Tomato)","n":{"kcal":134,"p":19.7,"c":4.6,"f":3.8}},{"id":"pasta","name":"Pasta","n":{"kcal":148,"p":5.2,"c":30.0,"f":0.6}},{"id":"beans","name":"Beans","n":{"kcal":51,"p":2.0,"c":8.2,"f":1.9}},{"id":"coleslaw","name":"Coleslaw","n":{"kcal":64,"p":2.9,"c":6.1,"f":3.5}},{"id":"paneer_bhurji","name":"Paneer bhurji","n":{"kcal":177,"p":10.8,"c":4.8,"f":12.9}},{"id":"roast_gajar_capsicum","name":"Roasted gajar + shimla mirch","n":{"kcal":52,"p":1.2,"c":8.9,"f":1.8}},{"id":"ch_shawarma","name":"Chicken Shawarma Strips","n":{"kcal":167,"p":28.4,"c":2.9,"f":3.9}},{"id":"garlic_dahi","name":"Garlic dahi","n":{"kcal":94,"p":8.5,"c":4.7,"f":4.7}},{"id":"broc_soup","name":"Broccoli Soup","n":{"kcal":30,"p":2.4,"c":5.4,"f":0.2}},{"id":"ch_hariyali","name":"Hariyali Chicken","n":{"kcal":161,"p":27.7,"c":2.6,"f":3.7}},{"id":"chatpata_corn","name":"Chatpata corn","n":{"kcal":64,"p":2.5,"c":14.2,"f":1.0}},{"id":"green_salad","name":"Green salad","n":{"kcal":22,"p":0.9,"c":5.2,"f":0.1}},{"id":"rajma_salad","name":"Rajma Salad","n":{"kcal":69,"p":4.6,"c":13.2,"f":0.2}},{"id":"garlic_mushroom","name":"Garlic mushroom","n":{"kcal":62,"p":4.7,"c":7.4,"f":2.6}},{"id":"ch_home","name":"Home-Style Chicken Curry","n":{"kcal":123,"p":18.2,"c":3.6,"f":3.6}},{"id":"kheera_tamatar_salad","name":"Kheera-tamatar salad","n":{"kcal":20,"p":0.8,"c":4.6,"f":0.1}},{"id":"veg_soup","name":"Veg Soup","n":{"kcal":12,"p":0.5,"c":2.8,"f":0.1}},{"id":"paneer_salad","name":"Paneer salad","n":{"kcal":101,"p":6.4,"c":3.2,"f":7.2}}],"staples":[{"id":"oats","name":"Overnight oats (mera bowl)","unit":"bowl","g":300,"n":{"kcal":332,"p":16.5,"c":41.8,"f":11.9},"meal":"b"},{"id":"yeast","name":"Yeast protein (1 scoop)","unit":"scoop","g":30,"n":{"kcal":115,"p":24,"c":2,"f":1.5},"meal":"w"},{"id":"egg","name":"Ubla anda","unit":"anda","g":50,"n":{"kcal":70,"p":6,"c":0.4,"f":4.8},"meal":"s"}],"rules":[["Chicken:","roz 750 g (3 log). **Air fryer 190°C, 10–12 minute** → **2 dabbe**: lunch + dinner."],["Oil, ghee, butter:","chammach se naap kar. Bottle se seedha nahi."],["Doodh nahi:","hamesha **skimmed milk powder**, garam paani mein ghol kar."],["Air fryer:","basket 2/3 se zyada mat bharo. Beech mein palto / shake karo."],["Fridge:","dinner ka khana aur bacha rice turant fridge mein."]],"measure":"tbsp = bada chammach · tsp = chhota chammach · katori = 150 ml","air":[["Chicken (har din)","190°C","10–12 min"],["Aloo wedges","200°C","18–22 min"],["Shakarkandi wedges","190–200°C","15–20 min"],["Gajar, shimla mirch","190°C","10–12 min"]],"diet":{"title":"Diet plate — mere liye","items":[["Chicken:","mera poora hissa."],["Dal / chana / rajma:","1 katori."],["Lunch:","chawal / dalia / pasta / wedges — kul 1 katori. Dal-chana wale din **¾ katori**."],["Dinner:","pehle 1 bowl soup. Chawal / wedges — sirf **½ katori**."],["Sabzi aur salad:","2 katori — zyada bhi chalega."]]}},"en":{"code":"en","label":"English","sample":"What to cook today?","ui":{"appName":"Kitchen Plan","week":"Week","shop":"Shopping","guide":"Guide","today":"Today","dishes":"dishes","recipe":"Recipe","noRecipeTitle":"No recipe needed","noRecipe":"Make it the usual way.","whatToMake":"What to make","lunchDinner":"3 people · Lunch + Dinner","start":"Start cooking","startSub":"All dishes, one by one","ingredients":"Ingredients","method":"Method","tonight":"Tonight's prep","next":"Next","prev":"Back","finish":"Finish","allDone":"All done for today!","allDoneSub":"Great work. Before bed, please:","markDone":"Mark done","isDone":"Done","clear":"Clear ticks","shopTitle":"Weekly shopping","shopSub":"3 people · 7 days · approx.","bought":"bought","rules":"Daily rules","airFryer":"Air fryer — temperature & time","measure":"Measures","soups":"Soups — 4 recipes","nightPrep":"Night prep — whole week","settings":"Settings","language":"Language","textSize":"Text size","done":"Done","backToDay":"Back to the day","langShort":"EN","dinner":"dinner","tracker":"Tracker","trackerSub":"Just for me","eaten":"eaten","left":"left","over":"over","of":"of","protein":"Protein","carbs":"Carbs","fat":"Fat","meals":["Breakfast","Lunch","Post-workout","Snack","Dinner"],"add":"Add","addTo":"Add to {m}","search":"Search…","todayMenu":"That day's menu","staples":"Daily staples","allFoods":"All dishes","custom":"Something else (type it in)","per100":"per 100 g","per":"per {u}","grams":"grams","save":"Save","remove":"Delete","name":"Name","week7":"Last 7 days","avg":"average","history":"Earlier days","nothing":"Nothing logged yet","targets":"Edit targets","targetKcal":"Calorie target","targetP":"Protein target (g)","menuUpdated":"Menu updated","appUpdate":"New app version — tap to update","katori":"1 katori","nutri":"100 g ≈ {k} kcal · protein {p} g","dataTitle":"Your data","dataNote":"Saved only on this phone. Every time you log something, a backup is saved automatically to Download/KitchenPlan.","lastBackup":"Last backup","noBackup":"No backup yet","export":"Export","restore":"Restore backup","exportTitle":"Export your data","exportNote":"You choose where to save it — the phone or Google Drive.","expMonth":"This month — CSV (Excel / Sheets)","expAll":"Everything — CSV","expBackup":"Full backup — for restoring (.json)","saved":"Saved","restored":"Restored {n} days","badFile":"That's not a Kitchen Plan backup","tickAll":"All ✓","planNote":"Plan: {k} kcal · protein {p} g","expGym":"Workouts — CSV","planned":"Plan","weight":"Body weight","weightNote":"Morning, empty stomach","avg7":"7-day average","gym":"Workout","gymSub":"6-day routine","rest":"Rest day","restNote":"Rest, an easy walk, stretching.","trainAnyway":"Training anyway? Pick a workout:","sets":"Sets","volume":"Volume","lastTime":"Last time","addSet":"+ Set","delSet":"− Set","addEx":"Add exercise","editRoutine":"Edit routine","primary":"Main","secondary":"Also","noWorkout":"No workouts yet","reps":"reps","sec":"sec","weekDone":"This week","routineTitle":"My routine","noneOpt":"— Rest —","resetRoutine":"Reset to the original routine","routineNote":"The main muscle gets more sets (4), the second one 3. Changing a day rebuilds that day's exercises.","workoutsHist":"Earlier workouts"},"days":[{"day":"Monday","alt":"","short":"Mon","color":"#0F766E","items":[{"name":"Lemon Garlic Herb Chicken","recipe":{"name":"Lemon Garlic Herb Chicken","kind":"Chicken","air":"Air fryer 190°C · 10–12 min","ings":[["Chicken breast","750 g"],["Garlic (crushed)","6 cloves"],["Lemon juice","2 tbsp"],["Olive oil","1 tbsp"],["Oregano / mixed herbs","1 tsp"],["Kashmiri chilli","1 tsp"],["Black pepper","1 tsp"],["Salt",""]],"steps":[]},"id":"ch_lemon","n":{"kcal":189,"p":30.0,"c":2.3,"f":5.9}},{"name":"Jeera rice","recipe":{"name":"Jeera rice","kind":"Grain","air":"","ings":[["Rice","200 g"],["Water","400 ml"],["Ghee","1 tsp"],["Cumin seeds","1 tsp"],["Salt",""]],"steps":["Wash the rice and soak 20 min.","Crackle the cumin in ghee, add rice + 400 ml water + salt. Pressure cook 2 whistles / covered 12–15 min."]},"hint":"","id":"jeera_rice","n":{"kcal":128,"p":2.3,"c":26.5,"f":1.0}},{"name":"Thick moong dal","recipe":{"name":"Thick moong dal","kind":"Dal","air":"","ings":[["Yellow moong dal","150 g"],["Water","450 ml"],["Turmeric","½ tsp"],["Salt",""],["Ghee","1 tsp"],["Cumin seeds","1 tsp"],["Garlic","3 cloves"],["Hing","1 pinch"],["Coriander leaves","to taste"]],"steps":["Dal soaked 30 min + 450 ml water + turmeric + salt: pressure cook 3 whistles. Keep it **very thick**.","Tadka: 1 tsp ghee, cumin, garlic, hing. Coriander on top."]},"hint":"","id":"moong_dal","n":{"kcal":108,"p":6.9,"c":17.2,"f":1.2}},{"name":"Greek salad","recipe":{"name":"Greek salad","kind":"Salad","air":"","ings":[["Cucumber","2"],["Tomato","2"],["Capsicum","1"],["Onion","1"],["Lemon","1"],["Oregano","½ tsp"],["Black pepper","½ tsp"],["Salt",""]],"steps":["Cut everything into big chunks.","Lemon, oregano, pepper, salt — only at eating time (earlier makes it watery)."]},"hint":"","desc":"cucumber, tomato, capsicum, onion + oregano","id":"greek_salad","n":{"kcal":20,"p":0.8,"c":4.7,"f":0.2}},{"name":"Potato wedges","recipe":{"name":"Potato wedges","kind":"Veg","air":"Air fryer 200°C · 18–22 min","ings":[["Potato","500 g"],["Oil","1 tbsp"],["Kashmiri chilli","½ tsp"],["Mixed herbs","½ tsp"],["Salt",""]],"steps":["Cut long wedges, skin on. Soak 15 min in water, pat dry with a cloth.","Toss in oil + spices. **Air fryer 200°C, 18–22 min**, shake halfway."]},"hint":"Air fryer 200°C · 18–22 min","id":"aloo_wedges","n":{"kcal":138,"p":2.8,"c":23.9,"f":3.8}},{"name":"Mushroom Soup","recipe":{"name":"Mushroom Soup","kind":"Soup","air":"","ings":[["Mushroom","250 g"],["Onion","1 small"],["Garlic","3 cloves"],["Butter","1 tsp"],["Water","400 ml"],["Milk powder","2 tbsp (15 g)"]],"steps":["Onion-garlic in butter 2 min, then mushroom 5 min. Add 300 ml water, 10 min. Blend.","Whisk the milk powder into 100 ml hot water, stir in, heat 2 min. Salt, pepper."]},"id":"mush_soup","n":{"kcal":30,"p":2.3,"c":4.1,"f":0.8}},{"name":"Garlic broccoli","recipe":{"name":"Garlic broccoli","kind":"Veg","air":"","ings":[["Broccoli","300 g"],["Oil","1 tsp"],["Garlic","3 cloves"],["Black pepper","¼ tsp"],["Salt",""]],"steps":["Small florets, boil 2 min and drain.","Garlic in 1 tsp oil 30 sec, broccoli 2–3 min. Salt, pepper — keep it a little crunchy."]},"hint":"","id":"garlic_broccoli","n":{"kcal":56,"p":3.2,"c":8.3,"f":2.0}}],"tonight":"For tomorrow: soak **150 g kala chana** + hang **300 g curd** in a cloth (for the tikka)."},{"day":"Tuesday","alt":"","short":"Tue","color":"#C2410C","items":[{"name":"Tandoori Chicken Tikka","recipe":{"name":"Tandoori Chicken Tikka","kind":"Chicken","air":"Air fryer 190°C · 10–12 min","ings":[["Chicken breast","750 g"],["Hung curd","150 g"],["Ginger-garlic paste","1 tbsp"],["Tandoori masala","2 tsp"],["Kashmiri chilli","1 tsp"],["Roasted cumin powder","1 tsp"],["Lemon juice","1 tbsp"],["Salt",""]],"steps":[]},"id":"ch_tikka","n":{"kcal":173,"p":29.2,"c":2.3,"f":4.5}},{"name":"Rice","recipe":{"name":"Rice","kind":"Grain","air":"","ings":[["Rice","200 g"],["Water","400 ml"]],"steps":["Wash the rice and soak 20 min.","400 ml water: pressure cook 2 whistles / covered 12–15 min."]},"hint":"","id":"rice","n":{"kcal":120,"p":2.3,"c":26.3,"f":0.2}},{"name":"Kala Chana Salad","recipe":{"name":"Kala Chana Salad","kind":"Protein side","air":"","ings":[["Kala chana (black chickpeas)","150 g"],["Cucumber","1"],["Tomato","1"],["Onion","1 small"],["Green chilli","1"],["Coriander leaves","2 tbsp"],["Lemon","1"],["Chaat masala","½ tsp"],["Roasted cumin powder","½ tsp"],["Salt",""]],"steps":["Soaked chana, fresh water + salt: pressure cook 5–6 whistles (soft, not mushy). Cool.","Mix in the chopped veg and spices. Add lemon just before eating."]},"id":"kala_salad","n":{"kcal":86,"p":4.0,"c":15.8,"f":1.2}},{"name":"Cucumber raita","recipe":{"name":"Cucumber raita","kind":"Curd","air":"","ings":[["Curd","250 g"],["Cucumber","1"],["Roasted cumin powder","½ tsp"],["Salt",""]],"steps":["Grate the cucumber and squeeze out the water.","Whisk the curd; add cucumber, roasted cumin, salt."]},"hint":"","id":"kheera_raita","n":{"kcal":45,"p":2.5,"c":4.4,"f":2.1}},{"name":"Sweet potato wedges","recipe":{"name":"Sweet potato wedges","kind":"Veg","air":"Air fryer 190–200°C · 15–20 min","ings":[["Sweet potato","500 g"],["Oil","1 tbsp"],["Chaat masala","½ tsp"],["Black pepper","¼ tsp"],["Salt",""]],"steps":["Cut wedges, skin on, and pat dry.","Toss in oil + spices. **Air fryer 190–200°C, 15–20 min**, shake halfway."]},"hint":"Air fryer 190–200°C · 15–20 min","id":"shakarkandi_wedges","n":{"kcal":150,"p":2.2,"c":27.2,"f":3.8}},{"name":"Mixed veg stir-fry","recipe":{"name":"Mixed veg stir-fry","kind":"Veg","air":"","ings":[["Broccoli","150 g"],["Carrot","1"],["Beans","100 g"],["Capsicum","1"],["Garlic","3 cloves"],["Oil","1 tbsp"],["Black pepper","½ tsp"],["Salt",""]],"steps":["Cut the veg into thin strips.","High heat: garlic in 1 tbsp oil, then the veg 5–6 min — keep it crunchy. Salt, pepper."]},"hint":"","id":"mixed_veg","n":{"kcal":66,"p":2.1,"c":8.2,"f":3.5}},{"name":"Cucumber salad","recipe":{"name":"Cucumber salad","kind":"Salad","air":"","ings":[["Cucumber","2"],["Lemon","to taste"],["Black pepper","¼ tsp"],["Salt",""]],"steps":["Slice the cucumber into rounds. Lemon, pepper, salt at eating time."]},"hint":"","id":"kheera_salad","n":{"kcal":16,"p":0.7,"c":3.8,"f":0.1}}],"tonight":"For tomorrow: soak **150 g kabuli chana**."},{"day":"Wednesday","alt":"","short":"Wed","color":"#4F46E5","items":[{"name":"Mediterranean Herb Chicken","recipe":{"name":"Mediterranean Herb Chicken","kind":"Chicken","air":"Air fryer 190°C · 10–12 min","ings":[["Chicken breast","750 g"],["Garlic (crushed)","5 cloves"],["Lemon juice","2 tbsp"],["Olive oil","1 tbsp"],["Oregano / mixed herbs","1 tsp"],["Cumin powder","½ tsp"],["Kashmiri chilli","1 tsp"],["Black pepper","1 tsp"],["Salt",""]],"steps":[]},"id":"ch_med","n":{"kcal":189,"p":30.0,"c":2.2,"f":6.0}},{"name":"Savoury veg dalia","recipe":{"name":"Savoury veg dalia","kind":"Grain","air":"","ings":[["Dalia (broken wheat)","150 g"],["Carrot","1"],["Peas","50 g"],["Onion","1"],["Oil","1 tsp"],["Cumin seeds","½ tsp"],["Turmeric","¼ tsp"],["Water","600 ml"],["Salt",""]],"steps":["Cumin in 1 tsp oil, onion 2 min, carrot + peas, then roast the dalia 2 min.","600 ml water, turmeric, salt: pressure cook 3 whistles. Keep it fluffy."]},"hint":"","id":"veg_dalia","n":{"kcal":102,"p":3.5,"c":21.1,"f":1.1}},{"name":"Kabuli Chana Salad","recipe":{"name":"Kabuli Chana Salad","kind":"Protein side","air":"","ings":[["Kabuli chana (chickpeas)","150 g"],["Cucumber","1"],["Tomato","1"],["Onion","1 small"],["Capsicum","½"],["Coriander leaves","2 tbsp"],["Lemon","1"],["Olive oil","1 tsp"],["Black pepper","½ tsp"],["Salt",""]],"steps":["Soaked chana, fresh water + salt: pressure cook 5–6 whistles — soft. Cool.","Mix in the chopped veg and coriander. Lemon, olive oil, pepper, salt just before eating."]},"id":"kabuli_salad","n":{"kcal":87,"p":4.2,"c":14.5,"f":1.8}},{"name":"Potato wedges","recipe":{"name":"Potato wedges","kind":"Veg","air":"Air fryer 200°C · 18–22 min","ings":[["Potato","500 g"],["Oil","1 tbsp"],["Kashmiri chilli","½ tsp"],["Mixed herbs","½ tsp"],["Salt",""]],"steps":["Cut long wedges, skin on. Soak 15 min in water, pat dry with a cloth.","Toss in oil + spices. **Air fryer 200°C, 18–22 min**, shake halfway."]},"hint":"Air fryer 200°C · 18–22 min","id":"aloo_wedges","n":{"kcal":138,"p":2.8,"c":23.9,"f":3.8}},{"name":"Tomato Soup","recipe":{"name":"Tomato Soup","kind":"Soup","air":"","ings":[["Tomato","500 g"],["Onion","1"],["Garlic","3 cloves"],["Oil","1 tsp"],["Water","300 ml"],["Milk powder (optional)","1 tbsp"]],"steps":["Onion-garlic in oil 2 min, tomato 8–10 min. Add the water, 10 min. Blend.","Salt, pepper. For a creamy soup, whisk in the milk powder."]},"id":"tom_soup","n":{"kcal":27,"p":1.2,"c":4.7,"f":0.7}},{"name":"Mushroom + capsicum","recipe":{"name":"Mushroom + capsicum","kind":"Veg","air":"","ings":[["Mushroom","200 g"],["Capsicum","1"],["Garlic","2 cloves"],["Oil","1 tsp"],["Black pepper","½ tsp"],["Salt",""]],"steps":["High heat: garlic in 1 tsp oil, mushroom 3–4 min (let the water dry), then capsicum 2 min. Salt, pepper."]},"hint":"","id":"mush_capsicum","n":{"kcal":49,"p":3.2,"c":6.1,"f":2.2}}],"tonight":"For tomorrow: hang **200 g curd** in a cloth (for the coleslaw)."},{"day":"Thursday","alt":"","short":"Thu","color":"#BE123C","items":[{"name":"Chicken Curry (Paprika Tomato)","recipe":{"name":"Chicken Curry (Paprika Tomato)","kind":"Chicken","air":"Air fryer 190°C · 10–12 min","ings":[["Chicken breast","750 g"],["Onion (finely chopped)","1"],["Garlic","5 cloves"],["Kashmiri chilli","2 tsp"],["Tomato puree","200 g"],["Olive oil","1 tbsp"],["Milk powder","1 tbsp (10 g)"],["Black pepper","½ tsp"],["Salt",""]],"steps":["Gravy: onion-garlic in oil, Kashmiri chilli, tomato puree 5 min. Whisk the milk powder into ½ cup water and add.","Add the air-fried chicken to the gravy, 3–4 min."]},"id":"ch_paprika","n":{"kcal":134,"p":19.7,"c":4.6,"f":3.8}},{"name":"Pasta","recipe":{"name":"Pasta","kind":"Grain","air":"","ings":[["Pasta (dry)","180 g"],["Water","1.5 litre"],["Salt","1 tsp"]],"steps":["Boil the pasta in salted water 8–10 min. Drain.","Mix into the chicken curry gravy."]},"hint":"","id":"pasta","n":{"kcal":148,"p":5.2,"c":30.0,"f":0.6}},{"name":"Beans","recipe":{"name":"Beans","kind":"Veg","air":"","ings":[["Beans","250 g"],["Butter","1 tsp"],["Garlic","2 cloves"],["Black pepper","¼ tsp"],["Salt",""]],"steps":["Cut the beans into 2-inch pieces; boil / steam 4–5 min.","Garlic in 1 tsp butter, beans 1–2 min. Salt, pepper."]},"hint":"","id":"beans","n":{"kcal":51,"p":2.0,"c":8.2,"f":1.9}},{"name":"Coleslaw","recipe":{"name":"Coleslaw","kind":"Salad","air":"","ings":[["Cabbage","250 g"],["Carrot","1"],["Hung curd","100 g"],["Mayonnaise","1 tbsp"],["Lemon","to taste"],["Black pepper","½ tsp"],["Salt",""]],"steps":["Thinly slice / grate the cabbage and carrot. Mix with curd, mayo, lemon, pepper, salt — just before eating."]},"id":"coleslaw","n":{"kcal":64,"p":2.9,"c":6.1,"f":3.5}},{"name":"Rice","recipe":{"name":"Rice","kind":"Grain","air":"","ings":[["Rice","200 g"],["Water","400 ml"]],"steps":["Wash the rice and soak 20 min.","400 ml water: pressure cook 2 whistles / covered 12–15 min."]},"hint":"","id":"rice","n":{"kcal":120,"p":2.3,"c":26.3,"f":0.2}},{"name":"Paneer bhurji","recipe":{"name":"Paneer bhurji","kind":"Veg","air":"","ings":[["Paneer","200 g"],["Onion","1"],["Tomato","1"],["Green chilli","1"],["Oil","1 tsp"],["Cumin seeds","½ tsp"],["Turmeric","¼ tsp"],["Coriander leaves","2 tbsp"],["Salt",""]],"steps":["Cumin in 1 tsp oil, onion 2 min, tomato + green chilli + turmeric 3 min.","Crumble in the paneer, 2 min. Salt, coriander. Don't overcook (it turns rubbery)."]},"hint":"","id":"paneer_bhurji","n":{"kcal":177,"p":10.8,"c":4.8,"f":12.9}},{"name":"Roasted carrot + capsicum","recipe":{"name":"Roasted carrot + capsicum","kind":"Veg","air":"Air fryer 190°C · 10–12 min","ings":[["Carrot","2"],["Capsicum","2"],["Oil","1 tsp"],["Mixed herbs","½ tsp"],["Salt",""]],"steps":["Cut into chunky pieces. Toss in oil + herbs + salt. **Air fryer 190°C, 10–12 min.**"]},"hint":"Air fryer 190°C · 10–12 min","id":"roast_gajar_capsicum","n":{"kcal":52,"p":1.2,"c":8.9,"f":1.8}}],"tonight":"For tomorrow: soak **150 g kala chana** + hang **400 g curd** (for the garlic curd)."},{"day":"Friday","alt":"","short":"Fri","color":"#A16207","items":[{"name":"Chicken Shawarma Strips","recipe":{"name":"Chicken Shawarma Strips","kind":"Chicken","air":"Air fryer 190°C · 10–12 min","ings":[["Chicken breast","750 g"],["Curd","100 g"],["Garlic (crushed)","5 cloves"],["Lemon juice","2 tbsp"],["Cumin powder","1 tsp"],["Coriander powder","1 tsp"],["Kashmiri chilli","1 tsp"],["Black pepper","½ tsp"],["Cinnamon powder","1 pinch"],["Salt",""]],"steps":[]},"id":"ch_shawarma","n":{"kcal":167,"p":28.4,"c":2.9,"f":3.9}},{"name":"Rice","recipe":{"name":"Rice","kind":"Grain","air":"","ings":[["Rice","200 g"],["Water","400 ml"]],"steps":["Wash the rice and soak 20 min.","400 ml water: pressure cook 2 whistles / covered 12–15 min."]},"hint":"","id":"rice","n":{"kcal":120,"p":2.3,"c":26.3,"f":0.2}},{"name":"Kala Chana Salad","recipe":{"name":"Kala Chana Salad","kind":"Protein side","air":"","ings":[["Kala chana (black chickpeas)","150 g"],["Cucumber","1"],["Tomato","1"],["Onion","1 small"],["Green chilli","1"],["Coriander leaves","2 tbsp"],["Lemon","1"],["Chaat masala","½ tsp"],["Roasted cumin powder","½ tsp"],["Salt",""]],"steps":["Soaked chana, fresh water + salt: pressure cook 5–6 whistles (soft, not mushy). Cool.","Mix in the chopped veg and spices. Add lemon just before eating."]},"id":"kala_salad","n":{"kcal":86,"p":4.0,"c":15.8,"f":1.2}},{"name":"Garlic curd","recipe":{"name":"Garlic curd","kind":"Curd","air":"","ings":[["Hung curd","200 g"],["Garlic","1 cloves"],["Lemon","to taste"],["Salt",""]],"steps":["Grate 1 garlic clove into the hung curd; add lemon and salt. Whisk smooth."]},"hint":"","id":"garlic_dahi","n":{"kcal":94,"p":8.5,"c":4.7,"f":4.7}},{"name":"Sweet potato wedges","recipe":{"name":"Sweet potato wedges","kind":"Veg","air":"Air fryer 190–200°C · 15–20 min","ings":[["Sweet potato","500 g"],["Oil","1 tbsp"],["Chaat masala","½ tsp"],["Black pepper","¼ tsp"],["Salt",""]],"steps":["Cut wedges, skin on, and pat dry.","Toss in oil + spices. **Air fryer 190–200°C, 15–20 min**, shake halfway."]},"hint":"Air fryer 190–200°C · 15–20 min","id":"shakarkandi_wedges","n":{"kcal":150,"p":2.2,"c":27.2,"f":3.8}},{"name":"Broccoli Soup","recipe":{"name":"Broccoli Soup","kind":"Soup","air":"","ings":[["Broccoli","300 g"],["Onion","1 small"],["Garlic","2 cloves"],["Water","450 ml"],["Milk powder","2½ tbsp (20 g)"]],"steps":["Boil onion, garlic and broccoli in 350 ml water, 8–10 min. Blend.","Whisk the milk powder into 100 ml hot water, stir in, heat 2 min. Salt, pepper."]},"id":"broc_soup","n":{"kcal":30,"p":2.4,"c":5.4,"f":0.2}},{"name":"Cucumber salad","recipe":{"name":"Cucumber salad","kind":"Salad","air":"","ings":[["Cucumber","2"],["Lemon","to taste"],["Black pepper","¼ tsp"],["Salt",""]],"steps":["Slice the cucumber into rounds. Lemon, pepper, salt at eating time."]},"hint":"","id":"kheera_salad","n":{"kcal":16,"p":0.7,"c":3.8,"f":0.1}}],"tonight":"For tomorrow: soak **120 g rajma** in water."},{"day":"Saturday","alt":"","short":"Sat","color":"#15803D","items":[{"name":"Hariyali Chicken","recipe":{"name":"Hariyali Chicken","kind":"Chicken","air":"Air fryer 190°C · 10–12 min","ings":[["Chicken breast","750 g"],["Coriander leaves","1 cup"],["Mint","½ cup"],["Green chilli","2"],["Garlic","4 cloves"],["Ginger","1 inch"],["Curd","100 g"],["Lemon juice","1 tbsp"],["Cumin powder","1 tsp"],["Salt",""]],"steps":[]},"id":"ch_hariyali","n":{"kcal":161,"p":27.7,"c":2.6,"f":3.7}},{"name":"Potato wedges","recipe":{"name":"Potato wedges","kind":"Veg","air":"Air fryer 200°C · 18–22 min","ings":[["Potato","500 g"],["Oil","1 tbsp"],["Kashmiri chilli","½ tsp"],["Mixed herbs","½ tsp"],["Salt",""]],"steps":["Cut long wedges, skin on. Soak 15 min in water, pat dry with a cloth.","Toss in oil + spices. **Air fryer 200°C, 18–22 min**, shake halfway."]},"hint":"Air fryer 200°C · 18–22 min","id":"aloo_wedges","n":{"kcal":138,"p":2.8,"c":23.9,"f":3.8}},{"name":"Chatpata corn","recipe":{"name":"Chatpata corn","kind":"Salad","air":"","ings":[["Sweet corn","300 g"],["Onion","1 small"],["Tomato","1"],["Lemon","½"],["Chaat masala","½ tsp"],["Coriander leaves","2 tbsp"],["Salt",""]],"steps":["Boil the corn 5 min and drain.","Mix in finely chopped onion, tomato, coriander, lemon, chaat masala, salt."]},"hint":"","id":"chatpata_corn","n":{"kcal":64,"p":2.5,"c":14.2,"f":1.0}},{"name":"Green salad","recipe":{"name":"Green salad","kind":"Salad","air":"","ings":[["Cabbage","100 g"],["Cucumber","1"],["Tomato","1"],["Carrot","1"],["Lemon","to taste"],["Salt",""]],"steps":["Slice everything thin. Lemon and salt at eating time."]},"hint":"","id":"green_salad","n":{"kcal":22,"p":0.9,"c":5.2,"f":0.1}},{"name":"Rice","recipe":{"name":"Rice","kind":"Grain","air":"","ings":[["Rice","200 g"],["Water","400 ml"]],"steps":["Wash the rice and soak 20 min.","400 ml water: pressure cook 2 whistles / covered 12–15 min."]},"hint":"","id":"rice","n":{"kcal":120,"p":2.3,"c":26.3,"f":0.2}},{"name":"Rajma Salad","recipe":{"name":"Rajma Salad","kind":"Protein side","air":"","ings":[["Rajma (kidney beans)","120 g"],["Cucumber","1"],["Tomato","1"],["Onion","1 small"],["Coriander leaves","2 tbsp"],["Lemon","1"],["Chaat masala","½ tsp"],["Salt",""]],"steps":["Soaked rajma, fresh water + salt: pressure cook 6–8 whistles. **Fully soft** — undercooked rajma upsets the stomach.","Cool, then mix in the chopped veg, coriander, lemon, chaat masala, salt."]},"id":"rajma_salad","n":{"kcal":69,"p":4.6,"c":13.2,"f":0.2}},{"name":"Garlic mushroom","recipe":{"name":"Garlic mushroom","kind":"Veg","air":"","ings":[["Mushroom","250 g"],["Butter","1 tsp"],["Garlic","4 cloves"],["Black pepper","½ tsp"],["Coriander leaves","1 tbsp"],["Salt",""]],"steps":["High heat: garlic in 1 tsp butter 30 sec, mushroom 5–6 min until the water dries.","Salt, pepper, coriander."]},"hint":"","id":"garlic_mushroom","n":{"kcal":62,"p":4.7,"c":7.4,"f":2.6}}],"tonight":"Nothing to soak tonight. Soak the moong dal for 30 min tomorrow morning."},{"day":"Sunday","alt":"","short":"Sun","color":"#7C3AED","items":[{"name":"Home-Style Chicken Curry","recipe":{"name":"Home-Style Chicken Curry","kind":"Chicken","air":"Air fryer 190°C · 10–12 min","ings":[["Chicken breast","750 g"],["Onion (finely chopped)","2"],["Tomato (finely chopped)","2"],["Ginger-garlic paste","1 tbsp"],["Oil","1 tbsp"],["Cumin, turmeric","½ tsp each"],["Coriander powder","1½ tsp"],["Kashmiri chilli","1 tsp"],["Garam masala","½ tsp"],["Salt",""]],"steps":["Cook the curry masala (**only 1 tbsp oil**) + ½ cup water.","Add the air-fried chicken, 3–4 min. Garam masala, coriander."]},"id":"ch_home","n":{"kcal":123,"p":18.2,"c":3.6,"f":3.6}},{"name":"Jeera rice","recipe":{"name":"Jeera rice","kind":"Grain","air":"","ings":[["Rice","200 g"],["Water","400 ml"],["Ghee","1 tsp"],["Cumin seeds","1 tsp"],["Salt",""]],"steps":["Wash the rice and soak 20 min.","Crackle the cumin in ghee, add rice + 400 ml water + salt. Pressure cook 2 whistles / covered 12–15 min."]},"hint":"","id":"jeera_rice","n":{"kcal":128,"p":2.3,"c":26.5,"f":1.0}},{"name":"Thick moong dal","recipe":{"name":"Thick moong dal","kind":"Dal","air":"","ings":[["Yellow moong dal","150 g"],["Water","450 ml"],["Turmeric","½ tsp"],["Salt",""],["Ghee","1 tsp"],["Cumin seeds","1 tsp"],["Garlic","3 cloves"],["Hing","1 pinch"],["Coriander leaves","to taste"]],"steps":["Dal soaked 30 min + 450 ml water + turmeric + salt: pressure cook 3 whistles. Keep it **very thick**.","Tadka: 1 tsp ghee, cumin, garlic, hing. Coriander on top."]},"hint":"","id":"moong_dal","n":{"kcal":108,"p":6.9,"c":17.2,"f":1.2}},{"name":"Cucumber-tomato salad","recipe":{"name":"Cucumber-tomato salad","kind":"Salad","air":"","ings":[["Cucumber","2"],["Tomato","2"],["Onion","1"],["Lemon","to taste"],["Chaat masala","½ tsp"],["Salt",""]],"steps":["Slice into rounds. Lemon, chaat masala, salt at eating time."]},"hint":"","id":"kheera_tamatar_salad","n":{"kcal":20,"p":0.8,"c":4.6,"f":0.1}},{"name":"Sweet potato wedges","recipe":{"name":"Sweet potato wedges","kind":"Veg","air":"Air fryer 190–200°C · 15–20 min","ings":[["Sweet potato","500 g"],["Oil","1 tbsp"],["Chaat masala","½ tsp"],["Black pepper","¼ tsp"],["Salt",""]],"steps":["Cut wedges, skin on, and pat dry.","Toss in oil + spices. **Air fryer 190–200°C, 15–20 min**, shake halfway."]},"hint":"Air fryer 190–200°C · 15–20 min","id":"shakarkandi_wedges","n":{"kcal":150,"p":2.2,"c":27.2,"f":3.8}},{"name":"Veg Soup","recipe":{"name":"Veg Soup","kind":"Soup","air":"","ings":[["Carrot","1"],["Beans","100 g"],["Cabbage","100 g"],["Tomato","1"],["Garlic","2 cloves"],["Water","750 ml"],["Oregano","½ tsp"]],"steps":["Chop the veg small. Simmer in the water 15–20 min.","Oregano, salt, pepper. Don't blend."]},"id":"veg_soup","n":{"kcal":12,"p":0.5,"c":2.8,"f":0.1}},{"name":"Paneer salad","recipe":{"name":"Paneer salad","kind":"Salad","air":"","ings":[["Paneer","150 g"],["Oil","½ tsp"],["Cucumber","1"],["Tomato","1"],["Lemon","to taste"],["Black pepper","½ tsp"],["Chaat masala","½ tsp"],["Salt",""]],"steps":["Sear the paneer cubes in ½ tsp oil, 2 min.","Toss with cucumber and tomato cubes. Lemon, pepper, chaat masala, salt."]},"hint":"","id":"paneer_salad","n":{"kcal":101,"p":6.4,"c":3.2,"f":7.2}}],"tonight":"Check the shopping list. Soak the moong dal for 30 min tomorrow morning."}],"soups":[{"name":"Mushroom Soup","kind":"Soup","air":"","ings":[["Mushroom","250 g"],["Onion","1 small"],["Garlic","3 cloves"],["Butter","1 tsp"],["Water","400 ml"],["Milk powder","2 tbsp (15 g)"]],"steps":["Onion-garlic in butter 2 min, then mushroom 5 min. Add 300 ml water, 10 min. Blend.","Whisk the milk powder into 100 ml hot water, stir in, heat 2 min. Salt, pepper."],"when":"Monday dinner"},{"name":"Tomato Soup","kind":"Soup","air":"","ings":[["Tomato","500 g"],["Onion","1"],["Garlic","3 cloves"],["Oil","1 tsp"],["Water","300 ml"],["Milk powder (optional)","1 tbsp"]],"steps":["Onion-garlic in oil 2 min, tomato 8–10 min. Add the water, 10 min. Blend.","Salt, pepper. For a creamy soup, whisk in the milk powder."],"when":"Wednesday dinner"},{"name":"Broccoli Soup","kind":"Soup","air":"","ings":[["Broccoli","300 g"],["Onion","1 small"],["Garlic","2 cloves"],["Water","450 ml"],["Milk powder","2½ tbsp (20 g)"]],"steps":["Boil onion, garlic and broccoli in 350 ml water, 8–10 min. Blend.","Whisk the milk powder into 100 ml hot water, stir in, heat 2 min. Salt, pepper."],"when":"Friday dinner"},{"name":"Veg Soup","kind":"Soup","air":"","ings":[["Carrot","1"],["Beans","100 g"],["Cabbage","100 g"],["Tomato","1"],["Garlic","2 cloves"],["Water","750 ml"],["Oregano","½ tsp"]],"steps":["Chop the veg small. Simmer in the water 15–20 min.","Oregano, salt, pepper. Don't blend."],"when":"Sunday dinner"}],"shop":[{"title":"Protein + dairy","items":[["Chicken breast","5.25 kg"],["Eggs","30 (1 tray)"],["Curd","2–2.5 kg"],["Paneer","350 g"],["Skimmed milk powder","60 g"]]},{"title":"Dal + grains","items":[["Yellow moong dal","300 g"],["Kala chana","300 g"],["Kabuli chana","150 g"],["Rajma","120 g"],["Rice","1.2 kg"],["Dalia","150 g"],["Pasta","200 g"]]},{"title":"Vegetables","items":[["Potato","1.5 kg"],["Sweet potato","1.5 kg"],["Cucumber","14–16"],["Tomato","2 kg"],["Onion","1 kg"],["Garlic","4 bulbs"],["Ginger","1 piece"],["Broccoli","750 g"],["Mushroom","700 g"],["Carrot","7"],["Beans","450 g"],["Capsicum","5"],["Cabbage","1 medium"],["Peas","100 g"],["Sweet corn","300 g"],["Lemon","15"],["Coriander","3 bunches"],["Mint","1 bunch"],["Green chilli","100 g"]]},{"title":"Pantry","items":[["Tomato puree","200 g"],["Ginger-garlic paste","1 jar"],["Mayonnaise","1 small bottle"],["Olive oil, oil, ghee, butter",""]]},{"title":"Spices","items":[["oregano / mixed herbs",""],["Kashmiri chilli",""],["tandoori masala",""],["cumin",""],["cumin powder",""],["coriander powder",""],["turmeric",""],["garam masala",""],["cinnamon",""],["hing",""],["chaat masala",""],["black pepper",""]]}],"foods":[{"id":"ch_lemon","name":"Lemon Garlic Herb Chicken","n":{"kcal":189,"p":30.0,"c":2.3,"f":5.9}},{"id":"jeera_rice","name":"Jeera rice","n":{"kcal":128,"p":2.3,"c":26.5,"f":1.0}},{"id":"moong_dal","name":"Thick moong dal","n":{"kcal":108,"p":6.9,"c":17.2,"f":1.2}},{"id":"greek_salad","name":"Greek salad","n":{"kcal":20,"p":0.8,"c":4.7,"f":0.2}},{"id":"aloo_wedges","name":"Potato wedges","n":{"kcal":138,"p":2.8,"c":23.9,"f":3.8}},{"id":"mush_soup","name":"Mushroom Soup","n":{"kcal":30,"p":2.3,"c":4.1,"f":0.8}},{"id":"garlic_broccoli","name":"Garlic broccoli","n":{"kcal":56,"p":3.2,"c":8.3,"f":2.0}},{"id":"ch_tikka","name":"Tandoori Chicken Tikka","n":{"kcal":173,"p":29.2,"c":2.3,"f":4.5}},{"id":"rice","name":"Rice","n":{"kcal":120,"p":2.3,"c":26.3,"f":0.2}},{"id":"kala_salad","name":"Kala Chana Salad","n":{"kcal":86,"p":4.0,"c":15.8,"f":1.2}},{"id":"kheera_raita","name":"Cucumber raita","n":{"kcal":45,"p":2.5,"c":4.4,"f":2.1}},{"id":"shakarkandi_wedges","name":"Sweet potato wedges","n":{"kcal":150,"p":2.2,"c":27.2,"f":3.8}},{"id":"mixed_veg","name":"Mixed veg stir-fry","n":{"kcal":66,"p":2.1,"c":8.2,"f":3.5}},{"id":"kheera_salad","name":"Cucumber salad","n":{"kcal":16,"p":0.7,"c":3.8,"f":0.1}},{"id":"ch_med","name":"Mediterranean Herb Chicken","n":{"kcal":189,"p":30.0,"c":2.2,"f":6.0}},{"id":"veg_dalia","name":"Savoury veg dalia","n":{"kcal":102,"p":3.5,"c":21.1,"f":1.1}},{"id":"kabuli_salad","name":"Kabuli Chana Salad","n":{"kcal":87,"p":4.2,"c":14.5,"f":1.8}},{"id":"tom_soup","name":"Tomato Soup","n":{"kcal":27,"p":1.2,"c":4.7,"f":0.7}},{"id":"mush_capsicum","name":"Mushroom + capsicum","n":{"kcal":49,"p":3.2,"c":6.1,"f":2.2}},{"id":"ch_paprika","name":"Chicken Curry (Paprika Tomato)","n":{"kcal":134,"p":19.7,"c":4.6,"f":3.8}},{"id":"pasta","name":"Pasta","n":{"kcal":148,"p":5.2,"c":30.0,"f":0.6}},{"id":"beans","name":"Beans","n":{"kcal":51,"p":2.0,"c":8.2,"f":1.9}},{"id":"coleslaw","name":"Coleslaw","n":{"kcal":64,"p":2.9,"c":6.1,"f":3.5}},{"id":"paneer_bhurji","name":"Paneer bhurji","n":{"kcal":177,"p":10.8,"c":4.8,"f":12.9}},{"id":"roast_gajar_capsicum","name":"Roasted carrot + capsicum","n":{"kcal":52,"p":1.2,"c":8.9,"f":1.8}},{"id":"ch_shawarma","name":"Chicken Shawarma Strips","n":{"kcal":167,"p":28.4,"c":2.9,"f":3.9}},{"id":"garlic_dahi","name":"Garlic curd","n":{"kcal":94,"p":8.5,"c":4.7,"f":4.7}},{"id":"broc_soup","name":"Broccoli Soup","n":{"kcal":30,"p":2.4,"c":5.4,"f":0.2}},{"id":"ch_hariyali","name":"Hariyali Chicken","n":{"kcal":161,"p":27.7,"c":2.6,"f":3.7}},{"id":"chatpata_corn","name":"Chatpata corn","n":{"kcal":64,"p":2.5,"c":14.2,"f":1.0}},{"id":"green_salad","name":"Green salad","n":{"kcal":22,"p":0.9,"c":5.2,"f":0.1}},{"id":"rajma_salad","name":"Rajma Salad","n":{"kcal":69,"p":4.6,"c":13.2,"f":0.2}},{"id":"garlic_mushroom","name":"Garlic mushroom","n":{"kcal":62,"p":4.7,"c":7.4,"f":2.6}},{"id":"ch_home","name":"Home-Style Chicken Curry","n":{"kcal":123,"p":18.2,"c":3.6,"f":3.6}},{"id":"kheera_tamatar_salad","name":"Cucumber-tomato salad","n":{"kcal":20,"p":0.8,"c":4.6,"f":0.1}},{"id":"veg_soup","name":"Veg Soup","n":{"kcal":12,"p":0.5,"c":2.8,"f":0.1}},{"id":"paneer_salad","name":"Paneer salad","n":{"kcal":101,"p":6.4,"c":3.2,"f":7.2}}],"staples":[{"id":"oats","name":"Overnight oats (my bowl)","unit":"bowl","g":300,"n":{"kcal":332,"p":16.5,"c":41.8,"f":11.9},"meal":"b"},{"id":"yeast","name":"Yeast protein (1 scoop)","unit":"scoop","g":30,"n":{"kcal":115,"p":24,"c":2,"f":1.5},"meal":"w"},{"id":"egg","name":"Boiled egg","unit":"egg","g":50,"n":{"kcal":70,"p":6,"c":0.4,"f":4.8},"meal":"s"}],"rules":[["Chicken:","750 g every day (3 people). **Air fryer 190°C, 10–12 min** → **2 boxes**: lunch + dinner."],["Oil, ghee, butter:","measure with a spoon. Never pour from the bottle."],["No liquid milk:","always **skimmed milk powder**, whisked into hot water."],["Air fryer:","fill the basket at most 2/3. Flip / shake halfway."],["Fridge:","dinner portions and leftover rice go in the fridge right away."]],"measure":"tbsp = big spoon (15 ml) · tsp = small spoon (5 ml) · katori = 150 ml","air":[["Chicken (every day)","190°C","10–12 min"],["Potato wedges","200°C","18–22 min"],["Sweet potato wedges","190–200°C","15–20 min"],["Carrot, capsicum","190°C","10–12 min"]],"diet":{"title":"My plate","items":[["Chicken:","my full share."],["Dal / chana / rajma:","1 katori."],["Lunch:","rice / dalia / pasta / wedges — 1 katori in total. **¾ katori** on dal-chana days."],["Dinner:","1 bowl of soup first. Rice / wedges — only **½ katori**."],["Veg and salad:","2 katori — more is fine."]]}}},"plan":[[[["oats",1]],[["ch_lemon",100],["jeera_rice",110],["moong_dal",150],["greek_salad",150]],[["yeast",1]],[["egg",2]],[["mush_soup",250],["ch_lemon",100],["aloo_wedges",75],["garlic_broccoli",100]]],[[["oats",1]],[["ch_tikka",120],["rice",110],["kala_salad",150],["kheera_raita",100]],[["yeast",1]],[["egg",2]],[["ch_tikka",100],["shakarkandi_wedges",100],["mixed_veg",100],["kheera_salad",150]]],[[["oats",1]],[["ch_med",120],["veg_dalia",110],["kabuli_salad",150]],[["yeast",1]],[["egg",2]],[["tom_soup",250],["ch_med",100],["aloo_wedges",100],["mush_capsicum",100]]],[[["oats",1]],[["ch_paprika",150],["pasta",120],["beans",100],["coleslaw",100]],[["yeast",1]],[["egg",2]],[["ch_paprika",150],["rice",75],["paneer_bhurji",80],["roast_gajar_capsicum",100]]],[[["oats",1]],[["ch_shawarma",120],["rice",110],["kala_salad",150],["garlic_dahi",100]],[["yeast",1]],[["egg",2]],[["broc_soup",250],["ch_shawarma",100],["shakarkandi_wedges",75],["kheera_salad",150]]],[[["oats",1]],[["ch_hariyali",120],["aloo_wedges",120],["chatpata_corn",100],["green_salad",150]],[["yeast",1]],[["egg",2]],[["ch_hariyali",120],["rice",100],["rajma_salad",150],["garlic_mushroom",100]]],[[["oats",1]],[["ch_home",150],["jeera_rice",110],["moong_dal",150],["kheera_tamatar_salad",150]],[["yeast",1]],[["egg",2]],[["veg_soup",250],["ch_home",150],["shakarkandi_wedges",75],["paneer_salad",100]]]],"gym":{"muscles":{"chest":{"hl":"Chest","hi":"छाती","en":"Chest","color":"#DC2626"},"back":{"hl":"Back","hi":"पीठ","en":"Back","color":"#2563EB"},"shoulders":{"hl":"Shoulder","hi":"कंधे","en":"Shoulders","color":"#D97706"},"biceps":{"hl":"Biceps","hi":"बाइसेप्स","en":"Biceps","color":"#7C3AED"},"triceps":{"hl":"Triceps","hi":"ट्राइसेप्स","en":"Triceps","color":"#DB2777"},"legs":{"hl":"Legs","hi":"पैर","en":"Legs","color":"#059669"},"abs":{"hl":"Abs","hi":"पेट (ऐब्स)","en":"Abs","color":"#0891B2"}},"ex":[{"id":"bench","n":"Flat barbell bench press","m":"chest","t":"w"},{"id":"incline_db","n":"Incline dumbbell press","m":"chest","t":"w"},{"id":"cable_fly","n":"Cable fly","m":"chest","t":"w"},{"id":"chest_dips","n":"Chest dips","m":"chest","t":"bw"},{"id":"flat_db","n":"Flat dumbbell press","m":"chest","t":"w"},{"id":"incline_bb","n":"Incline barbell press","m":"chest","t":"w"},{"id":"pec_deck","n":"Pec deck fly","m":"chest","t":"w"},{"id":"pushups","n":"Push-ups","m":"chest","t":"bw"},{"id":"lat_pulldown","n":"Lat pulldown","m":"back","t":"w"},{"id":"bb_row","n":"Barbell row","m":"back","t":"w"},{"id":"cable_row","n":"Seated cable row","m":"back","t":"w"},{"id":"db_row","n":"One-arm dumbbell row","m":"back","t":"w"},{"id":"pullups","n":"Pull-ups","m":"back","t":"bw"},{"id":"tbar_row","n":"T-bar row","m":"back","t":"w"},{"id":"straight_pulldown","n":"Straight-arm pulldown","m":"back","t":"w"},{"id":"deadlift","n":"Deadlift","m":"back","t":"w"},{"id":"db_press","n":"Dumbbell shoulder press","m":"shoulders","t":"w"},{"id":"lateral","n":"Lateral raise","m":"shoulders","t":"w"},{"id":"rear_fly","n":"Rear delt fly","m":"shoulders","t":"w"},{"id":"face_pull","n":"Face pull","m":"shoulders","t":"w"},{"id":"arnold","n":"Arnold press","m":"shoulders","t":"w"},{"id":"ohp","n":"Barbell overhead press","m":"shoulders","t":"w"},{"id":"front_raise","n":"Front raise","m":"shoulders","t":"w"},{"id":"shrugs","n":"Shrugs","m":"shoulders","t":"w"},{"id":"bb_curl","n":"Barbell curl","m":"biceps","t":"w"},{"id":"hammer","n":"Hammer curl","m":"biceps","t":"w"},{"id":"incline_curl","n":"Incline dumbbell curl","m":"biceps","t":"w"},{"id":"preacher","n":"Preacher curl","m":"biceps","t":"w"},{"id":"db_curl","n":"Dumbbell curl","m":"biceps","t":"w"},{"id":"cable_curl","n":"Cable curl","m":"biceps","t":"w"},{"id":"pushdown","n":"Rope pushdown","m":"triceps","t":"w"},{"id":"oh_ext","n":"Overhead dumbbell extension","m":"triceps","t":"w"},{"id":"skull","n":"Skull crusher","m":"triceps","t":"w"},{"id":"cgbp","n":"Close-grip bench press","m":"triceps","t":"w"},{"id":"bench_dips","n":"Bench dips","m":"triceps","t":"bw"},{"id":"kickback","n":"Dumbbell kickback","m":"triceps","t":"w"},{"id":"squat","n":"Squat","m":"legs","t":"w"},{"id":"leg_press","n":"Leg press","m":"legs","t":"w"},{"id":"rdl","n":"Romanian deadlift","m":"legs","t":"w"},{"id":"lunges","n":"Walking lunges","m":"legs","t":"w"},{"id":"leg_curl","n":"Leg curl","m":"legs","t":"w"},{"id":"leg_ext","n":"Leg extension","m":"legs","t":"w"},{"id":"calf","n":"Calf raise","m":"legs","t":"w"},{"id":"crunch","n":"Crunches","m":"abs","t":"bw"},{"id":"leg_raise","n":"Hanging leg raise","m":"abs","t":"bw"},{"id":"cable_crunch","n":"Cable crunch","m":"abs","t":"w"},{"id":"plank","n":"Plank","m":"abs","t":"t"}],"routine":[{"p":"chest","s":"triceps","ex":["bench","incline_db","cable_fly","chest_dips","pushdown","oh_ext"]},{"p":"back","s":"biceps","ex":["lat_pulldown","bb_row","cable_row","db_row","bb_curl","hammer"]},{"p":"shoulders","s":"legs","ex":["db_press","lateral","rear_fly","face_pull","leg_press","leg_curl","calf"]},{"p":"triceps","s":"chest","ex":["cgbp","skull","pushdown","oh_ext","incline_bb","pec_deck"]},{"p":"biceps","s":"back","ex":["bb_curl","incline_curl","preacher","hammer","pullups","cable_row"]},{"p":"legs","s":"shoulders","ex":["squat","rdl","leg_press","lunges","calf","arnold","lateral"]},{"p":null,"s":null,"ex":[]}]}};
+let DATA = BUNDLE.langs, VERSION = BUNDLE.version, PLAN = BUNDLE.plan, GYM = BUNDLE.gym;
+const LANGS = ["hi", "hl", "en"];
+const SIZES = [17, 19, 21.5];
+const KEY = "kp1:";
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem(KEY + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(KEY + k, JSON.stringify(v)); }catch(e){} }
+};
+(function(){ const m = LS.get("menu", null); if (m && m.version > VERSION && m.langs && LANGS.every(c => m.langs[c])){ DATA = m.langs; VERSION = m.version; if (m.plan) PLAN = m.plan; if (m.gym) GYM = m.gym; } })();
+const qs = new URLSearchParams(location.search);
+let lang = qs.get("lang") || LS.get("lang", null);
+if (lang && !DATA[lang]) lang = null;
+let size = +(qs.get("size") || LS.get("size", 0)) || 0;
+const app = document.getElementById("app"), sw = document.getElementById("sheetwrap");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+const D = () => DATA[lang], U = () => DATA[lang].ui;
+const todayIdx = () => (new Date().getDay() + 6) % 7;
+const dkey = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+const dayState = d => { const s = LS.get("day" + d, null); return s && s.date === dkey() ? s : {date: dkey(), done: [], ing: {}}; };
+const saveDay = (d, s) => LS.set("day" + d, s);
+const toggle = (a, v) => { const i = a.indexOf(v); if (i < 0) a.push(v); else a.splice(i, 1); return i < 0; };
+const dayVars = d => `--day:${d.color};--dayt:${d.color}1F`;
+
+const sv = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const I = {
+  back: sv('<path d="M15 5l-7 7 7 7"/>'), next: sv('<path d="M9 5l7 7-7 7"/>'), check: sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  down: sv('<path d="M6 9l6 6 6-6"/>'),
+  lang: sv('<path d="M3 5h10M8 3v2M5.5 5c.9 3.3 3.2 6 6.5 7.5M10.5 5c-.9 3.7-3.4 6.8-7 8.5M13 21l4-9.5 4 9.5M14.6 17.5h4.8"/>'),
+  text: sv('<path d="M3.5 18L8.5 6l5 12M5.3 14h6.4M15 18l3-7 3 7M15.9 16h4.2"/>'),
+  cal: sv('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
+  cart: sv('<path d="M3 4h2.2l2.3 11h10.8l2-8H6.3"/><circle cx="9.5" cy="19.2" r="1.3"/><circle cx="17" cy="19.2" r="1.3"/>'),
+  book: sv('<path d="M5 4.5h10.5a3 3 0 013 3V20H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h10.5"/>'),
+  flame: sv('<path d="M12 3c1 3.5 5 5.2 5 10a5 5 0 01-10 0c0-2.4 1.3-3.9 2.5-5 .3 1.7 1.2 2.7 2.3 3.1C11.4 8.6 11.3 5.6 12 3z"/>'),
+  moon: sv('<path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z"/>'),
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></svg>',
+  list: sv('<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>'),
+  plate: sv('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/>'),
+  act: sv('<path d="M3 12h4l2.5-6.5 5 13 2.5-6.5H21"/>'), plus: sv('<path d="M12 5v14M5 12h14"/>'), x: sv('<path d="M6 6l12 12M18 6L6 18"/>'),
+  trash: sv('<path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/>'),
+  dl: sv('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'), ul: sv('<path d="M12 20V9M7 14l5-5 5 5M5 4h14"/>'),
+  phone: sv('<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/>'),
+  dumb: sv('<path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>'),
+  logo: sv('<path d="M3.5 12.5h17a8.5 8 0 01-17 0z"/><path d="M8 9c-.9-1.1.9-2.1 0-3.3M12 9c-.9-1.1.9-2.1 0-3.3M16 9c-.9-1.1.9-2.1 0-3.3"/>')
+};
+
+const langBtn = () => `<button class="langbtn" data-sheet aria-label="language">${I.lang}<span>${esc(U().langShort)}</span></button>`;
+const upBtn = to => `<button class="iconbtn" data-up="${to}" aria-label="back">${I.back}</button>`;
+const langOpt = c => `<button class="lopt ${c === lang ? "on" : ""}" data-lang="${c}"><span class="rad"></span><span><b>${esc(DATA[c].label)}</b><small>${esc(DATA[c].sample)}</small></span></button>`;
+const ingRow = (g, attr, on) => `<li class="${on ? "got" : ""}" ${attr}><span class="box">${I.check}</span><span class="in">${esc(g[0])}</span>${g[1] ? `<span class="iq">${esc(g[1])}</span>` : ""}</li>`;
+
+function viewWelcome(){
+  return `<div class="welcome"><div class="wtop"><div class="wlogo">${I.logo}</div><h1>Kitchen Plan</h1><p>किचन प्लान · 7 din · 3 log</p></div>
+  <div class="wcard"><div class="wq">भाषा चुनें · Choose language</div><div class="langs">${LANGS.map(langOpt).join("")}</div></div></div>`;
+}
+
+function viewWeek(){
+  const u = U(), L = D(), t = todayIdx(), td = L.days[t], st = dayState(t), n = td.items.length;
+  return `<header class="top"><div class="logo">${I.logo}</div><div class="tt"><div class="ttl">${esc(u.appName)}</div><div class="sub">${esc(u.lunchDinner)}</div></div>${langBtn()}</header>
+  <main class="pad">
+    ${apkUrl ? `<a class="upd" href="${esc(apkUrl)}">${I.down}<span>${esc(u.appUpdate)}</span></a>` : ""}
+    <div class="hero" style="${dayVars(td)}" data-go="#/day/${t}">
+      <div class="hero-k">${esc(u.today)} · ${esc(td.day)}</div>
+      <div class="hero-t">${esc(td.items[0].name)}</div>
+      <button class="hero-w" data-up="#/gym">${I.dumb}<span>${esc(focusLabel(routine()[t]))}</span></button>
+      <div class="hero-p"><div class="bar"><i style="width:${st.done.length / n * 100}%"></i></div><span>${st.done.length}/${n}</span></div>
+      <button class="hbtn" data-go="#/day/${t}/cook/0">${I.play}<span>${esc(u.start)}</span></button>
+    </div>
+    <div class="h2">${esc(u.week)}<span>7</span></div>
+    <div class="days">${L.days.map((d, i) => `
+      <div class="dcard ${i === t ? "is-today" : ""}" style="${dayVars(d)}" data-go="#/day/${i}">
+        ${i === t ? `<span class="todaytag">${esc(u.today)}</span>` : ""}
+        <div class="dnum">${esc(d.short)}</div>
+        <div class="dmain"><div class="dname">${esc(d.day)}${d.alt ? ` <span>· ${esc(d.alt)}</span>` : ""}</div>
+          <div class="dchk">${esc(d.items[0].name)}</div>
+          <div class="dsub">${esc(d.items.slice(1).map(x => x.name).join(" · "))}</div></div>
+        <div class="chev">${I.next}</div></div>`).join("")}</div>
+  </main>`;
+}
+
+function viewDay(d){
+  const u = U(), day = D().days[d], st = dayState(d), n = day.items.length, nr = day.items.filter(x => x.recipe).length;
+  return `<div style="${dayVars(day)}"><header class="top">${upBtn("#/")}<div class="tt"><div class="ttl">${esc(day.day)}</div>${day.alt ? `<div class="sub">${esc(day.alt)}</div>` : ""}</div>${langBtn()}</header>
+  <main class="pad nofoot">
+    <section class="dayhero"><div class="k">${esc(u.lunchDinner)}</div><div class="t">${esc(day.items[0].name)}</div>
+      <div class="s">${n} ${esc(u.dishes)}</div>
+      <button class="cta" data-go="#/day/${d}/cook/0"><span class="pl">${I.play}</span><span><b>${esc(u.start)}</b><small>${esc(u.startSub)}</small></span></button></section>
+    <div class="h2">${esc(u.whatToMake)}<span>${st.done.length}/${n}</span></div>
+    <ol class="make">${day.items.map((it, i) => `
+      <li class="${st.done.includes(i) ? "done" : ""}">
+        <button class="tick" data-tick="${d}:${i}" aria-label="done"><span>${I.check}</span></button>
+        <button class="mrow" data-go="#/day/${d}/cook/${i}">
+          <span class="mnum ${it.recipe ? "rec" : ""}">${i + 1}</span>
+          <span class="mname">${esc(it.name)}${it.desc ? `<small>${esc(it.desc)}</small>` : ""}</span>
+          ${it.hint ? `<span class="tag hint">${I.flame}</span>` : ""}
+          <span class="chev">${I.next}</span></button></li>`).join("")}</ol>
+    <div class="tonight">${I.moon}<div><b class="h">${esc(u.tonight)}</b><p>${md(day.tonight)}</p></div></div>
+  </main></div>`;
+}
+
+function panelDish(d, it, k, st){
+  const u = U(), r = it.recipe;
+  let body;
+  if (r){
+    const got = st.ing[k] || [];
+    body = (r.air ? `<div class="air">${I.flame}<span>${esc(r.air)}</span></div>` : "")
+      + `<div class="lbl">${esc(u.ingredients)} <span>${r.ings.length}</span></div>`
+      + `<ul class="ings">${r.ings.map((g, j) => ingRow(g, `data-ing="${d}:${k}:${j}"`, got.includes(j))).join("")}</ul>`
+      + (r.steps.length ? `<div class="lbl">${esc(u.method)}</div><ol class="steps">${r.steps.map(s => `<li>${md(s)}</li>`).join("")}</ol>` : "");
+  } else {
+    body = `<div class="plain"><div class="pico">${I.check}</div><div class="pt">${esc(u.noRecipeTitle)}</div><p>${esc(u.noRecipe)}</p>`
+      + (it.hint ? `<div class="air">${I.flame}<span>${esc(it.hint)}</span></div>` : "") + `</div>`;
+  }
+  return `<section class="panel"><div class="pin ${st.done.includes(k) ? "isdone" : ""}" id="pin${k}">
+    <div class="phead"><span class="pnum ${r ? "rec" : ""}">${k + 1}</span>${r ? `<span class="kind">${esc(r.kind)}</span>` : ""}<span class="dn">${I.check}${esc(u.isDone)}</span></div>
+    <h2 class="pname">${esc(it.name)}</h2>${it.desc ? `<div class="pdesc">${esc(it.desc)}</div>` : ""}${it.n ? `<div class="pnut">${esc(u.nutri.replace("{k}", it.n.kcal).replace("{p}", it.n.p))}</div>` : ""}${body}</div></section>`;
+}
+
+function viewCook(d){
+  const u = U(), day = D().days[d], st = dayState(d);
+  const fin = `<section class="panel"><div class="pin"><div class="fin"><div class="big">${I.check}</div><h2>${esc(u.allDone)}</h2><p>${esc(u.allDoneSub)}</p>
+    <div class="tonight">${I.moon}<div><b class="h">${esc(u.tonight)}</b><p>${md(day.tonight)}</p></div></div></div></div></section>`;
+  return `<div class="cook" style="${dayVars(day)}">
+    <header class="top">${upBtn("#/day/" + d)}<div class="tt"><div class="ttl">${esc(day.day)}</div><div class="sub" id="ckpos"></div></div>${langBtn()}</header>
+    <div class="prog">${day.items.map(() => "<i></i>").join("")}</div>
+    <div class="viewport"><div class="track" id="track">${day.items.map((it, k) => panelDish(d, it, k, st)).join("")}${fin}</div></div>
+    <nav class="cooknav"><button class="nbtn" id="prev" aria-label="${esc(u.prev)}">${I.back}</button>
+      <button class="donebtn" id="doneb"></button>
+      <button class="nbtn pri" id="next"><span></span>${I.next}</button>
+      <button class="nbtn pri" id="finb" data-up="#/day/${d}">${esc(u.backToDay)}</button></nav>
+  </div>`;
+}
+
+let ck = null;
+function initCook(d, start){
+  const u = U(), day = D().days[d], n = day.items.length;
+  const track = app.querySelector("#track"), vp = app.querySelector(".viewport");
+  const prev = app.querySelector("#prev"), next = app.querySelector("#next"), doneb = app.querySelector("#doneb"), finb = app.querySelector("#finb");
+  const bars = app.querySelectorAll(".prog i"), pos = app.querySelector("#ckpos");
+  ck = {d, i: 0, n};
+  function paint(){
+    const st = dayState(d), k = ck.i, last = k === n;
+    bars.forEach((e, j) => { e.className = (st.done.includes(j) ? "d" : "") + (j === k ? " c" : ""); });
+    pos.textContent = last ? u.allDone : `${k + 1} / ${n} · ${day.items[k].name}`;
+    prev.disabled = k === 0;
+    next.style.display = doneb.style.display = last ? "none" : "";
+    finb.style.display = last ? "" : "none";
+    if (!last){
+      const on = st.done.includes(k);
+      doneb.classList.toggle("on", on);
+      doneb.innerHTML = I.check + `<span>${esc(on ? u.isDone : u.markDone)}</span>`;
+      next.querySelector("span").textContent = k === n - 1 ? u.finish : u.next;
+      app.querySelectorAll(".pin[id]").forEach((p, j) => p.classList.toggle("isdone", st.done.includes(j)));
+    }
+  }
+  function go(k, anim){
+    ck.i = Math.max(0, Math.min(n, k));
+    track.style.transition = anim === false ? "none" : "";
+    track.style.transform = `translateX(${-ck.i * 100}%)`;
+    history.replaceState(null, "", `#/day/${d}/cook/${ck.i}`);
+    paint();
+  }
+  prev.onclick = () => go(ck.i - 1);
+  next.onclick = () => go(ck.i + 1);
+  doneb.onclick = () => {
+    const st = dayState(d), added = toggle(st.done, ck.i); saveDay(d, st); paint();
+    if (added) setTimeout(() => go(ck.i + 1), 320);
+  };
+  let sx = 0, sy = 0, dx = 0, drag = null;
+  vp.addEventListener("touchstart", e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; dx = 0; drag = null; }, {passive: true});
+  vp.addEventListener("touchmove", e => {
+    const t = e.touches[0], mx = t.clientX - sx, my = t.clientY - sy;
+    if (drag === null && (Math.abs(mx) > 10 || Math.abs(my) > 10)) drag = Math.abs(mx) > Math.abs(my) * 1.2;
+    if (!drag) return;
+    e.preventDefault(); dx = mx;
+    const edge = (ck.i === 0 && dx > 0) || (ck.i === n && dx < 0);
+    track.style.transition = "none";
+    track.style.transform = `translateX(${-ck.i * vp.clientWidth + (edge ? dx * .3 : dx)}px)`;
+  }, {passive: false});
+  vp.addEventListener("touchend", () => {
+    if (drag){ const w = vp.clientWidth; go(dx < -w * .18 ? ck.i + 1 : dx > w * .18 ? ck.i - 1 : ck.i); }
+    drag = null;
+  });
+  go(start, false);
+}
+
+function viewShop(){
+  const u = U(), S = D().shop, got = LS.get("shop", []);
+  const {cnt, total} = shopCount();
+  return `<header class="top"><div class="tt"><div class="ttl">${esc(u.shopTitle)}</div><div class="sub">${esc(u.shopSub)}</div></div>${langBtn()}</header>
+  <main class="pad">
+    <div class="sumbar"><div class="bar t"><i id="shopbar" style="width:${cnt / total * 100}%"></i></div><b id="shopcnt">${cnt}/${total}</b><button class="clear" data-clear>${esc(u.clear)}</button></div>
+    ${S.map((c, ci) => `<section class="card"><h3>${esc(c.title)}<span>${c.items.length}</span></h3>
+      <ul class="ings">${c.items.map((g, ii) => ingRow(g, `data-shop="${ci}:${ii}"`, got.includes(ci + ":" + ii))).join("")}</ul></section>`).join("")}
+  </main>`;
+}
+function shopCount(){
+  const S = D().shop, got = LS.get("shop", []); let cnt = 0, total = 0;
+  S.forEach((c, ci) => c.items.forEach((_, ii) => { total++; if (got.includes(ci + ":" + ii)) cnt++; }));
+  return {cnt, total};
+}
+
+function viewGuide(){
+  const u = U(), L = D();
+  return `<header class="top"><div class="tt"><div class="ttl">${esc(u.guide)}</div><div class="sub">${esc(u.lunchDinner)}</div></div>${langBtn()}</header>
+  <main class="pad">
+    <section class="card"><h3>${I.list}${esc(u.rules)}</h3><ol class="rules">${L.rules.map(r => `<li><b>${esc(r[0])}</b> ${md(r[1])}</li>`).join("")}</ol>
+      <div class="measure"><b>${esc(u.measure)}:</b> ${esc(L.measure)}</div></section>
+    <section class="card"><h3>${I.flame}${esc(u.airFryer)}</h3><div class="airgrid">${L.air.map(a =>
+      `<div class="airt"><div class="n">${esc(a[0])}</div><div class="t">${esc(a[1])}</div><div class="m">${esc(a[2])}</div></div>`).join("")}</div></section>
+    <section class="card diet"><h3>${I.plate}${esc(L.diet.title)}</h3><ul class="dl">${L.diet.items.map(r => `<li><b>${esc(r[0])}</b> ${md(r[1])}</li>`).join("")}</ul></section>
+    <section class="card"><h3>${I.moon}${esc(u.nightPrep)}</h3><ul class="prep">${L.days.map(d =>
+      `<li style="${dayVars(d)}"><span class="pd">${esc(d.short)}</span><span>${md(d.tonight)}</span></li>`).join("")}</ul></section>
+    <div class="h2">${esc(u.soups)}</div>
+    ${L.soups.map(s => `<details class="card soup"><summary><span><b>${esc(s.name)}</b><small>${esc(s.when)}</small></span>${I.down}</summary>
+      <div class="lbl">${esc(u.ingredients)}</div><ul class="ings">${s.ings.map(g => `<li><span class="in">${esc(g[0])}</span><span class="iq">${esc(g[1])}</span></li>`).join("")}</ul>
+      <div class="lbl">${esc(u.method)}</div><ol class="steps">${s.steps.map(x => `<li>${md(x)}</li>`).join("")}</ol></details>`).join("")}
+  </main>`;
+}
+
+function tabbar(on){
+  const u = U(), t = [["week", "#/", I.cal, u.week], ["shop", "#/shop", I.cart, u.shop], ["guide", "#/guide", I.book, u.guide], ["track", "#/track", I.act, u.tracker], ["gym", "#/gym", I.dumb, u.gym]];
+  return `<nav class="tabs">${t.map(x => `<button class="tab ${x[0] === on ? "on" : ""}" data-up="${x[1]}"><span class="ic">${x[2]}</span>${esc(x[3])}</button>`).join("")}</nav>`;
+}
+
+function settingsHTML(){
+  const u = U();
+  return `<div class="scrim" data-close></div><div class="sheet" role="dialog"><div class="grab"></div>
+    <h3>${I.lang}${esc(u.language)}${lang !== "en" ? " · Language" : ""}</h3><div class="langs">${LANGS.map(langOpt).join("")}</div>
+    <h3>${I.text}${esc(u.textSize)}</h3><div class="sizes">${SIZES.map((px, s) =>
+      `<button class="sopt ${s === size ? "on" : ""}" data-size="${s}"><span style="font-size:${px * 1.15}px">Aa</span></button>`).join("")}</div>
+    <button class="sheetdone" data-close>${esc(u.done)}</button></div>`;
+}
+let sheet = null;
+function sheetBody(){
+  if (!sheet) return "";
+  if (sheet.kind === "settings") return settingsHTML();
+  if (sheet.kind === "targets") return targetsHTML();
+  if (sheet.kind === "export") return exportHTML();
+  if (sheet.kind === "wadd") return waddHTML();
+  if (sheet.kind === "routine") return routineHTML();
+  return sheet.step === "pick" ? pickHTML() : amountHTML();
+}
+function openSheet(s){ sheet = s; sw.innerHTML = sheetBody(); void sw.offsetHeight; sw.classList.add("open"); }
+function refreshSheet(){ if (sheet) sw.innerHTML = sheetBody(); }
+function closeSheet(){ sw.classList.remove("open"); sheet = null; }
+
+// ---------------- tracker (one person) ----------------
+const pad = n => String(n).padStart(2, "0");
+const iso = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const parseISO = s => { const a = s.split("-").map(Number); return new Date(a[0], a[1] - 1, a[2]); };
+const r1 = v => Math.round(v * 10) / 10;
+const fmt = v => Math.round(v).toLocaleString("en-IN");
+const loc = () => lang === "hi" ? "hi-IN" : "en-IN";
+let tdate = null;
+const curDate = () => tdate || iso(new Date());
+const getLog = ds => LS.get("log:" + ds, []);
+const setLog = (ds, a) => { if (a.length) LS.set("log:" + ds, a); else { try{ localStorage.removeItem(KEY + "log:" + ds); }catch(e){} } autoBackup(ds); };
+const targets = () => { const t = Object.assign({k: 1600, p: 130}, LS.get("targets", {})); t.f = Math.round(t.k * 0.28 / 9); t.c = Math.max(0, Math.round((t.k - t.p * 4 - t.f * 9) / 4)); return t; };
+const total = a => a.reduce((t, e) => ({k: t.k + e.k, p: t.p + e.p, c: t.c + e.c, f: t.f + e.f}), {k: 0, p: 0, c: 0, f: 0});
+const foodById = id => D().foods.find(f => f.id === id) || D().staples.find(f => f.id === id) || null;
+const entryName = e => { const f = e.fd && foodById(e.fd); return f ? f.name : (e.nm || "—"); };
+const calc = (f, q) => { const m = f.unit ? q : q / 100; return {k: Math.round(f.n.kcal * m), p: r1(f.n.p * m), c: r1(f.n.c * m), f: r1(f.n.f * m)}; };
+const defQty = id => { const f = foodById(id); if (f && f.unit) return id === "egg" ? 2 : 1;
+  if (/soup/.test(id)) return 250; if (/^ch_/.test(id)) return 100; if (/rice|dalia|pasta|moong|salad/.test(id)) return 150; return 100; };
+const qtyLabel = e => { if (e.u === "u"){ const f = foodById(e.fd); return e.q + " " + (f ? f.unit : ""); } return e.u === "g" ? e.q + " g" : ""; };
+const macro = (label, v, tg, cls) => `<div class="mac ${cls}"><div class="ml"><span>${esc(label)}</span><span><b>${r1(v)}</b> / ${tg} g</span></div><div class="mb"><i style="width:${Math.min(v / tg, 1) * 100}%"></i></div></div>`;
+
+function viewTrack(){
+  const u = U(), ds = curDate(), log = getLog(ds), tot = total(log), tg = targets(), today = iso(new Date());
+  const dl = (ds === today ? u.today + " · " : "") + parseISO(ds).toLocaleDateString(loc(), {weekday: "short", day: "numeric", month: "short"});
+  const C = 2 * Math.PI * 52, over = tot.k > tg.k, pct = Math.min(tot.k / tg.k, 1), wd = (parseISO(ds).getDay() + 6) % 7, pt = planTotal(wd);
+  return `<header class="top"><div class="tt"><div class="ttl">${esc(u.tracker)}</div><div class="sub">${esc(u.trackerSub)}</div></div>${langBtn()}</header>
+  <main class="pad">
+    <div class="datebar"><button class="iconbtn" data-tday="-1" aria-label="previous day">${I.back}</button><div class="dl">${esc(dl)}</div>
+      <button class="iconbtn" data-tday="1" aria-label="next day" ${ds >= today ? "disabled" : ""}>${I.next}</button></div>
+    <section class="sum">
+      <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="rbg"/><circle cx="60" cy="60" r="52" class="rfg ${over ? "over" : ""}" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct)}"/></svg>
+        <div class="rc"><b>${fmt(tot.k)}</b><span>${esc(u.of)} ${fmt(tg.k)} kcal</span></div></div>
+      <div class="macros"><div class="left ${over ? "over" : ""}">${over ? fmt(tot.k - tg.k) + " kcal " + esc(u.over) : fmt(tg.k - tot.k) + " kcal " + esc(u.left)}</div>
+        ${macro(u.protein, tot.p, tg.p, "p")}${macro(u.carbs, tot.c, tg.c, "c")}${macro(u.fat, tot.f, tg.f, "f")}</div>
+    </section>
+    <div class="plannote">${esc(u.planNote.replace("{k}", fmt(pt.k)).replace("{p}", r1(pt.p)))}</div>
+    ${weightCard(ds)}
+    ${u.meals.map((mn, mi) => mealHTML(mn, mi, log, wd)).join("")}
+    ${weekChart()}
+    ${dataCard()}
+    <button class="linkbtn" data-targets>${esc(u.targets)} · ${fmt(tg.k)} kcal · P ${tg.p} g</button>
+  </main>`;
+}
+
+const planItems = (wd, mi) => (PLAN && PLAN[wd] && PLAN[wd][mi]) || [];
+function planTotal(wd){
+  let k = 0, p = 0;
+  for (let mi = 0; mi < 5; mi++) planItems(wd, mi).forEach(it => { const f = foodById(it[0]); if (f){ const v = calc(f, it[1]); k += v.k; p += v.p; } });
+  return {k, p};
+}
+function mealHTML(mn, mi, log, wd){
+  const u = U(), es = log.filter(e => e.m === mi), st = total(es), done = new Set(es.filter(e => e.pl).map(e => e.pl));
+  const pending = planItems(wd, mi).map((it, j) => ({id: it[0], q: it[1], key: mi + ":" + j})).filter(x => !done.has(x.key) && foodById(x.id));
+  const rows = es.map(e => `<li data-edit="${esc(e.id)}">${e.pl ? `<button class="ptick on" data-untick="${esc(e.id)}" aria-label="undo">${I.check}</button>` : `<span class="xdot"></span>`}
+      <div class="en"><b>${esc(entryName(e))}</b><small>${esc([qtyLabel(e), e.t].filter(Boolean).join(" · "))}</small></div>
+      <div class="ek"><b>${fmt(e.k)} kcal</b><small>P ${r1(e.p)} g</small></div></li>`).join("")
+    + pending.map(x => { const f = foodById(x.id), v = calc(f, x.q);
+      return `<li class="plan" data-planedit="${x.key}"><button class="ptick" data-plantick="${x.key}" aria-label="eaten">${I.check}</button>
+      <div class="en"><b>${esc(f.name)}</b><small>${esc(u.planned)} · ${esc(f.unit ? x.q + " " + f.unit : x.q + " g")}</small></div>
+      <div class="ek"><b>${fmt(v.k)} kcal</b><small>P ${r1(v.p)} g</small></div></li>`; }).join("");
+  return `<section class="meal"><div class="mhd"><div class="mt"><b>${esc(mn)}</b><span>${es.length ? fmt(st.k) + " kcal · P " + r1(st.p) + " g" : ""}</span></div>
+    ${pending.length > 1 ? `<button class="addbtn ghost" data-tickall="${mi}">${esc(u.tickAll)}</button>` : ""}
+    <button class="addbtn ${pending.length > 1 ? "icon" : ""}" data-add="${mi}" aria-label="${esc(u.add)}">${I.plus}${pending.length > 1 ? "" : `<span>${esc(u.add)}</span>`}</button></div>
+    ${rows ? `<ul class="ents">${rows}</ul>` : ""}</section>`;
+}
+function logPlan(keys){
+  const ds = curDate(), wd = (parseISO(ds).getDay() + 6) % 7, log = getLog(ds), now = new Date(), t = pad(now.getHours()) + ":" + pad(now.getMinutes());
+  keys.forEach(key => {
+    if (log.some(e => e.pl === key)) return;
+    const a = key.split(":").map(Number), it = planItems(wd, a[0])[a[1]], f = it && foodById(it[0]); if (!f) return;
+    log.push(Object.assign({id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), m: a[0], fd: it[0], nm: null, q: it[1], u: f.unit ? "u" : "g", t, pl: key}, calc(f, it[1])));
+  });
+  setLog(ds, log); render(true);
+}
+function weightCard(ds){
+  const u = U(), bw = LS.get("bw", {}), v = bw[ds], prev = Object.keys(bw).filter(d => d < ds).sort().pop();
+  const back = n => iso(new Date(parseISO(ds).getTime() - n * 864e5));
+  const avg = (from, to) => { const xs = Object.keys(bw).filter(d => d > from && d <= to).map(d => +bw[d]).filter(x => x > 0); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0; };
+  const a1 = avg(back(7), ds), a0 = avg(back(14), back(7));
+  return `<section class="wtc"><div class="wtl"><b>${esc(u.weight)}</b><small>${esc(u.weightNote)}</small></div>
+    <label class="si wt"><input type="number" inputmode="decimal" step="0.1" data-bw="${ds}" value="${v != null ? esc(v) : ""}" placeholder="${prev ? esc(bw[prev]) : "—"}"><span>kg</span></label>
+    ${a1 ? `<div class="wta">${esc(u.avg7)}: <b>${r1(a1)} kg</b>${a0 ? ` <span class="${a1 <= a0 ? "dn" : "up"}">${a1 <= a0 ? "▼" : "▲"} ${r1(Math.abs(a1 - a0))} kg</span>` : ""}</div>` : ""}</section>`;
+}
+
+// ---------------- workout ----------------
+const exById = id => GYM.ex.find(x => x.id === id) || null;
+const mus = id => (id && GYM.muscles[id]) || null;
+const mName = id => { const m = mus(id); return m ? (m[lang] || m.en) : ""; };
+const mColor = id => { const m = mus(id); return m ? m.color : "#7B8892"; };
+const routine = () => { const r = LS.get("routine", null); return Array.isArray(r) && r.length === 7 ? r : GYM.routine; };
+const focusLabel = r => r && r.p ? mName(r.p) + " ★" + (r.s ? " + " + mName(r.s) : "") : U().rest;
+let wdate = null;
+const curW = () => wdate || iso(new Date());
+const getW = ds => LS.get("wk:" + ds, null);
+function saveW(ds, w){
+  const has = w && w.ex.some(x => x.sets.some(s => s.ok || s.w !== "" || s.r !== ""));
+  if (has || (w && w.forced)) LS.set("wk:" + ds, w); else { try{ localStorage.removeItem(KEY + "wk:" + ds); }catch(e){} }
+  autoBackup(ds);
+}
+const setsFor = (p, id) => { const x = exById(id); return x && x.m === p ? 4 : 3; };
+const targetTxt = (p, id) => { const x = exById(id), n = setsFor(p, id); return x && x.t === "t" ? n + " × 30–60 " + U().sec : n + " × " + (x && x.m === p ? "8–12" : "10–12"); };
+const defaultEx = (p, s) => (p ? GYM.ex.filter(x => x.m === p).slice(0, 4).map(x => x.id) : []).concat(s ? GYM.ex.filter(x => x.m === s).slice(0, 2).map(x => x.id) : []);
+const blankSets = (p, id) => Array.from({length: setsFor(p, id)}, () => ({w: "", r: "", ok: false}));
+function freshSession(d){ const r = routine()[d]; return {d, p: r.p, s: r.s, ex: r.ex.filter(exById).map(id => ({id, sets: blankSets(r.p, id)}))}; }
+function sessionFor(ds){ const s = getW(ds); if (s) return s; const wd = (parseISO(ds).getDay() + 6) % 7; return routine()[wd].p ? freshSession(wd) : null; }
+function allW(){
+  const out = [];
+  try{ for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (k && k.indexOf(KEY + "wk:") === 0) out.push(k.slice(KEY.length + 3)); } }catch(e){}
+  return out.sort();
+}
+function lastSets(id, before){
+  const ds = allW().filter(d => d < before).reverse();
+  for (const d of ds){ const w = getW(d), x = w && w.ex.find(e => e.id === id); if (x){ const ok = x.sets.filter(s => s.ok); if (ok.length) return ok; } }
+  return null;
+}
+const wStats = w => { let done = 0, all = 0, vol = 0; (w ? w.ex : []).forEach(x => { const t = (exById(x.id) || {}).t; x.sets.forEach(s => { all++; if (s.ok){ done++; if (t !== "t") vol += (parseFloat(s.w) || 0) * (parseFloat(s.r) || 0); } }); }); return {done, all, vol}; };
+const setTxt = (s, t) => t === "t" ? s.r + " " + U().sec : (t === "bw" ? (+s.w ? "+" + s.w + "kg" : "BW") : s.w + "kg") + "×" + s.r;
+
+function viewGym(){
+  const u = U(), ds = curW(), today = iso(new Date()), wd = (parseISO(ds).getDay() + 6) % 7, rt = routine(), w = sessionFor(ds);
+  const r = w ? {p: w.p, s: w.s} : rt[wd], st = wStats(w);
+  const dl = (ds === today ? u.today + " · " : "") + parseISO(ds).toLocaleDateString(loc(), {weekday: "short", day: "numeric", month: "short"});
+  const mon = parseISO(ds); mon.setDate(mon.getDate() - wd);
+  const strip = [0, 1, 2, 3, 4, 5, 6].map(i => { const d = new Date(mon); d.setDate(mon.getDate() + i); const di = iso(d), wi = getW(di), ok = wi && wStats(wi).done > 0, rr = rt[i];
+    return `<button class="wsd ${di === ds ? "sel" : ""} ${ok ? "ok" : ""}" ${di > today ? "disabled" : `data-wdate="${di}"`} style="--mc:${rr.p ? mColor(rr.p) : "#9AA6AF"}"><small>${esc(D().days[i].short)}</small><span>${ok ? I.check : (rr.p ? esc(mName(rr.p).slice(0, 2)) : "–")}</span></button>`; }).join("");
+  const body = !w ? `<section class="card restc"><h3>${I.moon}${esc(u.rest)}</h3><p class="snote">${esc(u.restNote)}</p><p class="snote"><b>${esc(u.trainAnyway)}</b></p>
+      <div class="usebtns">${rt.map((x, i) => x.p ? `<button class="chip" data-wuse="${i}">${esc(D().days[i].short)} · ${esc(focusLabel(x))}</button>` : "").join("")}</div></section>`
+    : `<section class="wsum" style="--mc:${mColor(r.p)}"><div class="wfocus"><span class="mchip p">${esc(mName(r.p))} ★</span>${r.s ? `<span class="mchip">${esc(mName(r.s))}</span>` : ""}</div>
+      <div class="wst"><div><b>${st.done}/${st.all}</b><small>${esc(u.sets)}</small></div><div><b>${fmt(st.vol)}</b><small>${esc(u.volume)} (kg)</small></div></div>
+      <div class="bar t"><i style="width:${st.all ? st.done / st.all * 100 : 0}%"></i></div></section>
+      ${w.ex.map((x, i) => exCard(x, i, r.p, ds)).join("")}
+      <button class="addex" data-wadd>${I.plus}<span>${esc(u.addEx)}</span></button>`;
+  return `<header class="top"><div class="tt"><div class="ttl">${esc(u.gym)}</div><div class="sub">${esc(u.gymSub)}</div></div>${langBtn()}</header>
+  <main class="pad">
+    <div class="datebar"><button class="iconbtn" data-wday="-1" aria-label="previous day">${I.back}</button><div class="dl">${esc(dl)}</div>
+      <button class="iconbtn" data-wday="1" aria-label="next day" ${ds >= today ? "disabled" : ""}>${I.next}</button></div>
+    <div class="wstrip">${strip}</div>
+    ${body}
+    ${gymHistory(ds)}
+    <button class="linkbtn" data-wroutine>${esc(u.editRoutine)}</button>
+  </main>`;
+}
+function exCard(x, i, p, ds){
+  const u = U(), e = exById(x.id) || {n: x.id, m: "", t: "w"}, last = lastSets(x.id, ds);
+  const ph = j => { const l = last && (last[j] || last[last.length - 1]); return l ? {w: l.w, r: l.r} : {w: e.t === "bw" ? "0" : "", r: ""}; };
+  return `<section class="excard" style="--mc:${mColor(e.m)}">
+    <div class="exh"><div class="exn"><b>${esc(e.n)}</b><small>${esc(mName(e.m))}${e.m === p ? " ★" : ""} · ${esc(targetTxt(p, x.id))}</small></div>
+      <button class="xbtn" data-wrm="${i}" aria-label="remove">${I.x}</button></div>
+    ${last ? `<div class="lastt">${esc(u.lastTime)}: ${esc(last.map(s => setTxt(s, e.t)).join(" · "))}</div>` : ""}
+    <div class="sets">${x.sets.map((s, j) => { const h = ph(j); return `<div class="setrow ${s.ok ? "ok" : ""}"><span class="sn">${j + 1}</span>
+      ${e.t === "t" ? "" : `<label class="si"><input type="number" inputmode="decimal" step="0.5" data-ws="${i}:${j}:w" value="${esc(s.w)}" placeholder="${esc(h.w)}"><span>kg</span></label><span class="sx">×</span>`}
+      <label class="si"><input type="number" inputmode="numeric" data-ws="${i}:${j}:r" value="${esc(s.r)}" placeholder="${esc(h.r)}"><span>${esc(e.t === "t" ? u.sec : u.reps)}</span></label>
+      <button class="stick" data-wok="${i}:${j}" aria-label="done">${I.check}</button></div>`; }).join("")}</div>
+    <div class="setbtns"><button data-wset="${i}:1">${esc(u.addSet)}</button>${x.sets.length > 1 ? `<button data-wset="${i}:-1">${esc(u.delSet)}</button>` : ""}</div></section>`;
+}
+function gymHistory(cur){
+  const u = U(), list = allW().filter(d => d !== cur).reverse().map(d => ({d, w: getW(d)})).filter(x => x.w && wStats(x.w).done).slice(0, 10);
+  if (!list.length) return "";
+  return `<section class="chart"><h3>${esc(u.workoutsHist)}</h3><ul class="hist">${list.map(x => { const s = wStats(x.w);
+    return `<li data-wdate="${x.d}"><span>${esc(parseISO(x.d).toLocaleDateString(loc(), {weekday: "short", day: "numeric", month: "short"}))}<br><small>${esc(focusLabel(x.w))}</small></span><span><b>${s.done}</b> ${esc(u.sets)} · ${fmt(s.vol)} kg</span></li>`; }).join("")}</ul></section>`;
+}
+function waddHTML(){
+  const u = U(), w = sessionFor(curW()), p = w && w.p, s2 = w && w.s, have = new Set(w ? w.ex.map(x => x.id) : []);
+  const order = [p, s2].filter(Boolean).concat(Object.keys(GYM.muscles).filter(m => m !== p && m !== s2));
+  return `<div class="scrim" data-close></div><div class="sheet tall" role="dialog"><div class="grab"></div>
+    <div class="shd"><b>${esc(u.addEx)}</b><button class="iconbtn sm" data-close aria-label="close">${I.x}</button></div>
+    <input class="search" type="search" placeholder="${esc(u.search)}" data-search autocomplete="off">
+    <div class="flist">${order.map(m => `<div class="fsec">${esc(mName(m))}</div>${GYM.ex.filter(x => x.m === m).map(x =>
+      `<button class="frow" data-wpick="${x.id}" data-s="${esc(x.n.toLowerCase())}" ${have.has(x.id) ? "disabled" : ""}><span class="fn"><b>${esc(x.n)}</b></span>${have.has(x.id) ? I.check : I.plus}</button>`).join("")}`).join("")}</div></div>`;
+}
+function routineHTML(){
+  const u = U(), rt = routine(), ms = Object.keys(GYM.muscles);
+  const sel = (i, k, v) => `<select data-rt="${i}:${k}"><option value="">${esc(k === "p" ? u.noneOpt : "—")}</option>${ms.map(m => `<option value="${m}" ${m === v ? "selected" : ""}>${esc(mName(m))}</option>`).join("")}</select>`;
+  return `<div class="scrim" data-close></div><div class="sheet tall" role="dialog"><div class="grab"></div>
+    <div class="shd"><b>${esc(u.routineTitle)}</b><button class="iconbtn sm" data-close aria-label="close">${I.x}</button></div>
+    <div class="flist"><p class="snote">${esc(u.routineNote)}</p>
+    ${rt.map((r, i) => `<div class="rtrow"><b>${esc(D().days[i].day)}</b><div class="rtsel"><label>${esc(u.primary)} ★${sel(i, "p", r.p)}</label><label>${esc(u.secondary)}${sel(i, "s", r.s)}</label></div></div>`).join("")}
+    <button class="linkbtn" data-rreset>${esc(u.resetRoutine)}</button></div></div>`;
+}
+function gymCsv(dates){
+  const M = id => (mus(id) || {}).en || "", cell = v => { const x = String(v == null ? "" : v); return /[",\r\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
+  const rows = [["Date", "Workout", "Exercise", "Muscle", "Set", "Weight (kg)", "Reps / sec", "Volume (kg)"]];
+  dates.forEach(ds => { const w = getW(ds); if (!w) return; const focus = w.p ? M(w.p) + " (main)" + (w.s ? " + " + M(w.s) : "") : "";
+    w.ex.forEach(x => { const e = exById(x.id) || {n: x.id, m: "", t: "w"}; x.sets.forEach((s, j) => { if (s.ok) rows.push([ds, focus, e.n, M(e.m), j + 1, e.t === "t" ? "" : (s.w || 0), s.r, e.t === "t" ? "" : r1((parseFloat(s.w) || 0) * (parseFloat(s.r) || 0))]); }); }); });
+  return "﻿" + rows.map(r => r.map(cell).join(",")).join("\r\n") + "\r\n";
+}
+
+function earlierDays(sel){
+  const out = [];
+  try{ for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (k && k.indexOf(KEY + "log:") === 0){ const ds = k.slice(KEY.length + 4); if (ds !== sel) out.push(ds); } } }catch(e){}
+  return out.sort().reverse().slice(0, 10).map(ds => ({ds, t: total(getLog(ds))}));
+}
+function weekChart(){
+  const u = U(), tg = targets(), sel = curDate(), end = parseISO(sel), days = [];
+  for (let i = 6; i >= 0; i--){ const d = new Date(end); d.setDate(end.getDate() - i); const ds = iso(d); days.push({ds, d, t: total(getLog(ds))}); }
+  const max = Math.max(tg.k * 1.25, ...days.map(x => x.t.k)), logged = days.filter(x => x.t.k > 0);
+  const avgK = logged.length ? logged.reduce((a, x) => a + x.t.k, 0) / logged.length : 0, avgP = logged.length ? logged.reduce((a, x) => a + x.t.p, 0) / logged.length : 0;
+  const hist = earlierDays(sel);
+  return `<section class="chart"><h3>${esc(u.week7)}<span>${logged.length ? esc(u.avg) + " " + fmt(avgK) + " kcal · P " + r1(avgP) + " g" : ""}</span></h3>
+    <div class="bars"><div class="tl" style="bottom:${tg.k / max * 100}%"></div>${days.map(x => `<button class="bar7 ${x.ds === sel ? "sel" : ""} ${x.t.k > tg.k ? "over" : ""}" data-tdate="${x.ds}" aria-label="${x.ds}"><i style="height:${x.t.k / max * 100}%"></i></button>`).join("")}</div>
+    <div class="blab">${days.map(x => `<span class="${x.ds === sel ? "sel" : ""}">${esc(x.d.toLocaleDateString(loc(), {weekday: "narrow"}))}</span>`).join("")}</div></section>
+    ${hist.length ? `<section class="chart"><h3>${esc(u.history)}</h3><ul class="hist">${hist.map(h => `<li data-tdate="${h.ds}"><span>${esc(parseISO(h.ds).toLocaleDateString(loc(), {weekday: "short", day: "numeric", month: "short"}))}</span><span><b>${fmt(h.t.k)}</b> kcal · P ${r1(h.t.p)} g</span></li>`).join("")}</ul></section>` : ""}`;
+}
+
+function pickHTML(){
+  const u = U(), wd = (parseISO(curDate()).getDay() + 6) % 7, day = D().days[wd];
+  const menuIds = day.items.map(it => it.id).filter((id, i, a) => a.indexOf(id) === i);
+  const row = id => { const f = foodById(id); return f ? `<button class="frow" data-pick="${id}" data-s="${esc(f.name.toLowerCase())}"><span class="fn"><b>${esc(f.name)}</b><small>${esc(f.unit ? u.per.replace("{u}", f.unit) : u.per100)}: ${f.n.kcal} kcal · P ${f.n.p} g</small></span>${I.next}</button>` : ""; };
+  const sMenu = `<div class="fsec">${esc(u.todayMenu)} · ${esc(day.day)}</div>${menuIds.map(row).join("")}`;
+  const sStap = `<div class="fsec">${esc(u.staples)}</div>${D().staples.map(f => row(f.id)).join("")}`;
+  const rest = D().foods.map(f => f.id).filter(id => menuIds.indexOf(id) < 0);
+  return `<div class="scrim" data-close></div><div class="sheet tall" role="dialog"><div class="grab"></div>
+    <div class="shd"><b>${esc(u.addTo.replace("{m}", u.meals[sheet.meal]))}</b><button class="iconbtn sm" data-close aria-label="close">${I.x}</button></div>
+    <input class="search" type="search" placeholder="${esc(u.search)}" data-search autocomplete="off">
+    <div class="flist">${[0, 2, 3].indexOf(sheet.meal) >= 0 ? sStap + sMenu : sMenu + sStap}<div class="fsec">${esc(u.allFoods)}</div>${rest.map(row).join("")}
+      <button class="frow custom" data-pick="__custom">${I.plus}<b>${esc(u.custom)}</b></button></div></div>`;
+}
+const previewHTML = (f, q) => { const v = calc(f, +q || 0), u = U(); return `<div class="pv k"><b>${fmt(v.k)}</b><small>kcal</small></div><div class="pv"><b>${v.p}</b><small>${esc(u.protein)} g</small></div><div class="pv"><b>${v.c}</b><small>${esc(u.carbs)} g</small></div><div class="pv"><b>${v.f}</b><small>${esc(u.fat)} g</small></div>`; };
+function amountHTML(){
+  const u = U(), s = sheet, val = v => v == null ? "" : esc(v);
+  const head = `<div class="scrim" data-close></div><div class="sheet" role="dialog"><div class="grab"></div><div class="shd">${s.edit || s.pl ? "" : `<button class="iconbtn sm" data-repick aria-label="back">${I.back}</button>`}<b>${esc(u.meals[s.meal])}</b><button class="iconbtn sm" data-close aria-label="close">${I.x}</button></div>`;
+  const btns = `<div class="abtns">${s.edit ? `<button class="delbtn" data-del>${I.trash}<span>${esc(u.remove)}</span></button>` : ""}<button class="sheetdone" data-savee>${esc(u.save)}</button></div></div>`;
+  if (s.food === "__custom"){
+    const c = s.c || {};
+    return head + `<div class="cform"><label>${esc(u.name)}</label><input class="cin" data-cin="nm" value="${val(c.nm)}" autocomplete="off">
+      <div class="c2"><div><label>kcal</label><input class="cin" data-cin="k" type="number" inputmode="decimal" value="${val(c.k)}"></div>
+      <div><label>${esc(u.protein)} (g)</label><input class="cin" data-cin="p" type="number" inputmode="decimal" value="${val(c.p)}"></div>
+      <div><label>${esc(u.carbs)} (g)</label><input class="cin" data-cin="c" type="number" inputmode="decimal" value="${val(c.c)}"></div>
+      <div><label>${esc(u.fat)} (g)</label><input class="cin" data-cin="f" type="number" inputmode="decimal" value="${val(c.f)}"></div></div></div>` + btns;
+  }
+  const f = foodById(s.food); if (!f){ s.step = "pick"; return pickHTML(); }
+  const unit = !!f.unit, chips = unit ? [0.5, 1, 2, 3] : [50, 100, 150, 200, 250, 300];
+  return head + `<div class="amt"><div class="aname">${esc(f.name)}</div><div class="asub">${esc(unit ? u.per.replace("{u}", f.unit) : u.per100)}: ${f.n.kcal} kcal · P ${f.n.p} g</div>
+    <div class="qrow"><button class="qb" data-step="-1" aria-label="less">−</button><label class="qin"><input type="number" inputmode="decimal" min="0" step="${unit ? 0.5 : 5}" value="${s.q}" data-qin><span>${esc(unit ? f.unit : "g")}</span></label><button class="qb" data-step="1" aria-label="more">+</button></div>
+    <div class="chips">${chips.map(c => `<button class="chip ${c === +s.q ? "on" : ""}" data-qc="${c}">${unit ? c : c + " g"}</button>`).join("")}</div>
+    <div class="prevw" id="pvw">${previewHTML(f, s.q)}</div></div>` + btns;
+}
+function targetsHTML(){
+  const u = U(), t = targets();
+  return `<div class="scrim" data-close></div><div class="sheet" role="dialog"><div class="grab"></div><div class="shd"><b>${esc(u.targets)}</b><button class="iconbtn sm" data-close aria-label="close">${I.x}</button></div>
+    <div class="cform"><label>${esc(u.targetKcal)}</label><input class="cin" data-tg="k" type="number" inputmode="numeric" value="${t.k}">
+    <label>${esc(u.targetP)}</label><input class="cin" data-tg="p" type="number" inputmode="numeric" value="${t.p}"></div>
+    <div class="abtns"><button class="sheetdone" data-savetg>${esc(u.save)}</button></div></div>`;
+}
+function saveEntry(){
+  const s = sheet, ds = curDate(), log = getLog(ds), now = new Date(), t = s.t || pad(now.getHours()) + ":" + pad(now.getMinutes());
+  let e;
+  if (s.food === "__custom"){
+    const el = k => sw.querySelector(`[data-cin="${k}"]`), g = k => (el(k) ? el(k).value.trim() : "");
+    const nm = g("nm"), k = parseFloat(g("k"));
+    if (!nm) el("nm").classList.add("err"); if (!(k > 0)) el("k").classList.add("err"); if (!nm || !(k > 0)) return;
+    e = {m: s.meal, fd: null, nm, q: 0, u: "c", k: Math.round(k), p: r1(parseFloat(g("p")) || 0), c: r1(parseFloat(g("c")) || 0), f: r1(parseFloat(g("f")) || 0), t};
+  } else {
+    const f = foodById(s.food), q = r1(+s.q || 0); if (!f || q <= 0) return;
+    e = Object.assign({m: s.meal, fd: s.food, nm: null, q, u: f.unit ? "u" : "g", t, pl: s.pl || null}, calc(f, q));
+  }
+  e.id = s.edit || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+  const i = log.findIndex(x => x.id === e.id); if (i >= 0) log[i] = e; else log.push(e);
+  setLog(ds, log); closeSheet(); render(true);
+}
+
+// ---------------- export / automatic backup / restore (all on the phone) ----------------
+const BRIDGE = window.Android && typeof window.Android.autoSave === "function" ? window.Android : null;
+function allLogDates(){
+  const out = [];
+  try{ for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (k && k.indexOf(KEY + "log:") === 0) out.push(k.slice(KEY.length + 4)); } }catch(e){}
+  return out.sort();
+}
+function backupJSON(){
+  const logs = {}; allLogDates().forEach(ds => { logs[ds] = getLog(ds); });
+  const workouts = {}; allW().forEach(ds => { workouts[ds] = getW(ds); });
+  return JSON.stringify({app: "kitchenplan", type: "backup", v: 2, exported: new Date().toISOString(), targets: LS.get("targets", null), logs,
+    workouts, routine: LS.get("routine", null), bw: LS.get("bw", {})});
+}
+function csvFor(dates){
+  const E = DATA.en, meals = E.ui.meals, fn = id => E.foods.find(f => f.id === id) || E.staples.find(f => f.id === id) || null;
+  const cell = v => { const x = String(v == null ? "" : v); return /[",\r\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
+  const rows = [["Date", "Time", "Meal", "Food", "Amount", "Unit", "kcal", "Protein (g)", "Carbs (g)", "Fat (g)"]];
+  dates.forEach(ds => {
+    const log = getLog(ds).slice().sort((a, b) => (a.m - b.m) || String(a.t).localeCompare(String(b.t)));
+    log.forEach(e => { const f = e.fd ? fn(e.fd) : null;
+      rows.push([ds, e.t, meals[e.m], f ? f.name : (e.nm || ""), e.u === "c" ? "" : e.q, e.u === "g" ? "g" : (f && f.unit ? f.unit : ""), e.k, e.p, e.c, e.f]); });
+    if (log.length){ const t = total(log); rows.push([ds, "", "Day total", "", "", "", Math.round(t.k), r1(t.p), r1(t.c), r1(t.f)]); }
+    const bwv = LS.get("bw", {})[ds]; if (bwv) rows.push([ds, "", "Body weight", "", bwv, "kg", "", "", "", ""]);
+  });
+  return "﻿" + rows.map(r => r.map(cell).join(",")).join("\r\n") + "\r\n";
+}
+const monthOf = ds => ds.slice(0, 7);
+let backupTimer = null, backupMonths = new Set();
+function autoBackup(changed){
+  if (!BRIDGE) return;
+  if (changed) backupMonths.add(monthOf(changed));
+  clearTimeout(backupTimer);
+  backupTimer = setTimeout(() => {
+    try{
+      const dates = allLogDates(), bwd = Object.keys(LS.get("bw", {})), wdd = allW(); if (!dates.length && !bwd.length && !wdd.length) return;
+      const where = BRIDGE.autoSave("KitchenPlan-backup.json", "application/json", backupJSON());
+      backupMonths.add(monthOf(iso(new Date())));
+      const fdd = dates.concat(bwd.filter(d => dates.indexOf(d) < 0)).sort();
+      backupMonths.forEach(m => { const ds = fdd.filter(d => monthOf(d) === m); if (ds.length) BRIDGE.autoSave("KitchenPlan-" + m + ".csv", "text/csv", csvFor(ds));
+        const gd = wdd.filter(d => monthOf(d) === m); if (gd.length) BRIDGE.autoSave("KitchenPlan-workouts-" + m + ".csv", "text/csv", gymCsv(gd)); });
+      backupMonths = new Set();
+      if (where){ LS.set("lastBackup", {at: Date.now(), where: where.replace(/\/[^\/]*$/, "")}); const lb = app.querySelector(".lastb"); if (lb) lb.outerHTML = lastBackupHTML(); }
+    }catch(e){}
+  }, 1200);
+}
+function lastBackupHTML(){
+  const u = U(), lb = LS.get("lastBackup", null);
+  if (!lb) return `<div class="lastb">${esc(u.noBackup)}</div>`;
+  const when = new Date(lb.at).toLocaleString(loc(), {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
+  return `<div class="lastb">${esc(u.lastBackup)}: <b>${esc(when)}</b><br>${esc(lb.where)}</div>`;
+}
+function dataCard(){
+  const u = U();
+  return `<section class="chart"><h3>${esc(u.dataTitle)}<span>${I.phone}</span></h3><p class="snote">${esc(u.dataNote)}</p>${lastBackupHTML()}
+    <div class="dbtns"><button class="addbtn" data-export>${I.dl}<span>${esc(u.export)}</span></button><button class="addbtn ghost" data-restore>${I.ul}<span>${esc(u.restore)}</span></button></div></section>`;
+}
+function exportHTML(){
+  const u = U();
+  return `<div class="scrim" data-close></div><div class="sheet" role="dialog"><div class="grab"></div><div class="shd"><b>${esc(u.exportTitle)}</b><button class="iconbtn sm" data-close aria-label="close">${I.x}</button></div>
+    <p class="snote">${esc(u.exportNote)}</p>
+    <div class="exps"><button class="expb" data-exp="month">${I.cal}<span>${esc(u.expMonth)}</span></button>
+      <button class="expb" data-exp="all">${I.list}<span>${esc(u.expAll)}</span></button>
+      <button class="expb" data-exp="gym">${I.dumb}<span>${esc(u.expGym)}</span></button>
+      <button class="expb" data-exp="backup">${I.dl}<span>${esc(u.expBackup)}</span></button></div></div>`;
+}
+function saveFile(name, mime, text){
+  if (BRIDGE && BRIDGE.saveAs){ BRIDGE.saveAs(name, mime, text); return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type: mime})); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast(U().saved);
+}
+function doExport(kind){
+  const today = iso(new Date()), dates = allLogDates();
+  if (kind === "month"){ const m = monthOf(today); saveFile("KitchenPlan-" + m + ".csv", "text/csv", csvFor(dates.filter(d => monthOf(d) === m))); }
+  else if (kind === "all") saveFile("KitchenPlan-all-" + today + ".csv", "text/csv", csvFor(dates.concat(Object.keys(LS.get("bw", {})).filter(d => dates.indexOf(d) < 0)).sort()));
+  else if (kind === "gym") saveFile("KitchenPlan-workouts-all-" + today + ".csv", "text/csv", gymCsv(allW()));
+  else saveFile("KitchenPlan-backup-" + today + ".json", "application/json", backupJSON());
+}
+function pickBackup(){
+  if (BRIDGE && BRIDGE.openBackup){ BRIDGE.openBackup(); return; }
+  const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".json,application/json";
+  inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => window.appImport(String(r.result)); r.readAsText(f); };
+  inp.click();
+}
+window.appSaved = ok => { if (ok) toast(U().saved); };
+window.appImport = text => {
+  let n = 0;
+  try{
+    const b = JSON.parse(text);
+    if (!b || b.app !== "kitchenplan" || typeof (b.logs || b.workouts) !== "object") throw new Error("bad");
+    b.logs = b.logs && typeof b.logs === "object" ? b.logs : {};
+    const num = v => (typeof v === "number" && isFinite(v)) ? v : (parseFloat(v) || 0), str = v => (v == null ? null : String(v).slice(0, 120));
+    Object.keys(b.logs).forEach(ds => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(ds) || !Array.isArray(b.logs[ds])) return;
+      const cur = getLog(ds), ids = new Set(cur.map(e => e.id));
+      const add = b.logs[ds].filter(e => e && e.id && !ids.has(String(e.id)) && num(e.k) > 0).map(e => ({
+        id: String(e.id).slice(0, 40), m: Math.min(4, Math.max(0, Math.round(num(e.m)))), fd: str(e.fd), nm: str(e.nm), q: num(e.q),
+        u: ["g", "u", "c"].indexOf(e.u) >= 0 ? e.u : "c", t: str(e.t) || "", k: Math.round(num(e.k)), p: r1(num(e.p)), c: r1(num(e.c)), f: r1(num(e.f)), pl: str(e.pl)}));
+      if (add.length){ LS.set("log:" + ds, cur.concat(add)); n++; }
+    });
+    if (b.workouts && typeof b.workouts === "object") Object.keys(b.workouts).forEach(ds => {
+      const w = b.workouts[ds]; if (!/^\d{4}-\d{2}-\d{2}$/.test(ds) || getW(ds) || !w || !Array.isArray(w.ex)) return;
+      const mk = v => (v && GYM.muscles[v]) ? v : null;
+      LS.set("wk:" + ds, {d: Math.min(6, Math.max(0, Math.round(num(w.d)))), p: mk(w.p), s: mk(w.s), forced: !!w.forced,
+        ex: w.ex.filter(x => x && x.id && Array.isArray(x.sets)).map(x => ({id: String(x.id).slice(0, 40), sets: x.sets.map(s => ({w: s.w == null ? "" : String(s.w).slice(0, 8), r: s.r == null ? "" : String(s.r).slice(0, 8), ok: !!s.ok}))}))});
+      n++;
+    });
+    if (b.bw && typeof b.bw === "object"){ const bw = LS.get("bw", {}); Object.keys(b.bw).forEach(ds => { if (/^\d{4}-\d{2}-\d{2}$/.test(ds) && bw[ds] == null && num(b.bw[ds]) > 20) bw[ds] = r1(num(b.bw[ds])); }); LS.set("bw", bw); }
+    if (Array.isArray(b.routine) && b.routine.length === 7 && !LS.get("routine", null)) LS.set("routine", b.routine);
+    if (b.targets && !LS.get("targets", null) && num(b.targets.k) >= 800) LS.set("targets", {k: Math.round(num(b.targets.k)), p: Math.round(num(b.targets.p)) || 130});
+  }catch(e){ if (lang) toast(U().badFile); return; }
+  if (!lang) return;
+  toast(U().restored.replace("{n}", n)); render(true); autoBackup();
+};
+
+// ---------------- online menu + app updates ----------------
+let apkUrl = null;
+(function(){ const a = LS.get("apk", null); if (a && a.code > BUNDLE.appCode) apkUrl = a.url; })();
+function toast(msg){ const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2800); }
+let lastCheck = 0;
+function checkRemote(){
+  if (!BUNDLE.remote || !window.fetch || Date.now() - lastCheck < 60000) return;
+  lastCheck = Date.now();
+  fetch(BUNDLE.remote + "?t=" + Date.now(), {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(m => {
+    if (!m) return;
+    let changed = false;
+    if (m.version > VERSION && m.langs && LANGS.every(c => m.langs[c] && m.langs[c].days && m.langs[c].ui)){
+      LS.set("menu", {version: m.version, langs: m.langs, plan: m.plan || null, gym: m.gym || null}); DATA = m.langs; VERSION = m.version;
+      if (m.plan) PLAN = m.plan; if (m.gym) GYM = m.gym; changed = true;
+    }
+    if (m.apk && m.apk.code > BUNDLE.appCode && (m.apk.url || "").indexOf(BUNDLE.remote.replace(/[^\/]+$/, "")) === 0){
+      LS.set("apk", m.apk); if (apkUrl !== m.apk.url){ apkUrl = m.apk.url; changed = true; }
+    }
+    if (changed && lang && !sheet){ render(true); if (m.version === VERSION) toast(U().menuUpdated); }
+  }).catch(() => {});
+}
+
+function render(keep){
+  const y = window.scrollY;
+  document.documentElement.className = "s" + size;
+  if (!lang){ document.documentElement.lang = "en"; app.innerHTML = viewWelcome(); return; }
+  document.documentElement.lang = lang === "hi" ? "hi" : "en";
+  const h = (location.hash || "#/").slice(1);
+  let m = h.match(/^\/day\/([0-6])(?:\/cook\/(\d+))?$/), html, tab = null;
+  if (m && m[2] != null) html = viewCook(+m[1]);
+  else if (m) html = viewDay(+m[1]);
+  else if (h === "/shop"){ html = viewShop(); tab = "shop"; }
+  else if (h === "/guide"){ html = viewGuide(); tab = "guide"; }
+  else if (h === "/track"){ html = viewTrack(); tab = "track"; }
+  else if (h === "/gym"){ html = viewGym(); tab = "gym"; }
+  else { html = viewWeek(); tab = "week"; }
+  app.innerHTML = html + (tab ? tabbar(tab) : "");
+  if (m && m[2] != null) initCook(+m[1], +m[2]);
+  window.scrollTo(0, keep ? y : 0);
+  refreshSheet();
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-plantick],[data-planedit],[data-untick],[data-tickall],[data-wday],[data-wdate],[data-wok],[data-wset],[data-wrm],[data-wadd],[data-wpick],[data-wuse],[data-wroutine],[data-rreset],[data-export],[data-exp],[data-restore],[data-go],[data-up],[data-tick],[data-ing],[data-shop],[data-lang],[data-size],[data-sheet],[data-close],[data-clear],[data-add],[data-pick],[data-repick],[data-step],[data-qc],[data-savee],[data-del],[data-edit],[data-tday],[data-tdate],[data-targets],[data-savetg]");
+  if (!t) return;
+  const ds = t.dataset;
+  if (ds.go != null) location.hash = ds.go;
+  else if (ds.up != null) location.replace(ds.up);
+  else if (ds.tick){ const [d, i] = ds.tick.split(":").map(Number), st = dayState(d); toggle(st.done, i); saveDay(d, st); render(true); }
+  else if (ds.ing){ const [d, k, j] = ds.ing.split(":").map(Number), st = dayState(d), a = st.ing[k] || (st.ing[k] = []); t.classList.toggle("got", toggle(a, j)); saveDay(d, st); }
+  else if (ds.shop){
+    const got = LS.get("shop", []); t.classList.toggle("got", toggle(got, ds.shop)); LS.set("shop", got);
+    const {cnt, total} = shopCount(); app.querySelector("#shopbar").style.width = cnt / total * 100 + "%"; app.querySelector("#shopcnt").textContent = cnt + "/" + total;
+  }
+  else if (ds.clear != null){
+    if (!t.classList.contains("arm")){ t.classList.add("arm"); t.textContent = U().clear + "?"; setTimeout(() => { t.classList.remove("arm"); t.textContent = U().clear; }, 2500); return; }
+    LS.set("shop", []); render(true);
+  }
+  else if (ds.lang){ lang = ds.lang; LS.set("lang", lang); closeSheet(); render(true); }
+  else if (ds.size != null){ size = +ds.size; LS.set("size", size); document.documentElement.className = "s" + size; refreshSheet(); }
+  else if (ds.sheet != null) openSheet({kind: "settings"});
+  else if (ds.add != null) openSheet({kind: "add", meal: +ds.add, step: "pick"});
+  else if (ds.pick){ sheet.step = "amt"; sheet.food = ds.pick; sheet.q = ds.pick === "__custom" ? 0 : defQty(ds.pick); refreshSheet(); }
+  else if (ds.repick != null){ sheet.step = "pick"; refreshSheet(); }
+  else if (ds.step){ const f = foodById(sheet.food), st = f && f.unit ? 0.5 : (+sheet.q < 50 ? 5 : 10); sheet.q = Math.max(0, r1((+sheet.q || 0) + st * +ds.step)); refreshSheet(); }
+  else if (ds.qc){ sheet.q = +ds.qc; refreshSheet(); }
+  else if (ds.savee != null) saveEntry();
+  else if (ds.del != null){ const d = curDate(); setLog(d, getLog(d).filter(x => x.id !== sheet.edit)); closeSheet(); render(true); }
+  else if (ds.edit){ const x = getLog(curDate()).find(y => y.id === ds.edit);
+    if (x) openSheet({kind: "add", meal: x.m, step: "amt", food: x.fd || "__custom", q: x.q, edit: x.id, t: x.t, pl: x.pl || null, c: x.fd ? null : {nm: x.nm, k: x.k, p: x.p, c: x.c, f: x.f}}); }
+  else if (ds.tday){ const d = parseISO(curDate()); d.setDate(d.getDate() + +ds.tday); const n = iso(d); tdate = n >= iso(new Date()) ? null : n; render(true); }
+  else if (ds.tdate){ tdate = ds.tdate >= iso(new Date()) ? null : ds.tdate; render(false); }
+  else if (ds.targets != null) openSheet({kind: "targets"});
+  else if (ds.export != null) openSheet({kind: "export"});
+  else if (ds.exp){ closeSheet(); doExport(ds.exp); }
+  else if (ds.restore != null) pickBackup();
+  else if (ds.plantick) logPlan([ds.plantick]);
+  else if (ds.tickall != null){ const mi = +ds.tickall, wd = (parseISO(curDate()).getDay() + 6) % 7; logPlan(planItems(wd, mi).map((_, j) => mi + ":" + j)); }
+  else if (ds.untick){ const d = curDate(); setLog(d, getLog(d).filter(x => x.id !== ds.untick)); render(true); }
+  else if (ds.planedit){ const a = ds.planedit.split(":").map(Number), wd = (parseISO(curDate()).getDay() + 6) % 7, it = planItems(wd, a[0])[a[1]];
+    if (it) openSheet({kind: "add", meal: a[0], step: "amt", food: it[0], q: it[1], pl: ds.planedit}); }
+  else if (ds.wday){ const d = parseISO(curW()); d.setDate(d.getDate() + +ds.wday); const n = iso(d); wdate = n >= iso(new Date()) ? null : n; render(true); }
+  else if (ds.wdate){ wdate = ds.wdate >= iso(new Date()) ? null : ds.wdate; render(false); }
+  else if (ds.wok){
+    const d = curW(), w = sessionFor(d), a = ds.wok.split(":").map(Number), x = w && w.ex[a[0]], st = x && x.sets[a[1]]; if (!st) return;
+    if (!st.ok){
+      const e2 = exById(x.id) || {t: "w"}, row = t.closest(".setrow"), inW = row.querySelector('[data-ws$=":w"]'), inR = row.querySelector('[data-ws$=":r"]');
+      if (st.w === "" && inW && inW.placeholder) st.w = inW.placeholder;
+      if (st.r === "" && inR.placeholder) st.r = inR.placeholder;
+      if (!(parseFloat(st.r) > 0)){ inR.focus(); return; }
+      if (e2.t === "w" && !(parseFloat(st.w) >= 0)){ inW.focus(); return; }
+      st.ok = true;
+    } else st.ok = false;
+    saveW(d, w); render(true);
+  }
+  else if (ds.wset){ const d = curW(), w = sessionFor(d), a = ds.wset.split(":").map(Number), x = w && w.ex[a[0]]; if (!x) return;
+    if (a[1] > 0){ const l = x.sets[x.sets.length - 1] || {w: "", r: ""}; x.sets.push({w: l.w, r: l.r, ok: false}); }
+    else if (x.sets.length > 1 && !x.sets[x.sets.length - 1].ok) x.sets.pop();
+    w.forced = true; saveW(d, w); render(true); }
+  else if (ds.wrm != null){
+    if (!t.classList.contains("arm")){ t.classList.add("arm"); setTimeout(() => t.classList.remove("arm"), 2500); return; }
+    const d = curW(), w = sessionFor(d), x = w && w.ex[+ds.wrm]; if (!x) return;
+    w.ex.splice(+ds.wrm, 1); w.forced = true; saveW(d, w);
+    const rt = JSON.parse(JSON.stringify(routine())); if (rt[w.d] && rt[w.d].p === w.p){ rt[w.d].ex = rt[w.d].ex.filter(id => id !== x.id); LS.set("routine", rt); }
+    render(true); }
+  else if (ds.wadd != null) openSheet({kind: "wadd"});
+  else if (ds.wpick){ const d = curW(), w = sessionFor(d); if (!w) return;
+    if (!w.ex.some(x => x.id === ds.wpick)){ w.ex.push({id: ds.wpick, sets: blankSets(w.p, ds.wpick)}); w.forced = true; saveW(d, w);
+      const rt = JSON.parse(JSON.stringify(routine())); if (rt[w.d] && rt[w.d].p === w.p && rt[w.d].ex.indexOf(ds.wpick) < 0){ rt[w.d].ex.push(ds.wpick); LS.set("routine", rt); } }
+    closeSheet(); render(true); }
+  else if (ds.wuse != null){ const d = curW(), w = freshSession(+ds.wuse); w.forced = true; saveW(d, w); render(true); }
+  else if (ds.wroutine != null) openSheet({kind: "routine"});
+  else if (ds.rreset != null){ try{ localStorage.removeItem(KEY + "routine"); }catch(e){} render(true); }
+  else if (ds.savetg != null){ const k = +sw.querySelector('[data-tg="k"]').value, p = +sw.querySelector('[data-tg="p"]').value;
+    if (k >= 800 && p > 0) LS.set("targets", {k: Math.round(k), p: Math.round(p)}); closeSheet(); render(true); }
+  else if (ds.close != null) closeSheet();
+});
+window.addEventListener("hashchange", () => render(false));
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.matches("[data-search]")){
+    const q = t.value.trim().toLowerCase();
+    sw.querySelectorAll(".frow[data-s]").forEach(r => { r.style.display = !q || r.dataset.s.indexOf(q) >= 0 ? "" : "none"; });
+    sw.querySelectorAll(".fsec").forEach(h => { h.style.display = q ? "none" : ""; });
+  } else if (t.matches("[data-qin]") && sheet){
+    sheet.q = parseFloat(t.value) || 0;
+    const f = foodById(sheet.food); if (f) sw.querySelector("#pvw").innerHTML = previewHTML(f, sheet.q);
+    sw.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", +c.dataset.qc === sheet.q));
+  } else if (t.matches("[data-ws]")){
+    const d = curW(), w = sessionFor(d), a = t.dataset.ws.split(":"), x = w && w.ex[+a[0]];
+    if (x && x.sets[+a[1]]){ x.sets[+a[1]][a[2]] = t.value; saveW(d, w); }
+  } else if (t.classList.contains("cin")) t.classList.remove("err");
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.matches("[data-bw]")){
+    const bw = LS.get("bw", {}), v = parseFloat(t.value);
+    if (v > 20 && v < 400) bw[t.dataset.bw] = r1(v); else delete bw[t.dataset.bw];
+    LS.set("bw", bw); autoBackup(t.dataset.bw); render(true);
+  } else if (t.matches("[data-rt]")){
+    const a = t.dataset.rt.split(":"), i = +a[0], rt = JSON.parse(JSON.stringify(routine()));
+    const was = {p: rt[i].p, s: rt[i].s}; rt[i][a[1]] = t.value || null;
+    if (a[1] === "p" && rt[i].p && rt[i].p === was.s) rt[i].s = was.p;   // picking the 2nd muscle as main swaps them
+    if (!rt[i].p) rt[i].s = null; if (rt[i].s === rt[i].p) rt[i].s = null;
+    rt[i].ex = defaultEx(rt[i].p, rt[i].s); LS.set("routine", rt); render(true);
+  }
+});
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkRemote(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+
+// Android back button (called by the native wrapper): true = handled inside the app
+window.appBack = function(){
+  if (sw.classList.contains("open")){ closeSheet(); return true; }
+  if (!lang) return false;
+  const h = (location.hash || "#/").slice(1), m = h.match(/^\/day\/([0-6])\/cook\/\d+$/);
+  if (m){ location.replace("#/day/" + m[1]); return true; }
+  if (/^\/day\/[0-6]$/.test(h) || h === "/shop" || h === "/guide" || h === "/track" || h === "/gym"){ location.replace("#/"); return true; }
+  return false;
+};
+render(false);
+if (qs.get("sheet")) openSheet({kind: "settings"});
+if (qs.get("add") && lang) openSheet({kind: "add", meal: +qs.get("add"), step: qs.get("food") ? "amt" : "pick", food: qs.get("food"), q: qs.get("food") ? defQty(qs.get("food")) : 0});
+setTimeout(checkRemote, 1500);
+setTimeout(autoBackup, 2500);
+})();
+</script>
+</body>
+</html>

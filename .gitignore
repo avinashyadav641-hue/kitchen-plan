@@ -1,0 +1,11 @@
+# signing key: never commit it
+signing/
+*.jks
+*.keystore
+password.txt
+# build output
+android/build/
+android/assets/
+*.idsig
+__pycache__/
+.DS_Store
