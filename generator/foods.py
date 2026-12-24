@@ -13,6 +13,9 @@ NUT = {
  "rice": (360, 6.8, 79, 0.6), "dalia": (342, 12.3, 76, 1.3), "pasta": (371, 13, 75, 1.5), "moong": (348, 24.5, 59, 1.2),
  "kala_chana": (360, 17, 63, 5.3), "kabuli": (364, 19.3, 61, 6), "rajma": (333, 23.6, 60, 0.8), "paneer": (265, 18.3, 1.2, 20.8),
  "smp": (362, 36, 52, 0.8), "mayo": (680, 1, 0.6, 75), "water": (0, 0, 0, 0),
+ "masoor": (352, 24.6, 60, 1.1), "pumpkin": (26, 1, 6.5, 0.1), "baingan": (25, 1, 6, 0.2), "spinach": (23, 2.9, 3.6, 0.4),
+ "beetroot": (43, 1.6, 10, 0.2), "atta": (340, 12, 72, 2), "hp_paneer": (233, 25, 4, 13), "egg": (143, 12.6, 0.7, 9.5),
+ "cornflour": (381, 0.3, 91, 0.1), "besan": (387, 22, 58, 6.7),
 }
 
 def per100(parts, cooked):
@@ -58,10 +61,24 @@ ING = {  # name per language
  "dalia": ("Dalia", "दलिया", "Dalia (broken wheat)"), "peas": ("Matar", "मटर", "Peas"), "mushroom": ("Mushroom", "मशरूम", "Mushroom"),
  "pasta": ("Pasta (sookha)", "पास्ता (सूखा)", "Pasta (dry)"), "butter": ("Butter", "मक्खन", "Butter"), "paneer": ("Paneer", "पनीर", "Paneer"),
  "chilli": ("Hari mirch", "हरी मिर्च", "Green chilli"), "corn": ("Sweet corn", "स्वीट कॉर्न", "Sweet corn"), "cabbage": ("Patta gobhi", "पत्ता गोभी", "Cabbage"),
+ "kabuli": ("Kabuli chana", "काबुली चना", "Kabuli chana (chickpeas)"), "kala_chana": ("Kala chana", "काला चना", "Kala chana (black chickpeas)"),
+ "rajma": ("Rajma", "राजमा", "Rajma (kidney beans)"), "masoor": ("Dhuli masoor dal", "धुली मसूर दाल", "Red lentils (masoor)"),
+ "pumpkin": ("Kaddu (peela)", "कद्दू (पीला)", "Pumpkin"), "baingan": ("Baingan (bada, bharte wala)", "बैंगन (बड़ा, भरते वाला)", "Brinjal (large, bharta type)"),
+ "spinach": ("Palak", "पालक", "Spinach"), "beetroot": ("Chukandar", "चुकंदर", "Beetroot"), "atta": ("Atta", "आटा", "Whole-wheat flour (atta)"),
+ "roti": ("Bachi hui roti", "बची हुई रोटी", "Leftover roti"), "chicken": ("Chicken breast", "चिकन ब्रेस्ट", "Chicken breast"),
+ "keema": ("Chicken keema (breast ka)", "चिकन कीमा (ब्रेस्ट का)", "Chicken mince (breast)"), "hp_paneer": ("High-protein paneer", "हाई-प्रोटीन पनीर", "High-protein paneer"),
+ "egg": ("Anda", "अंडा", "Egg"), "vinegar": ("Sirka", "सिरका", "Vinegar"), "cornflour": ("Cornflour", "कॉर्नफ्लोर", "Cornflour"),
+ "mint": ("Pudina", "पुदीना", "Mint"), "chilli_flakes": ("Chilli flakes", "चिली फ्लेक्स", "Chilli flakes"),
+ "dill": ("Suva / soya (dill) — chahein to", "सोआ (डिल) — चाहें तो", "Dill (suva) — optional"), "amchur": ("Amchur", "अमचूर", "Amchur (dry mango powder)"),
+ "besan": ("Besan", "बेसन", "Besan (gram flour)"), "ggpaste": ("Adrak-lehsun paste", "अदरक-लहसुन पेस्ट", "Ginger-garlic paste"),
+ "garam": ("Garam masala", "गरम मसाला", "Garam masala"), "jeera_powder": ("Jeera powder", "जीरा पाउडर", "Cumin powder"),
+ "smp": ("Milk powder", "मिल्क पाउडर", "Milk powder"), "tomato_puree": ("Tamatar puree", "टमाटर प्यूरी", "Tomato puree"),
+ "olive": ("Olive oil", "ऑलिव ऑयल", "Olive oil"), "lemon_juice": ("Nimbu ka ras", "नींबू का रस", "Lemon juice"),
+ "corn_cob": ("Bhutta", "भुट्टा", "Corn on the cob"), "ice_water": ("Barf wala paani", "बर्फ़ वाला पानी", "Ice-cold water"),
 }
 L3 = ("hl", "hi", "en")
 UNIT = {"g": ("g", "ग्राम", "g"), "ml": ("ml", "मि.ली.", "ml"), "l": ("litre", "लीटर", "litre"), "kali": ("kali", "कली", "cloves"),
-        "small": ("chhota", "छोटा", "small"), "pinch": ("chutki", "चुटकी", "pinch")}
+        "small": ("chhota", "छोटा", "small"), "pinch": ("chutki", "चुटकी", "pinch"), "cup": ("cup", "कप", "cup")}
 
 def qty(q, u, lang):
     i = L3.index(lang)
@@ -72,20 +89,24 @@ def qty(q, u, lang):
             return f"{q} {u}"
         many = q not in ("1", "½", "¼", "1½")
         return f"{q} " + {"tsp": ("छोटे चम्मच" if many else "छोटा चम्मच"), "tbsp": ("बड़े चम्मच" if many else "बड़ा चम्मच")}[u]
+    if u == "kali" and lang == "en" and q == "1":
+        return "1 clove"
     if u in UNIT:
         return f"{q} {UNIT[u][i]}"
     return q or ""
 
 # kind -> label per language
-KIND = {"grain": ("anaaj", "अनाज", "Grain"), "dal": ("dal", "दाल", "Dal"), "salad": ("salad", "सलाद", "Salad"),
+KIND = {"chicken": ("chicken", "चिकन", "Chicken"), "protein": ("protein side", "प्रोटीन साइड", "Protein side"),
+        "dip": ("dip / sauce", "डिप / सॉस", "Dip / sauce"), "soup": ("soup", "सूप", "Soup"), "bread": ("roti / pita", "रोटी / पीटा", "Bread"),
+        "grain": ("anaaj", "अनाज", "Grain"), "dal": ("dal", "दाल", "Dal"), "salad": ("salad", "सलाद", "Salad"),
         "veg": ("sabzi", "सब्ज़ी", "Veg"), "curd": ("dahi", "दही", "Curd")}
 
 def S(kind, cooked, ings, hl, hi, en, air=None):
     """ings: (ingredient, qty, unit, grams-in-batch for nutrition)"""
     return dict(kind=kind, cooked=cooked, ings=ings, steps=dict(hl=hl, hi=hi, en=en), air=air)
 
-AIR_AL = ("Air fryer 200°C · 18–22 min", "एयर फ्रायर 200°C · 18–22 मिनट", "Air fryer 200°C · 18–22 min")
-AIR_SK = ("Air fryer 190–200°C · 15–20 min", "एयर फ्रायर 190–200°C · 15–20 मिनट", "Air fryer 190–200°C · 15–20 min")
+AIR_AL = ("5 min ubaal → air fryer 200°C · 15–18 min", "5 मिनट उबालें → एयर फ्रायर 200°C · 15–18 मिनट", "Boil 5 min → air fryer 200°C · 15–18 min")
+AIR_SK = ("Air fryer 190–200°C · 15–18 min", "एयर फ्रायर 190–200°C · 15–18 मिनट", "Air fryer 190–200°C · 15–18 min")
 AIR_GC = ("Air fryer 190°C · 10–12 min", "एयर फ्रायर 190°C · 10–12 मिनट", "Air fryer 190°C · 10–12 min")
 
 SIMPLE = {
@@ -107,14 +128,25 @@ SIMPLE = {
    ["Sab bade tukdon mein kaato.", "Nimbu, oregano, kali mirch, namak — khaane ke time (pehle daaloge to paani chhodega)."],
    ["सब बड़े टुकड़ों में काटें।", "नींबू, ओरिगैनो, काली मिर्च, नमक — खाने के समय डालें (पहले डालने से पानी छोड़ता है)।"],
    ["Cut everything into big chunks.", "Lemon, oregano, pepper, salt — only at eating time (earlier makes it watery)."]),
- "aloo_wedges": S("veg", 370, [("potato", "500", "g", 500), ("oil", "1", "tbsp", 13.5), ("kashmiri", "½", "tsp", 1), ("herbs", "½", "tsp", 0.5), ("salt", "", "", 0)],
-   ["Chhilke ke saath lambi wedges kaato. 15 min paani mein bhigo kar kapde se sukha lo.", "Oil + masala mein lapeto. **Air fryer 200°C, 18–22 min**, beech mein shake karo."],
-   ["छिलके के साथ लंबी वेजेज़ काटें। 15 मिनट पानी में भिगोकर कपड़े से सुखा लें।", "तेल + मसाले में लपेटें। **एयर फ्रायर 200°C, 18–22 मिनट**, बीच में हिलाएँ।"],
-   ["Cut long wedges, skin on. Soak 15 min in water, pat dry with a cloth.", "Toss in oil + spices. **Air fryer 200°C, 18–22 min**, shake halfway."], AIR_AL),
- "shakarkandi_wedges": S("veg", 370, [("sweet_potato", "500", "g", 500), ("oil", "1", "tbsp", 13.5), ("chaat", "½", "tsp", 1), ("pepper", "¼", "tsp", 0.5), ("salt", "", "", 0)],
-   ["Chhilke ke saath wedges kaato, kapde se sukha lo.", "Oil + masala mein lapeto. **Air fryer 190–200°C, 15–20 min**, beech mein shake karo."],
-   ["छिलके के साथ वेजेज़ काटें, कपड़े से सुखा लें।", "तेल + मसाले में लपेटें। **एयर फ्रायर 190–200°C, 15–20 मिनट**, बीच में हिलाएँ।"],
-   ["Cut wedges, skin on, and pat dry.", "Toss in oil + spices. **Air fryer 190–200°C, 15–20 min**, shake halfway."], AIR_SK),
+ "aloo_wedges": S("veg", 375, [("potato", "500", "g", 500), ("cornflour", "1", "tsp", 3), ("oil", "1", "tbsp", 13.5), ("kashmiri", "½", "tsp", 1),
+                              ("herbs", "½", "tsp", 0.5), ("chaat", "½", "tsp", 1), ("salt", "", "", 0)],
+   ["Chhilke ke saath wedges kaato, 20 min thande paani mein.",
+    "**Namak wale ubalte paani mein 5 min** (aadhe pake). Paani nikaal kar 5 min bhaap nikalne do, ek baar hila do — kinare khurdure = zyada crispy.",
+    "1 tsp cornflour + oil + masala mein lapeto. **Air fryer 200°C, 15–18 min**, ek layer, beech mein shake. Nikalte hi chaat masala."],
+   ["छिलके के साथ वेजेज़ काटें, 20 मिनट ठंडे पानी में।",
+    "**नमक वाले उबलते पानी में 5 मिनट** (आधे पके)। पानी निकालकर 5 मिनट भाप निकलने दें, एक बार हिला दें — किनारे खुरदुरे = ज़्यादा क्रिस्पी।",
+    "1 छोटा चम्मच कॉर्नफ्लोर + तेल + मसाले में लपेटें। **एयर फ्रायर 200°C, 15–18 मिनट**, एक परत में, बीच में हिलाएँ। निकालते ही चाट मसाला।"],
+   ["Cut wedges, skin on; soak 20 min in cold water.",
+    "**Boil 5 min in salted water** (half-cooked). Drain, let them steam-dry 5 min, shake once — rough edges = crispier.",
+    "Toss with 1 tsp cornflour + oil + spices. **Air fryer 200°C, 15–18 min**, single layer, shake halfway. Chaat masala straight away."], AIR_AL),
+ "shakarkandi_wedges": S("veg", 375, [("sweet_potato", "500", "g", 500), ("cornflour", "1", "tsp", 3), ("oil", "1", "tbsp", 13.5), ("chaat", "½", "tsp", 1),
+                                     ("pepper", "¼", "tsp", 0.5), ("salt", "", "", 0)],
+   ["Chhilke ke saath wedges kaato, kapde se sukha lo (ubaalna nahi).",
+    "1 tsp cornflour + oil + masala mein lapeto. **Air fryer 190–200°C, 15–18 min**, ek layer, beech mein shake."],
+   ["छिलके के साथ वेजेज़ काटें, कपड़े से सुखा लें (उबालना नहीं)।",
+    "1 छोटा चम्मच कॉर्नफ्लोर + तेल + मसाले में लपेटें। **एयर फ्रायर 190–200°C, 15–18 मिनट**, एक परत में, बीच में हिलाएँ।"],
+   ["Cut wedges, skin on, and pat dry (no boiling).",
+    "Toss with 1 tsp cornflour + oil + spices. **Air fryer 190–200°C, 15–18 min**, single layer, shake halfway."], AIR_SK),
  "garlic_broccoli": S("veg", 290, [("broccoli", "300", "g", 300), ("oil", "1", "tsp", 4.5), ("garlic", "3", "kali", 12), ("pepper", "¼", "tsp", 0.5), ("salt", "", "", 0)],
    ["Chhote tukde, 2 min ubaal kar paani nikaal do.", "1 tsp oil mein lehsun 30 sec, broccoli 2–3 min. Namak, kali mirch — thoda crunchy rakho."],
    ["छोटे टुकड़े, 2 मिनट उबालकर पानी निकाल दें।", "1 छोटा चम्मच तेल में लहसुन 30 सेकंड, ब्रोकली 2–3 मिनट। नमक, काली मिर्च — थोड़ी कुरकुरी रखें।"],
@@ -190,7 +222,9 @@ SIMPLE = {
    ["Sear the paneer cubes in ½ tsp oil, 2 min.", "Toss with cucumber and tomato cubes. Lemon, pepper, chaat masala, salt."]),
 }
 # ingredient keys used only for display map to a nutrition key
-NUT_KEY = {"jeera": "spice", "haldi": "spice", "hing": "spice", "oregano": "spice", "pepper": "spice", "kashmiri": "spice", "herbs": "spice",
+NUT_KEY = {"keema": "chicken", "olive": "oil", "lemon_juice": "lemon", "corn_cob": "corn", "vinegar": "water", "ice_water": "water",
+           "jeera_powder": "spice", "chilli_flakes": "spice", "dill": "coriander", "amchur": "spice", "garam": "spice", "roti": "atta",
+           "jeera": "spice", "haldi": "spice", "hing": "spice", "oregano": "spice", "pepper": "spice", "kashmiri": "spice", "herbs": "spice",
            "chaat": "spice", "roast_jeera": "spice", "salt": "water"}
 
 def simple_nutrition(key):

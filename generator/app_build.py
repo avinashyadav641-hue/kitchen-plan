@@ -92,7 +92,7 @@ def english():
            steps=["Cook the curry masala (**only 1 tbsp oil**) + ½ cup water.",
                   "Add the air-fried chicken, 3–4 min. Garam masala, coriander."]),
         "Jeera rice", "Thick moong dal", "Cucumber-tomato salad", "Sweet potato wedges", VEG, "Paneer salad"],
-      tonight="Check the shopping list. Soak the moong dal for 30 min tomorrow morning."),
+      tonight="Next week is **Week B (international)**. Check its shopping list. For tomorrow: soak **150 g kabuli chana** + hang **800 g curd** (tzatziki, hummus, souvlaki)."),
     ]
     SHOP = [
      ("Protein + dairy", ings("Chicken breast | 5.25 kg", "Eggs | 30 (1 tray)", "Curd | 2–2.5 kg", "Paneer | 350 g", "Skimmed milk powder | 60 g")),
@@ -124,12 +124,12 @@ EXTRA = {
           ("एयर फ्रायर:", "बास्केट 2/3 से ज़्यादा न भरें। बीच में पलटें / हिलाएँ।"),
           ("फ्रिज:", "डिनर का खाना और बचे चावल तुरंत फ्रिज में।")],
    measure="बड़ा चम्मच = 15 मि.ली. · छोटा चम्मच = 5 मि.ली. · कटोरी = 150 मि.ली.",
-   air=[("चिकन (हर दिन)", "190°C", "10–12 मिनट"), ("आलू वेजेज़", "200°C", "18–22 मिनट"),
-        ("शकरकंदी वेजेज़", "190–200°C", "15–20 मिनट"), ("गाजर, शिमला मिर्च", "190°C", "10–12 मिनट")],
+   air=[("चिकन (हर दिन)", "190°C", "10–12 मिनट"), ("आलू वेजेज़ (5 मिनट उबालकर)", "200°C", "15–18 मिनट"),
+        ("शकरकंदी वेजेज़", "190–200°C", "15–18 मिनट"), ("गाजर, शिमला मिर्च", "190°C", "10–12 मिनट")],
    diet=("डाइट प्लेट — मेरे लिए", [("चिकन:", "मेरा पूरा हिस्सा।"), ("दाल / चना / राजमा:", "1 कटोरी।"),
          ("लंच:", "चावल / दलिया / पास्ता / वेजेज़ — कुल 1 कटोरी। दाल-चने वाले दिन **¾ कटोरी**।"),
          ("डिनर:", "पहले 1 बाउल सूप। चावल / वेजेज़ — सिर्फ़ **½ कटोरी**।"), ("सब्ज़ी और सलाद:", "2 कटोरी — ज़्यादा भी चलेगा।")]),
-   hints={"आलू वेजेज़": "एयर फ्रायर 200°C · 18–22 मिनट", "शकरकंदी वेजेज़": "एयर फ्रायर 190–200°C · 15–20 मिनट",
+   hints={"आलू वेजेज़": "5 मिनट उबालें → एयर फ्रायर 200°C · 15–18 मिनट", "शकरकंदी वेजेज़": "एयर फ्रायर 190–200°C · 15–18 मिनट",
           "रोस्टेड गाजर + शिमला मिर्च": "एयर फ्रायर 190°C · 10–12 मिनट"}),
  "hl": dict(label="Hinglish", sample="Aaj kya banana hai?",
    short=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], spices="Masale",
@@ -148,12 +148,12 @@ EXTRA = {
           ("Air fryer:", "basket 2/3 se zyada mat bharo. Beech mein palto / shake karo."),
           ("Fridge:", "dinner ka khana aur bacha rice turant fridge mein.")],
    measure="tbsp = bada chammach · tsp = chhota chammach · katori = 150 ml",
-   air=[("Chicken (har din)", "190°C", "10–12 min"), ("Aloo wedges", "200°C", "18–22 min"),
-        ("Shakarkandi wedges", "190–200°C", "15–20 min"), ("Gajar, shimla mirch", "190°C", "10–12 min")],
+   air=[("Chicken (har din)", "190°C", "10–12 min"), ("Aloo wedges (5 min ubaal ke baad)", "200°C", "15–18 min"),
+        ("Shakarkandi wedges", "190–200°C", "15–18 min"), ("Gajar, shimla mirch", "190°C", "10–12 min")],
    diet=("Diet plate — mere liye", [("Chicken:", "mera poora hissa."), ("Dal / chana / rajma:", "1 katori."),
          ("Lunch:", "chawal / dalia / pasta / wedges — kul 1 katori. Dal-chana wale din **¾ katori**."),
          ("Dinner:", "pehle 1 bowl soup. Chawal / wedges — sirf **½ katori**."), ("Sabzi aur salad:", "2 katori — zyada bhi chalega.")]),
-   hints={"Aloo wedges": "Air fryer 200°C · 18–22 min", "Shakarkandi wedges": "Air fryer 190–200°C · 15–20 min",
+   hints={"Aloo wedges": "5 min ubaal → air fryer 200°C · 15–18 min", "Shakarkandi wedges": "Air fryer 190–200°C · 15–18 min",
           "Roasted gajar + shimla mirch": "Air fryer 190°C · 10–12 min"}),
  "en": dict(label="English", sample="What to cook today?",
    short=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], spices="Spices",
@@ -172,12 +172,12 @@ EXTRA = {
           ("Air fryer:", "fill the basket at most 2/3. Flip / shake halfway."),
           ("Fridge:", "dinner portions and leftover rice go in the fridge right away.")],
    measure="tbsp = big spoon (15 ml) · tsp = small spoon (5 ml) · katori = 150 ml",
-   air=[("Chicken (every day)", "190°C", "10–12 min"), ("Potato wedges", "200°C", "18–22 min"),
-        ("Sweet potato wedges", "190–200°C", "15–20 min"), ("Carrot, capsicum", "190°C", "10–12 min")],
+   air=[("Chicken (every day)", "190°C", "10–12 min"), ("Potato wedges (after a 5-min boil)", "200°C", "15–18 min"),
+        ("Sweet potato wedges", "190–200°C", "15–18 min"), ("Carrot, capsicum", "190°C", "10–12 min")],
    diet=("My plate", [("Chicken:", "my full share."), ("Dal / chana / rajma:", "1 katori."),
          ("Lunch:", "rice / dalia / pasta / wedges — 1 katori in total. **¾ katori** on dal-chana days."),
          ("Dinner:", "1 bowl of soup first. Rice / wedges — only **½ katori**."), ("Veg and salad:", "2 katori — more is fine.")]),
-   hints={"Potato wedges": "Air fryer 200°C · 18–22 min", "Sweet potato wedges": "Air fryer 190–200°C · 15–20 min",
+   hints={"Potato wedges": "Boil 5 min → air fryer 200°C · 15–18 min", "Sweet potato wedges": "Air fryer 190–200°C · 15–18 min",
           "Roasted carrot + capsicum": "Air fryer 190°C · 10–12 min"}),
 }
 COLORS = ["#0F766E", "#C2410C", "#4F46E5", "#BE123C", "#A16207", "#15803D", "#7C3AED"]
@@ -229,8 +229,16 @@ TUI = {  # tracker + update strings
             saved="Saved", restored="Restored {n} days", badFile="That's not a Kitchen Plan backup"),
 }
 
+spec4 = importlib.util.spec_from_file_location("weekb", HERE / "weekb.py")
+WB = importlib.util.module_from_spec(spec4); spec4.loader.exec_module(WB)
 spec3 = importlib.util.spec_from_file_location("workout", HERE / "workout.py")
 W = importlib.util.module_from_spec(spec3); spec3.loader.exec_module(W)
+
+TUI3 = {  # Week A / Week B
+ "hi": dict(weekA="हफ़्ता A · देसी", weekB="हफ़्ता B · इंटरनेशनल", thisWeek="इस हफ़्ते", nextWeek="अगले हफ़्ते", swapWeek="इस हफ़्ते दूसरा मेन्यू चलाएँ"),
+ "hl": dict(weekA="Week A · Desi", weekB="Week B · International", thisWeek="Is hafte", nextWeek="Agle hafte", swapWeek="Is hafte doosra menu chalao"),
+ "en": dict(weekA="Week A · Indian", weekB="Week B · International", thisWeek="This week", nextWeek="Next week", swapWeek="Use the other menu this week"),
+}
 
 TUI2 = {  # planned meals, body weight, workout
  "hi": dict(tickAll="सब ✓", planNote="प्लान: {k} kcal · प्रोटीन {p} ग्राम", expGym="वर्कआउट — CSV", planned="प्लान", weight="वज़न", weightNote="सुबह, खाली पेट",
@@ -291,9 +299,32 @@ def pack(code, DAYS, SOUPS, SHOP, when):
         if spice:
             shop.append(dict(title=X["spices"], items=spice))
     soups = [dict(r(sp), when=when(sp["when"])) for sp in SOUPS]
-    return dict(code=code, label=X["label"], sample=X["sample"], ui=dict(X["ui"], **TUI[code], **TUI2[code]), days=days, soups=soups, shop=shop,
+    return dict(code=code, label=X["label"], sample=X["sample"], ui=dict(X["ui"], **TUI[code], **TUI2[code], **TUI3[code]), days=days, soups=soups, shop=shop,
                 foods=foods, staples=staples, rules=X["rules"], measure=X["measure"], air=X["air"],
                 diet=dict(title=X["diet"][0], items=X["diet"][1]))
+
+def pack_b(code, A):
+    """Week B for one language. A = that language's packed Week A (for reused dishes and day names)."""
+    li = WB.L3.index(code); byid = {it["id"]: it for d in A["days"] for it in d["items"]}
+    days, extra = [], []
+    for i, ids in enumerate(WB.DAYS_B):
+        items = []
+        for fid in ids:
+            if fid in WB.DISHES:
+                r = WB.recipe(fid, code); air = r["air"] if WB.DISHES[fid]["kind"] != "chicken" else ""
+                it = dict(name=r["name"], recipe=r, hint=air, id=fid, n=WB.nutrition(fid))
+                if fid not in {f["id"] for f in A["foods"]} and fid not in [e["id"] for e in extra]:
+                    extra.append(dict(id=fid, name=r["name"], n=it["n"]))
+            else:
+                it = dict(byid[fid])
+            items.append(it)
+        a = A["days"][i]
+        days.append(dict(day=a["day"], alt=a["alt"], short=a["short"], color=a["color"], theme=WB.THEMES[i][li],
+                         items=items, tonight=WB.TONIGHT_B[i][li]))
+    shop = [dict(title=t, items=[list(r) for r in rows]) for t, rows in WB.shopping(code)]
+    when = {"b_lentil_soup": 0, "b_pumpkin_soup": 2, "b_minestrone": 3}
+    soups = [dict(WB.recipe(k, code), when=A["days"][d]["day"] + " · " + WB.THEMES[d][li]) for k, d in when.items()]
+    return days, shop, soups, extra
 
 L_hl, D_hl, S_hl, SH_hl = b3.hinglish()
 L_hi, D_hi, S_hi, SH_hi = b3.hindi()
@@ -303,20 +334,26 @@ LANGDATA = {
  "hl": pack("hl", D_hl, S_hl, SH_hl, L_hl["when"]),
  "en": pack("en", D_en, S_en, SH_en, lambda d: f"{d} dinner"),
 }
+for code, L in LANGDATA.items():
+    L["daysB"], L["shopB"], L["soupsB"], extra = pack_b(code, L)
+    L["foods"] = L["foods"] + extra
 # the three languages must line up item-for-item (ticks are stored by position)
 shape = lambda L: ([[i["id"] for i in d["items"]] for d in L["days"]], [[len(i["recipe"]["ings"]) for i in d["items"]] for d in L["days"]],
-                   [len(c["items"]) for c in L["shop"]], [f["id"] for f in L["foods"]])
+                   [len(c["items"]) for c in L["shop"]], [f["id"] for f in L["foods"]],
+                   [[i["id"] for i in d["items"]] for d in L["daysB"]], [len(c["items"]) for c in L["shopB"]])
 assert shape(LANGDATA["hi"]) == shape(LANGDATA["hl"]) == shape(LANGDATA["en"]), "languages out of sync"
 # my planned portions per weekday, meals in tracker order: breakfast, lunch, post-workout, snack, dinner
 PLAN = [[F.plan_for(i)[m] for m in ("b", "l", "w", "s", "d")] for i in range(7)]
 GYM = W.gym_data()
-DATA = dict(version=VERSION, appCode=APP_CODE, remote=REMOTE, langs=LANGDATA, plan=PLAN, gym=GYM)
+PLANB = [[WB.plan_for(i)[m] for m in ("b", "l", "w", "s", "d")] for i in range(7)]
+WEEKS = dict(anchor="2026-12-21", anchorWeek="B")   # the week starting Mon 21 Dec 2026 is Week B; then they alternate
+DATA = dict(version=VERSION, appCode=APP_CODE, remote=REMOTE, langs=LANGDATA, plan=PLAN, planB=PLANB, weeks=WEEKS, gym=GYM)
 
 tpl = (HERE / "app_template.html").read_text(encoding="utf-8")
 html = tpl.replace("__DATA__", json.dumps(DATA, ensure_ascii=False, separators=(",", ":")))
 (OUT / "index.html").write_text(html, encoding="utf-8")
 # the online copy: same content, served from the bucket
-(OUT / "menu.json").write_text(json.dumps(dict(version=VERSION, langs=LANGDATA, plan=PLAN, gym=GYM,
+(OUT / "menu.json").write_text(json.dumps(dict(version=VERSION, langs=LANGDATA, plan=PLAN, planB=PLANB, weeks=WEEKS, gym=GYM,
                                                apk=dict(code=APP_CODE, url=REMOTE.rsplit("/", 1)[0] + "/KitchenPlan.apk")),
                                           ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print("wrote", OUT / "index.html", len(html) // 1024, "KB  + menu.json  version", VERSION, "app", APP_CODE)

@@ -100,7 +100,7 @@ def hinglish():
            steps=["Curry masala bhuno (**sirf 1 tbsp oil**) + ½ cup paani.",
                   "Air-fried chicken daal kar 3–4 minute. Garam masala, dhaniya."], air=AIRG),
         "Jeera rice", "Gaadha moong dal", "Kheera-tamatar salad", "Shakarkandi wedges", VEG, "Paneer salad"],
-      tonight="Shopping list check karo. Kal moong dal subah 30 minute bhigo dena."),
+      tonight="Agle hafte **Week B (international)**. Uski shopping list check karo. Kal ke liye: **150 g kabuli chana** bhigo do + **800 g dahi** latka do (tzatziki, hummus, souvlaki)."),
     ]
 
     SHOP = [
@@ -128,8 +128,8 @@ def hinglish():
 <div class="sec"><span class="num">B</span>AIR FRYER — temperature aur time</div>
 <ul class="plain air">
   <li><b>Chicken (har din)</b> — 190°C, 10–12 min</li>
-  <li><b>Aloo wedges</b> — 200°C, 18–22 min</li>
-  <li><b>Shakarkandi wedges</b> — 190–200°C, 15–20 min</li>
+  <li><b>Aloo wedges</b> — 5 min ubaal → cornflour + oil → 200°C, 15–18 min</li>
+  <li><b>Shakarkandi wedges</b> — cornflour + oil → 190–200°C, 15–18 min</li>
   <li><b>Gajar, shimla mirch</b> — 190°C, 10–12 min</li>
 </ul>
 <div class="diet"><div class="tlabel">DIET PLATE — MERE LIYE</div>
@@ -237,7 +237,7 @@ def hindi():
            steps=["करी का मसाला भूनें (**सिर्फ़ 1 बड़ा चम्मच तेल**) + ½ कप पानी।",
                   "एयर फ्राई किया चिकन डालकर 3–4 मिनट। गरम मसाला, हरा धनिया।"], air=AIRG),
         "जीरा राइस", "गाढ़ी मूंग दाल", "खीरा-टमाटर सलाद", "शकरकंदी वेजेज़", VEG, "पनीर सलाद"],
-      tonight="शॉपिंग लिस्ट चेक करें। कल मूंग दाल सुबह 30 मिनट भिगो दें।"),
+      tonight="अगले हफ़्ते **हफ़्ता B (इंटरनेशनल)**। उसकी शॉपिंग लिस्ट चेक करें। कल के लिए: **150 ग्राम काबुली चना** भिगो दें + **800 ग्राम दही** लटका दें (त्ज़ात्ज़ीकी, हमस, सुवलाकी)।"),
     ]
 
     SHOP = [
@@ -265,8 +265,8 @@ def hindi():
 <div class="sec"><span class="num">B</span>एयर फ्रायर — तापमान और समय</div>
 <ul class="plain air">
   <li><b>चिकन (हर दिन)</b> — 190°C, 10–12 मिनट</li>
-  <li><b>आलू वेजेज़</b> — 200°C, 18–22 मिनट</li>
-  <li><b>शकरकंदी वेजेज़</b> — 190–200°C, 15–20 मिनट</li>
+  <li><b>आलू वेजेज़</b> — 5 मिनट उबालें → कॉर्नफ्लोर + तेल → 200°C, 15–18 मिनट</li>
+  <li><b>शकरकंदी वेजेज़</b> — कॉर्नफ्लोर + तेल → 190–200°C, 15–18 मिनट</li>
   <li><b>गाजर, शिमला मिर्च</b> — 190°C, 10–12 मिनट</li>
 </ul>
 <div class="diet"><div class="tlabel">डाइट प्लेट — मेरे लिए</div>
@@ -329,15 +329,23 @@ def render(L, DAYS, SOUPS, SHOP):
                 f'<span class="pill">{t(L["pill"])}</span></div>')
 
     def day_pages(d, n):
+        """split: int (old: one break) or list of break positions -> one page per chunk of recipes"""
         recs = [(i, x) for i, x in enumerate(d["make"], 1) if isinstance(x, dict)]
         split = d.get("split", len(recs))
+        breaks = [split] if isinstance(split, int) else list(split)
+        cuts = [0] + sorted(b for b in breaks if 0 < b < len(recs)) + [len(recs)]
+        chunks = [recs[a:b] for a, b in zip(cuts, cuts[1:])]
         tonight = f'<div class="tonight"><b>{t(L["tonight"])}</b> {t(d["tonight"])}</div>'
-        body1 = header(d) + make_box(d["make"]) + "".join(recipe(i, r) for i, r in recs[:split])
-        if split >= len(recs):
-            return [f'<section class="page dpage">{body1}{tonight}{foot(L["daylabel"](d), n)}</section>']
-        body2 = header(d, L["cont"]) + '<div class="roomy">' + "".join(recipe(i, r) for i, r in recs[split:]) + "</div>"
-        return [f'<section class="page dpage">{body1}{foot(L["daylabel"](d), n)}</section>',
-                f'<section class="page dpage">{body2}{tonight}{foot(L["daylabel"](d), n + 1)}</section>']
+        out = []
+        for k, ch in enumerate(chunks):
+            if k == 0:
+                body = header(d) + make_box(d["make"]) + "".join(recipe(i, r) for i, r in ch)
+            else:
+                body = (header(d, L["cont"].replace("2", str(k + 1))) + ('<div class="roomy">' if d.get("roomy", True) else "<div>")
+                        + "".join(recipe(i, r) for i, r in ch) + "</div>")
+            last = k == len(chunks) - 1
+            out.append(f'<section class="page dpage" data-day="{t(d["day"])}" data-chunk="{k}">{body}{tonight if last else ""}{foot(L["daylabel"](d), n + k)}</section>')
+        return out
 
     pages = [f'<section class="page front">{L["front1"]}{foot(L["f1"], 1)}</section>']
     blocks = "".join(

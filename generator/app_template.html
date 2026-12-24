@@ -365,6 +365,14 @@ html[lang=hi] .fsec{letter-spacing:0;text-transform:none;font-size:.85rem}
 .tab .ic{width:3.2rem}
 .tab{font-size:.72rem}
 .hist small{color:var(--mut);font-size:.78rem}
+/* week A / B */
+.wkseg{display:flex;background:#E3E8EB;border-radius:1.1rem;padding:.3rem;gap:.3rem;margin:1.3rem 0 .35rem}
+.wkseg button{flex:1;border-radius:.85rem;padding:.55rem .4rem;font-weight:800;font-size:.86rem;color:var(--mut);text-align:center;line-height:1.25}
+.wkseg button.on{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+.wkseg small{display:block;font-size:.68rem;font-weight:800;color:var(--pri);margin-bottom:.1rem}
+.wkflip{display:block;margin:0 auto .5rem;font-size:.78rem;font-weight:700;color:var(--mut);text-decoration:underline;padding:.3rem .6rem}
+.theme{display:inline-block;font-size:.7rem;font-weight:800;color:var(--day);background:var(--dayt);border-radius:99px;padding:.1rem .5rem;margin-left:.3rem;vertical-align:middle}
+.hero .theme{color:#fff;background:rgba(255,255,255,.22)}
 /* wide screens (preview on a laptop): keep the phone layout centred */
 @media (min-width:600px){
   html{background:#DDE3E1} body{max-width:480px;margin:0 auto;min-height:100vh;box-shadow:0 0 40px rgba(20,33,43,.12)}
@@ -379,7 +387,7 @@ html[lang=hi] .fsec{letter-spacing:0;text-transform:none;font-size:.85rem}
 (function(){
 "use strict";
 const BUNDLE = __DATA__;
-let DATA = BUNDLE.langs, VERSION = BUNDLE.version, PLAN = BUNDLE.plan, GYM = BUNDLE.gym;
+let DATA = BUNDLE.langs, VERSION = BUNDLE.version, PLAN = BUNDLE.plan, PLANB = BUNDLE.planB || null, WEEKS = BUNDLE.weeks || null, GYM = BUNDLE.gym;
 const LANGS = ["hi", "hl", "en"];
 const SIZES = [17, 19, 21.5];
 const KEY = "kp1:";
@@ -387,7 +395,7 @@ const LS = {
   get(k, d){ try{ const v = localStorage.getItem(KEY + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(KEY + k, JSON.stringify(v)); }catch(e){} }
 };
-(function(){ const m = LS.get("menu", null); if (m && m.version > VERSION && m.langs && LANGS.every(c => m.langs[c])){ DATA = m.langs; VERSION = m.version; if (m.plan) PLAN = m.plan; if (m.gym) GYM = m.gym; } })();
+(function(){ const m = LS.get("menu", null); if (m && m.version > VERSION && m.langs && LANGS.every(c => m.langs[c])){ DATA = m.langs; VERSION = m.version; if (m.plan) PLAN = m.plan; if (m.planB) PLANB = m.planB; if (m.weeks) WEEKS = m.weeks; if (m.gym) GYM = m.gym; } })();
 const qs = new URLSearchParams(location.search);
 let lang = qs.get("lang") || LS.get("lang", null);
 if (lang && !DATA[lang]) lang = null;
@@ -398,8 +406,30 @@ const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 const D = () => DATA[lang], U = () => DATA[lang].ui;
 const todayIdx = () => (new Date().getDay() + 6) % 7;
 const dkey = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
-const dayState = d => { const s = LS.get("day" + d, null); return s && s.date === dkey() ? s : {date: dkey(), done: [], ing: {}}; };
-const saveDay = (d, s) => LS.set("day" + d, s);
+const dayKey = dk => "day" + (dk[0] === "B" ? "B" : "") + dk.slice(1);   // dk = "A3" / "B3"
+const dayState = dk => { const s = LS.get(dayKey(dk), null); return s && s.date === dkey() ? s : {date: dkey(), done: [], ing: {}}; };
+const saveDay = (dk, s) => LS.set(dayKey(dk), s);
+// ---- Week A (Indian) / Week B (international) alternate every week, counted from WEEKS.anchor
+function weekOf(ds){
+  if (!WEEKS || !D().daysB) return "A";
+  const a = ds.split("-").map(Number), d = new Date(a[0], a[1] - 1, a[2]); d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  const b0 = WEEKS.anchor.split("-").map(Number), n = Math.round((d - new Date(b0[0], b0[1] - 1, b0[2])) / 6048e5);
+  let isB = (Math.abs(n) % 2 === 0) === (WEEKS.anchorWeek === "B");
+  if (LS.get("weekFlip", false)) isB = !isB;
+  return isB ? "B" : "A";
+}
+const todayISO = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const daysOf = wk => (wk === "B" && D().daysB) ? D().daysB : D().days;
+const dayOf = dk => daysOf(dk[0])[+dk.slice(1)];
+const shopOf = wk => (wk === "B" && D().shopB) ? D().shopB : D().shop;
+const shopKey = wk => wk === "B" ? "shopB" : "shop";
+let shownWeek = null;
+const curWk = () => shownWeek || weekOf(todayISO());
+function weekSeg(){
+  if (!D().daysB) return "";
+  const u = U(), tw = weekOf(todayISO()), wk = curWk();
+  return `<div class="wkseg">${["A", "B"].map(w => `<button class="${w === wk ? "on" : ""}" data-wk="${w}"><small>${esc(w === tw ? u.thisWeek : u.nextWeek)}</small>${esc(w === "A" ? u.weekA : u.weekB)}</button>`).join("")}</div>`;
+}
 const toggle = (a, v) => { const i = a.indexOf(v); if (i < 0) a.push(v); else a.splice(i, 1); return i < 0; };
 const dayVars = d => `--day:${d.color};--dayt:${d.color}1F`;
 
@@ -436,32 +466,32 @@ function viewWelcome(){
 }
 
 function viewWeek(){
-  const u = U(), L = D(), t = todayIdx(), td = L.days[t], st = dayState(t), n = td.items.length;
+  const u = U(), t = todayIdx(), tw = weekOf(todayISO()), wk = curWk(), td = daysOf(tw)[t], st = dayState(tw + t), n = td.items.length;
   return `<header class="top"><div class="logo">${I.logo}</div><div class="tt"><div class="ttl">${esc(u.appName)}</div><div class="sub">${esc(u.lunchDinner)}</div></div>${langBtn()}</header>
   <main class="pad">
     ${apkUrl ? `<a class="upd" href="${esc(apkUrl)}">${I.down}<span>${esc(u.appUpdate)}</span></a>` : ""}
-    <div class="hero" style="${dayVars(td)}" data-go="#/day/${t}">
-      <div class="hero-k">${esc(u.today)} · ${esc(td.day)}</div>
+    <div class="hero" style="${dayVars(td)}" data-go="#/day/${tw}${t}">
+      <div class="hero-k">${esc(u.today)} · ${esc(td.day)}${td.theme ? ` <span class="theme">${esc(td.theme)}</span>` : ""}</div>
       <div class="hero-t">${esc(td.items[0].name)}</div>
       <button class="hero-w" data-up="#/gym">${I.dumb}<span>${esc(focusLabel(routine()[t]))}</span></button>
       <div class="hero-p"><div class="bar"><i style="width:${st.done.length / n * 100}%"></i></div><span>${st.done.length}/${n}</span></div>
-      <button class="hbtn" data-go="#/day/${t}/cook/0">${I.play}<span>${esc(u.start)}</span></button>
+      <button class="hbtn" data-go="#/day/${tw}${t}/cook/0">${I.play}<span>${esc(u.start)}</span></button>
     </div>
-    <div class="h2">${esc(u.week)}<span>7</span></div>
-    <div class="days">${L.days.map((d, i) => `
-      <div class="dcard ${i === t ? "is-today" : ""}" style="${dayVars(d)}" data-go="#/day/${i}">
-        ${i === t ? `<span class="todaytag">${esc(u.today)}</span>` : ""}
+    ${D().daysB ? weekSeg() + `<button class="wkflip" data-wkflip>${esc(u.swapWeek)}</button>` : `<div class="h2">${esc(u.week)}<span>7</span></div>`}
+    <div class="days">${daysOf(wk).map((d, i) => { const today = i === t && wk === tw; return `
+      <div class="dcard ${today ? "is-today" : ""}" style="${dayVars(d)}" data-go="#/day/${wk}${i}">
+        ${today ? `<span class="todaytag">${esc(u.today)}</span>` : ""}
         <div class="dnum">${esc(d.short)}</div>
-        <div class="dmain"><div class="dname">${esc(d.day)}${d.alt ? ` <span>· ${esc(d.alt)}</span>` : ""}</div>
+        <div class="dmain"><div class="dname">${esc(d.day)}${d.theme ? `<span class="theme">${esc(d.theme)}</span>` : (d.alt ? ` <span>· ${esc(d.alt)}</span>` : "")}</div>
           <div class="dchk">${esc(d.items[0].name)}</div>
           <div class="dsub">${esc(d.items.slice(1).map(x => x.name).join(" · "))}</div></div>
-        <div class="chev">${I.next}</div></div>`).join("")}</div>
+        <div class="chev">${I.next}</div></div>`; }).join("")}</div>
   </main>`;
 }
 
 function viewDay(d){
-  const u = U(), day = D().days[d], st = dayState(d), n = day.items.length, nr = day.items.filter(x => x.recipe).length;
-  return `<div style="${dayVars(day)}"><header class="top">${upBtn("#/")}<div class="tt"><div class="ttl">${esc(day.day)}</div>${day.alt ? `<div class="sub">${esc(day.alt)}</div>` : ""}</div>${langBtn()}</header>
+  const u = U(), day = dayOf(d), st = dayState(d), n = day.items.length, nr = day.items.filter(x => x.recipe).length;
+  return `<div style="${dayVars(day)}"><header class="top">${upBtn("#/")}<div class="tt"><div class="ttl">${esc(day.day)}</div>${day.theme || day.alt ? `<div class="sub">${esc(day.theme || day.alt)}</div>` : ""}</div>${langBtn()}</header>
   <main class="pad nofoot">
     <section class="dayhero"><div class="k">${esc(u.lunchDinner)}</div><div class="t">${esc(day.items[0].name)}</div>
       <div class="s">${n} ${esc(u.dishes)}</div>
@@ -498,7 +528,7 @@ function panelDish(d, it, k, st){
 }
 
 function viewCook(d){
-  const u = U(), day = D().days[d], st = dayState(d);
+  const u = U(), day = dayOf(d), st = dayState(d);
   const fin = `<section class="panel"><div class="pin"><div class="fin"><div class="big">${I.check}</div><h2>${esc(u.allDone)}</h2><p>${esc(u.allDoneSub)}</p>
     <div class="tonight">${I.moon}<div><b class="h">${esc(u.tonight)}</b><p>${md(day.tonight)}</p></div></div></div></div></section>`;
   return `<div class="cook" style="${dayVars(day)}">
@@ -514,7 +544,7 @@ function viewCook(d){
 
 let ck = null;
 function initCook(d, start){
-  const u = U(), day = D().days[d], n = day.items.length;
+  const u = U(), day = dayOf(d), n = day.items.length;
   const track = app.querySelector("#track"), vp = app.querySelector(".viewport");
   const prev = app.querySelector("#prev"), next = app.querySelector("#next"), doneb = app.querySelector("#doneb"), finb = app.querySelector("#finb");
   const bars = app.querySelectorAll(".prog i"), pos = app.querySelector("#ckpos");
@@ -566,17 +596,18 @@ function initCook(d, start){
 }
 
 function viewShop(){
-  const u = U(), S = D().shop, got = LS.get("shop", []);
+  const u = U(), wk = curWk(), S = shopOf(wk), got = LS.get(shopKey(wk), []);
   const {cnt, total} = shopCount();
   return `<header class="top"><div class="tt"><div class="ttl">${esc(u.shopTitle)}</div><div class="sub">${esc(u.shopSub)}</div></div>${langBtn()}</header>
   <main class="pad">
+    ${weekSeg()}
     <div class="sumbar"><div class="bar t"><i id="shopbar" style="width:${cnt / total * 100}%"></i></div><b id="shopcnt">${cnt}/${total}</b><button class="clear" data-clear>${esc(u.clear)}</button></div>
     ${S.map((c, ci) => `<section class="card"><h3>${esc(c.title)}<span>${c.items.length}</span></h3>
       <ul class="ings">${c.items.map((g, ii) => ingRow(g, `data-shop="${ci}:${ii}"`, got.includes(ci + ":" + ii))).join("")}</ul></section>`).join("")}
   </main>`;
 }
 function shopCount(){
-  const S = D().shop, got = LS.get("shop", []); let cnt = 0, total = 0;
+  const wk = curWk(), S = shopOf(wk), got = LS.get(shopKey(wk), []); let cnt = 0, total = 0;
   S.forEach((c, ci) => c.items.forEach((_, ii) => { total++; if (got.includes(ci + ":" + ii)) cnt++; }));
   return {cnt, total};
 }
@@ -590,10 +621,10 @@ function viewGuide(){
     <section class="card"><h3>${I.flame}${esc(u.airFryer)}</h3><div class="airgrid">${L.air.map(a =>
       `<div class="airt"><div class="n">${esc(a[0])}</div><div class="t">${esc(a[1])}</div><div class="m">${esc(a[2])}</div></div>`).join("")}</div></section>
     <section class="card diet"><h3>${I.plate}${esc(L.diet.title)}</h3><ul class="dl">${L.diet.items.map(r => `<li><b>${esc(r[0])}</b> ${md(r[1])}</li>`).join("")}</ul></section>
-    <section class="card"><h3>${I.moon}${esc(u.nightPrep)}</h3><ul class="prep">${L.days.map(d =>
+    <section class="card"><h3>${I.moon}${esc(u.nightPrep)}${L.daysB ? ` <span>${esc(curWk() === "A" ? u.weekA : u.weekB)}</span>` : ""}</h3><ul class="prep">${daysOf(curWk()).map(d =>
       `<li style="${dayVars(d)}"><span class="pd">${esc(d.short)}</span><span>${md(d.tonight)}</span></li>`).join("")}</ul></section>
     <div class="h2">${esc(u.soups)}</div>
-    ${L.soups.map(s => `<details class="card soup"><summary><span><b>${esc(s.name)}</b><small>${esc(s.when)}</small></span>${I.down}</summary>
+    ${L.soups.concat(L.soupsB || []).map(s => `<details class="card soup"><summary><span><b>${esc(s.name)}</b><small>${esc(s.when)}</small></span>${I.down}</summary>
       <div class="lbl">${esc(u.ingredients)}</div><ul class="ings">${s.ings.map(g => `<li><span class="in">${esc(g[0])}</span><span class="iq">${esc(g[1])}</span></li>`).join("")}</ul>
       <div class="lbl">${esc(u.method)}</div><ol class="steps">${s.steps.map(x => `<li>${md(x)}</li>`).join("")}</ol></details>`).join("")}
   </main>`;
@@ -670,7 +701,7 @@ function viewTrack(){
   </main>`;
 }
 
-const planItems = (wd, mi) => (PLAN && PLAN[wd] && PLAN[wd][mi]) || [];
+const planItems = (wd, mi) => { const P = (weekOf(curDate()) === "B" && PLANB) ? PLANB : PLAN; return (P && P[wd] && P[wd][mi]) || []; };
 function planTotal(wd){
   let k = 0, p = 0;
   for (let mi = 0; mi < 5; mi++) planItems(wd, mi).forEach(it => { const f = foodById(it[0]); if (f){ const v = calc(f, it[1]); k += v.k; p += v.p; } });
@@ -831,7 +862,7 @@ function weekChart(){
 }
 
 function pickHTML(){
-  const u = U(), wd = (parseISO(curDate()).getDay() + 6) % 7, day = D().days[wd];
+  const u = U(), wd = (parseISO(curDate()).getDay() + 6) % 7, day = daysOf(weekOf(curDate()))[wd];
   const menuIds = day.items.map(it => it.id).filter((id, i, a) => a.indexOf(id) === i);
   const row = id => { const f = foodById(id); return f ? `<button class="frow" data-pick="${id}" data-s="${esc(f.name.toLowerCase())}"><span class="fn"><b>${esc(f.name)}</b><small>${esc(f.unit ? u.per.replace("{u}", f.unit) : u.per100)}: ${f.n.kcal} kcal · P ${f.n.p} g</small></span>${I.next}</button>` : ""; };
   const sMenu = `<div class="fsec">${esc(u.todayMenu)} · ${esc(day.day)}</div>${menuIds.map(row).join("")}`;
@@ -1013,8 +1044,8 @@ function checkRemote(){
     if (!m) return;
     let changed = false;
     if (m.version > VERSION && m.langs && LANGS.every(c => m.langs[c] && m.langs[c].days && m.langs[c].ui)){
-      LS.set("menu", {version: m.version, langs: m.langs, plan: m.plan || null, gym: m.gym || null}); DATA = m.langs; VERSION = m.version;
-      if (m.plan) PLAN = m.plan; if (m.gym) GYM = m.gym; changed = true;
+      LS.set("menu", {version: m.version, langs: m.langs, plan: m.plan || null, planB: m.planB || null, weeks: m.weeks || null, gym: m.gym || null}); DATA = m.langs; VERSION = m.version;
+      if (m.plan) PLAN = m.plan; if (m.planB) PLANB = m.planB; if (m.weeks) WEEKS = m.weeks; if (m.gym) GYM = m.gym; changed = true;
     }
     if (m.apk && m.apk.code > BUNDLE.appCode && (m.apk.url || "").indexOf(BUNDLE.remote.replace(/[^\/]+$/, "")) === 0){
       LS.set("apk", m.apk); if (apkUrl !== m.apk.url){ apkUrl = m.apk.url; changed = true; }
@@ -1029,35 +1060,38 @@ function render(keep){
   if (!lang){ document.documentElement.lang = "en"; app.innerHTML = viewWelcome(); return; }
   document.documentElement.lang = lang === "hi" ? "hi" : "en";
   const h = (location.hash || "#/").slice(1);
-  let m = h.match(/^\/day\/([0-6])(?:\/cook\/(\d+))?$/), html, tab = null;
-  if (m && m[2] != null) html = viewCook(+m[1]);
-  else if (m) html = viewDay(+m[1]);
+  let m = h.match(/^\/day\/([AB])?([0-6])(?:\/cook\/(\d+))?$/), html, tab = null, dk = m ? (m[1] || weekOf(todayISO())) + m[2] : null;
+  if (dk && !D().daysB) dk = "A" + dk.slice(1);
+  if (m && m[3] != null) html = viewCook(dk);
+  else if (m) html = viewDay(dk);
   else if (h === "/shop"){ html = viewShop(); tab = "shop"; }
   else if (h === "/guide"){ html = viewGuide(); tab = "guide"; }
   else if (h === "/track"){ html = viewTrack(); tab = "track"; }
   else if (h === "/gym"){ html = viewGym(); tab = "gym"; }
   else { html = viewWeek(); tab = "week"; }
   app.innerHTML = html + (tab ? tabbar(tab) : "");
-  if (m && m[2] != null) initCook(+m[1], +m[2]);
+  if (m && m[3] != null) initCook(dk, +m[3]);
   window.scrollTo(0, keep ? y : 0);
   refreshSheet();
 }
 
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-plantick],[data-planedit],[data-untick],[data-tickall],[data-wday],[data-wdate],[data-wok],[data-wset],[data-wrm],[data-wadd],[data-wpick],[data-wuse],[data-wroutine],[data-rreset],[data-export],[data-exp],[data-restore],[data-go],[data-up],[data-tick],[data-ing],[data-shop],[data-lang],[data-size],[data-sheet],[data-close],[data-clear],[data-add],[data-pick],[data-repick],[data-step],[data-qc],[data-savee],[data-del],[data-edit],[data-tday],[data-tdate],[data-targets],[data-savetg]");
+  const t = e.target.closest("[data-wk],[data-wkflip],[data-plantick],[data-planedit],[data-untick],[data-tickall],[data-wday],[data-wdate],[data-wok],[data-wset],[data-wrm],[data-wadd],[data-wpick],[data-wuse],[data-wroutine],[data-rreset],[data-export],[data-exp],[data-restore],[data-go],[data-up],[data-tick],[data-ing],[data-shop],[data-lang],[data-size],[data-sheet],[data-close],[data-clear],[data-add],[data-pick],[data-repick],[data-step],[data-qc],[data-savee],[data-del],[data-edit],[data-tday],[data-tdate],[data-targets],[data-savetg]");
   if (!t) return;
   const ds = t.dataset;
   if (ds.go != null) location.hash = ds.go;
   else if (ds.up != null) location.replace(ds.up);
-  else if (ds.tick){ const [d, i] = ds.tick.split(":").map(Number), st = dayState(d); toggle(st.done, i); saveDay(d, st); render(true); }
-  else if (ds.ing){ const [d, k, j] = ds.ing.split(":").map(Number), st = dayState(d), a = st.ing[k] || (st.ing[k] = []); t.classList.toggle("got", toggle(a, j)); saveDay(d, st); }
+  else if (ds.tick){ const a = ds.tick.split(":"), st = dayState(a[0]); toggle(st.done, +a[1]); saveDay(a[0], st); render(true); }
+  else if (ds.ing){ const a = ds.ing.split(":"), k = +a[1], j = +a[2], st = dayState(a[0]), g = st.ing[k] || (st.ing[k] = []); t.classList.toggle("got", toggle(g, j)); saveDay(a[0], st); }
+  else if (ds.wk){ shownWeek = ds.wk === weekOf(todayISO()) ? null : ds.wk; render(true); }
+  else if (ds.wkflip != null){ LS.set("weekFlip", !LS.get("weekFlip", false)); shownWeek = null; render(true); }
   else if (ds.shop){
-    const got = LS.get("shop", []); t.classList.toggle("got", toggle(got, ds.shop)); LS.set("shop", got);
+    const sk = shopKey(curWk()), got = LS.get(sk, []); t.classList.toggle("got", toggle(got, ds.shop)); LS.set(sk, got);
     const {cnt, total} = shopCount(); app.querySelector("#shopbar").style.width = cnt / total * 100 + "%"; app.querySelector("#shopcnt").textContent = cnt + "/" + total;
   }
   else if (ds.clear != null){
     if (!t.classList.contains("arm")){ t.classList.add("arm"); t.textContent = U().clear + "?"; setTimeout(() => { t.classList.remove("arm"); t.textContent = U().clear; }, 2500); return; }
-    LS.set("shop", []); render(true);
+    LS.set(shopKey(curWk()), []); render(true);
   }
   else if (ds.lang){ lang = ds.lang; LS.set("lang", lang); closeSheet(); render(true); }
   else if (ds.size != null){ size = +ds.size; LS.set("size", size); document.documentElement.className = "s" + size; refreshSheet(); }
@@ -1155,9 +1189,9 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet()
 window.appBack = function(){
   if (sw.classList.contains("open")){ closeSheet(); return true; }
   if (!lang) return false;
-  const h = (location.hash || "#/").slice(1), m = h.match(/^\/day\/([0-6])\/cook\/\d+$/);
+  const h = (location.hash || "#/").slice(1), m = h.match(/^\/day\/([AB]?[0-6])\/cook\/\d+$/);
   if (m){ location.replace("#/day/" + m[1]); return true; }
-  if (/^\/day\/[0-6]$/.test(h) || h === "/shop" || h === "/guide" || h === "/track" || h === "/gym"){ location.replace("#/"); return true; }
+  if (/^\/day\/[AB]?[0-6]$/.test(h) || h === "/shop" || h === "/guide" || h === "/track" || h === "/gym"){ location.replace("#/"); return true; }
   return false;
 };
 render(false);
