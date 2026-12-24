@@ -185,10 +185,10 @@ COLORS = ["#0F766E", "#C2410C", "#4F46E5", "#BE123C", "#A16207", "#15803D", "#7C
 spec2 = importlib.util.spec_from_file_location("foods", HERE / "foods.py")
 F = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(F)
 
-# ---- online updates: the app checks this file on start (bucket is created later in the user's GCP project)
+# ---- online updates: the app checks this file (in the GitHub repo) each time it opens
 VERSION = int(sys.argv[2]) if len(sys.argv) > 2 else 2026120401   # bump on every content change
 APP_CODE = int(sys.argv[3]) if len(sys.argv) > 3 else 2           # = Android versionCode inside the APK
-REMOTE = "https://storage.googleapis.com/kitchenplan-menu-7q4x2k/menu.json"
+REMOTE = "https://raw.githubusercontent.com/avinashyadav641-hue/kitchen-plan/main/app/menu.json"
 
 TUI = {  # tracker + update strings
  "hi": dict(tracker="ट्रैकर", trackerSub="सिर्फ़ मेरे लिए", eaten="खाया", left="बाकी", over="ज़्यादा", of="में से",
