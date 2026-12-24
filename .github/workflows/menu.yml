@@ -8,18 +8,27 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:            # one rebuild at a time; a queued run waits instead of racing
+  group: rebuild-menu
+  cancel-in-progress: false
 jobs:
   menu:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build menu.json and the app page
-        run: python3 -I generator/app_build.py app "$(date -u +%Y%m%d%H%M)" "$(cat app/APP_CODE)"
-      - name: Commit the new menu
+        with:
+          ref: main
+      - name: Build menu.json and the app page, then commit them
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add app/menu.json app/index.html
-          git diff --cached --quiet && exit 0
-          git commit -m "Rebuild menu after recipe change"
-          git push
+          for attempt in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main   # always build from the newest recipes
+            python3 -I generator/app_build.py app "$(date -u +%Y%m%d%H%M)" "$(cat app/APP_CODE)"
+            git add app/menu.json app/index.html
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Rebuild menu after recipe change"
+            git push -q origin HEAD:main && exit 0
+            echo "main moved while building; retrying ($attempt)"; sleep 5
+          done
+          exit 1
